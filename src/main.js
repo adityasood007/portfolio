@@ -159,14 +159,20 @@ document.getElementById('skills-rails').innerHTML = skills
   .join('');
 
 document.getElementById('timeline-rows').innerHTML = timeline
-  .filter((item) => item.type === 'Experience')
+  .filter((item) => item.type === 'Education')
   .map((item) => `
     <article class="timeline-row">
       <span class="timeline-period">${escapeHTML(item.period)}</span>
-      <div>
+      <div class="timeline-marker-col" aria-hidden="true">
+        <span class="timeline-marker"></span>
+      </div>
+      <div class="timeline-card">
         <h3 class="timeline-title">${escapeHTML(item.title)}</h3>
         <p class="timeline-organization">${escapeHTML(item.organization)}</p>
-        <p class="timeline-summary">${escapeHTML(item.summary)}</p>
+        <div class="timeline-meta">
+          <span class="timeline-location">Location: ${escapeHTML(item.location)}</span>
+          ${item.detail ? `<span class="timeline-detail">${escapeHTML(item.detail)}</span>` : ''}
+        </div>
       </div>
     </article>
   `)

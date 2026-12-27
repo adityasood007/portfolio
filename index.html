@@ -1,200 +1,134 @@
 <!doctype html>
 <html lang="en" data-theme="dark">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta
-      name="description"
-      content="Aditya Sood — software engineer building expressive full-stack products and resilient systems."
-    />
-    <meta name="theme-color" content="#140A2B" />
-    <script>
-      try {
-        const savedTheme = localStorage.getItem('portfolio-theme');
-        if (savedTheme === 'light' || savedTheme === 'dark') {
-          document.documentElement.dataset.theme = savedTheme;
-          document.querySelector('meta[name="theme-color"]').content =
-            savedTheme === 'light' ? '#C38935' : '#140A2B';
-        }
-      } catch (error) {
-        console.warn('Theme preference could not be loaded:', error);
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description"
+    content="Aditya Sood — software engineer building expressive full-stack products and resilient systems." />
+  <meta name="theme-color" content="#140A2B" />
+  <script>
+    try {
+      const savedTheme = localStorage.getItem('portfolio-theme');
+      if (savedTheme === 'light' || savedTheme === 'dark') {
+        document.documentElement.dataset.theme = savedTheme;
+        document.querySelector('meta[name="theme-color"]').content =
+          savedTheme === 'light' ? '#C38935' : '#140A2B';
       }
-    </script>
-    <title>Aditya Sood — Software Engineer</title>
-    <link rel="icon" type="image/png" href="/images/aditya-sood-mark.png" />
-  </head>
-  <body class="is-loading" data-surface="dark">
-    <div class="preloader" id="preloader" data-state="loading" aria-label="Portfolio loading">
-      <canvas class="preloader-animation" id="startup-animation" aria-hidden="true"></canvas>
-      <div class="preloader-status">
-        <span class="preloader-kicker">Preparing your experience</span>
-        <strong class="preloader-count" id="preloader-count">0%</strong>
-        <div
-          class="preloader-track"
-          role="progressbar"
-          aria-label="Loading portfolio assets"
-          aria-valuemin="0"
-          aria-valuemax="100"
-          aria-valuenow="0"
-          aria-valuetext="0% loaded"
-        >
-          <span id="preloader-progress"></span>
-        </div>
-        <span class="preloader-note">Loading portfolio and intro assets…</span>
+    } catch (error) {
+      console.warn('Theme preference could not be loaded:', error);
+    }
+  </script>
+  <title>Aditya Sood — Software Engineer</title>
+  <link rel="icon" type="image/png" href="/images/aditya-sood-mark.png" />
+</head>
+
+<body class="is-loading" data-surface="dark">
+  <div class="preloader" id="preloader" data-state="loading" aria-label="Portfolio loading">
+    <canvas class="preloader-animation" id="startup-animation" aria-hidden="true"></canvas>
+    <div class="preloader-status">
+      <span class="preloader-kicker">Preparing your experience</span>
+      <strong class="preloader-count" id="preloader-count">0%</strong>
+      <div class="preloader-track" role="progressbar" aria-label="Loading portfolio assets" aria-valuemin="0"
+        aria-valuemax="100" aria-valuenow="0" aria-valuetext="0% loaded">
+        <span id="preloader-progress"></span>
       </div>
-      <button class="preloader-skip" id="skip-intro" type="button" hidden>Skip intro</button>
+      <span class="preloader-note">Loading portfolio and intro assets…</span>
     </div>
+    <button class="preloader-skip" id="skip-intro" type="button" hidden>Skip intro</button>
+  </div>
 
-    <div class="custom-cursor" aria-hidden="true">
-      <span class="cursor-ring"></span>
-      <span class="cursor-dot"></span>
-    </div>
+  <div class="custom-cursor" aria-hidden="true">
+    <span class="cursor-ring"></span>
+    <span class="cursor-dot"></span>
+  </div>
 
-    <div class="page-transition" id="page-transition" data-state="idle" aria-hidden="true">
-      <div class="page-transition-panel" id="page-transition-panel">
-        <div class="page-transition-brand">
-          <span class="page-transition-name" id="page-transition-name">ADITYA SOOD</span>
-        </div>
+  <div class="page-transition" id="page-transition" data-state="idle" aria-hidden="true">
+    <div class="page-transition-panel" id="page-transition-panel">
+      <div class="page-transition-brand">
+        <span class="page-transition-name" id="page-transition-name">ADITYA SOOD</span>
       </div>
     </div>
+  </div>
 
-    <div class="music-player" id="music-player" data-open="false" data-playing="false">
-      <section
-        class="music-panel"
-        id="music-panel"
-        role="region"
-        aria-label="Music player"
-        aria-hidden="true"
-      >
-        <div class="music-panel-header">
-          <span class="music-heading">NOW PLAYING</span>
-          <button
-            class="music-close"
-            id="music-close"
-            type="button"
-            aria-label="Close music player"
-            data-cursor-hover
-          >
-            <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
-              <path d="M3.5 3.5l9 9M12.5 3.5l-9 9" />
-            </svg>
-          </button>
+  <div class="music-player" id="music-player" data-open="false" data-playing="false">
+    <section class="music-panel" id="music-panel" role="region" aria-label="Music player" aria-hidden="true">
+      <div class="music-panel-header">
+        <span class="music-heading">NOW PLAYING</span>
+        <button class="music-close" id="music-close" type="button" aria-label="Close music player" data-cursor-hover>
+          <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true" fill="none" stroke="currentColor"
+            stroke-width="1.8" stroke-linecap="round">
+            <path d="M3.5 3.5l9 9M12.5 3.5l-9 9" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="music-track-row">
+        <div class="music-art" aria-hidden="true">
+          <img src="/images/aditya-sood-mark.png" alt="" width="44" height="44" />
         </div>
-
-        <div class="music-track-row">
-          <div class="music-art" aria-hidden="true">
-            <img src="/images/aditya-sood-mark.png" alt="" width="44" height="44" />
-          </div>
-          <div class="music-track-meta">
-            <p class="music-title" id="music-title">Bring Me Back Whole</p>
-            <p class="music-artist" id="music-artist">ADITYA SOOD</p>
-          </div>
-          <button
-            class="music-play-btn"
-            id="music-play-btn"
-            type="button"
-            aria-label="Play Bring Me Back Whole"
-            aria-pressed="false"
-            data-cursor-hover
-          >
-            <svg class="icon-play" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="currentColor">
-              <path d="M7.5 5.2v13.6a.8.8 0 0 0 1.22.68l10.8-6.8a.8.8 0 0 0 0-1.36L8.72 4.52a.8.8 0 0 0-1.22.68Z" />
-            </svg>
-            <svg class="icon-pause" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="currentColor">
-              <rect x="6.5" y="5" width="4" height="14" rx="1.2" />
-              <rect x="13.5" y="5" width="4" height="14" rx="1.2" />
-            </svg>
-          </button>
+        <div class="music-track-meta">
+          <p class="music-title" id="music-title">Bring Me Back Whole</p>
+          <p class="music-artist" id="music-artist">ADITYA SOOD</p>
         </div>
+        <button class="music-play-btn" id="music-play-btn" type="button" aria-label="Play Bring Me Back Whole"
+          aria-pressed="false" data-cursor-hover>
+          <svg class="icon-play" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="currentColor">
+            <path d="M7.5 5.2v13.6a.8.8 0 0 0 1.22.68l10.8-6.8a.8.8 0 0 0 0-1.36L8.72 4.52a.8.8 0 0 0-1.22.68Z" />
+          </svg>
+          <svg class="icon-pause" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="currentColor">
+            <rect x="6.5" y="5" width="4" height="14" rx="1.2" />
+            <rect x="13.5" y="5" width="4" height="14" rx="1.2" />
+          </svg>
+        </button>
+      </div>
 
-        <div class="music-progress-wrap">
-          <input
-            class="music-slider music-seek"
-            id="music-seek"
-            type="range"
-            min="0"
-            max="100"
-            step="0.1"
-            value="0"
-            aria-label="Seek track position"
-          />
-          <div class="music-times" aria-hidden="true">
-            <span id="music-current-time">0:00</span>
-            <span id="music-duration">0:00</span>
-          </div>
+      <div class="music-progress-wrap">
+        <input class="music-slider music-seek" id="music-seek" type="range" min="0" max="100" step="0.1" value="0"
+          aria-label="Seek track position" />
+        <div class="music-times" aria-hidden="true">
+          <span id="music-current-time">0:00</span>
+          <span id="music-duration">0:00</span>
         </div>
+      </div>
 
-        <div class="music-volume-row">
-          <button
-            class="music-mute-btn"
-            id="music-mute-btn"
-            type="button"
-            aria-label="Mute audio"
-            aria-pressed="false"
-            data-cursor-hover
-          >
-            <svg class="icon-vol-on" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M11 5 6 9H3v6h3l5 4V5Z" />
-              <path d="M15.5 8.5a5 5 0 0 1 0 7" />
-              <path d="M18.5 5.5a9 9 0 0 1 0 13" />
-            </svg>
-            <svg class="icon-vol-off" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M11 5 6 9H3v6h3l5 4V5Z" />
-              <path d="m22 9-6 6M16 9l6 6" />
-            </svg>
-          </button>
-          <input
-            class="music-slider music-volume"
-            id="music-volume"
-            type="range"
-            min="0"
-            max="1"
-            step="0.01"
-            value="0.8"
-            aria-label="Volume"
-          />
-        </div>
+      <div class="music-volume-row">
+        <button class="music-mute-btn" id="music-mute-btn" type="button" aria-label="Mute audio" aria-pressed="false"
+          data-cursor-hover>
+          <svg class="icon-vol-on" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M11 5 6 9H3v6h3l5 4V5Z" />
+            <path d="M15.5 8.5a5 5 0 0 1 0 7" />
+            <path d="M18.5 5.5a9 9 0 0 1 0 13" />
+          </svg>
+          <svg class="icon-vol-off" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M11 5 6 9H3v6h3l5 4V5Z" />
+            <path d="m22 9-6 6M16 9l6 6" />
+          </svg>
+        </button>
+        <input class="music-slider music-volume" id="music-volume" type="range" min="0" max="1" step="0.01" value="0.8"
+          aria-label="Volume" />
+      </div>
 
-        <p class="music-status" id="music-status" role="status" aria-live="polite" hidden></p>
-      </section>
+      <p class="music-status" id="music-status" role="status" aria-live="polite" hidden></p>
+    </section>
 
-      <button
-        class="music-toggle"
-        id="music-toggle"
-        type="button"
-        aria-label="Open music player"
-        aria-expanded="false"
-        aria-controls="music-panel"
-        data-cursor-hover
-      >
-        <svg class="music-note-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M9 18V6l11-2v12" />
-          <circle cx="6.5" cy="18" r="2.5" />
-          <circle cx="17.5" cy="16" r="2.5" />
-        </svg>
-        <span class="music-eq" aria-hidden="true">
-          <span></span>
-          <span></span>
-          <span></span>
-        </span>
-      </button>
-    </div>
-
-    <div class="nav-drawer" id="nav-drawer" aria-hidden="true">
-      <div class="nav-drawer-backdrop" data-drawer-close></div>
-      <aside class="nav-drawer-panel" role="dialog" aria-modal="true" aria-label="Site navigation">
-        <div class="nav-drawer-top">
-          <span class="nav-drawer-kicker">Navigation</span>
-          <button
-            class="nav-drawer-close"
-            id="nav-drawer-close"
-            type="button"
-            data-drawer-close
-            aria-label="Close navigation menu"
-          >
-            <span aria-hidden="true">&times;</span>
-          </button>
-        </div>
+    <button class="music-toggle" id="music-toggle" type="button" aria-label="Open music player" aria-expanded="false"
+      aria-controls="music-panel" data-cursor-hover>
+      <svg class="music-note-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none"
+        stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M9 18V6l11-2v12" />
+        <circle cx="6.5" cy="18" r="2.5" />
+        <circle cx="17.5" cy="16" r="2.5" />
+      </svg>
+      <span class="music-eq" aria-hidden="true">
+        <span></span>
+        <span></span>
+        <span></span>
+      </span>
+    </button>
+  </div>
 
         <ul class="nav-drawer-list">
           <li>
@@ -228,11 +162,11 @@
             </a>
           </li>
           <li>
-            <a class="nav-drawer-link" href="#experience" data-drawer-link data-cursor-hover>
+            <a class="nav-drawer-link" href="#education" data-drawer-link data-cursor-hover>
               <span class="nav-drawer-index">04</span>
               <span class="nav-drawer-text">
-                <strong>Experience</strong>
-                <small>Timeline &amp; education</small>
+                <strong>Education</strong>
+                <small>Academic background</small>
               </span>
               <span class="nav-drawer-arrow" aria-hidden="true">→</span>
             </a>
@@ -249,218 +183,251 @@
           </li>
         </ul>
 
-        <div class="nav-drawer-footer">
-          <button class="button button-solid nav-drawer-resume" id="drawer-resume-trigger" type="button">
-            Resume <span class="round-arrow" aria-hidden="true">↗</span>
+      <ul class="nav-drawer-list">
+        <li>
+          <a class="nav-drawer-link" href="#about" data-drawer-link data-cursor-hover>
+            <span class="nav-drawer-index">01</span>
+            <span class="nav-drawer-text">
+              <strong>About</strong>
+              <small>The approach &amp; principles</small>
+            </span>
+            <span class="nav-drawer-arrow" aria-hidden="true">→</span>
+          </a>
+        </li>
+        <li>
+          <a class="nav-drawer-link" href="#skills" data-drawer-link data-cursor-hover>
+            <span class="nav-drawer-index">02</span>
+            <span class="nav-drawer-text">
+              <strong>Capabilities</strong>
+              <small>Systems &amp; interface stack</small>
+            </span>
+            <span class="nav-drawer-arrow" aria-hidden="true">→</span>
+          </a>
+        </li>
+        <li>
+          <a class="nav-drawer-link" href="#work" data-drawer-link data-cursor-hover>
+            <span class="nav-drawer-index">03</span>
+            <span class="nav-drawer-text">
+              <strong>Projects</strong>
+              <small>Selected proof of work</small>
+            </span>
+            <span class="nav-drawer-arrow" aria-hidden="true">→</span>
+          </a>
+        </li>
+        <li>
+          <a class="nav-drawer-link" href="#experience" data-drawer-link data-cursor-hover>
+            <span class="nav-drawer-index">04</span>
+            <span class="nav-drawer-text">
+              <strong>Experience</strong>
+              <small>Timeline &amp; education</small>
+            </span>
+            <span class="nav-drawer-arrow" aria-hidden="true">→</span>
+          </a>
+        </li>
+        <li>
+          <a class="nav-drawer-link" href="#contact" data-drawer-link data-cursor-hover>
+            <span class="nav-drawer-index">05</span>
+            <span class="nav-drawer-text">
+              <strong>Contact</strong>
+              <small>Start a conversation</small>
+            </span>
+            <span class="nav-drawer-arrow" aria-hidden="true">→</span>
+          </a>
+        </li>
+      </ul>
+
+      <div class="nav-drawer-footer">
+        <button class="button button-solid nav-drawer-resume" id="drawer-resume-trigger" type="button">
+          Resume <span class="round-arrow" aria-hidden="true">↗</span>
+        </button>
+        <div class="nav-drawer-meta">
+          <span>Aditya Sood</span>
+          <span>Available worldwide</span>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <main>
+    <div class="hero-story">
+      <section class="hero" id="hero" data-surface="dark" aria-labelledby="hero-name">
+        <canvas class="portrait-canvas" id="hero-canvas"
+          aria-label="Interactive portrait that follows your cursor"></canvas>
+        <div class="hero-wash" aria-hidden="true"></div>
+        <nav class="menu-pill" aria-label="Main navigation">
+          <a class="menu-mark" href="#hero" aria-label="Back to top">
+            <span class="menu-mark-initials" aria-hidden="true">AS<span>®</span></span>
+            <span class="menu-mark-name" id="menu-mark-name" aria-hidden="true"></span>
+          </a>
+          <span class="menu-divider" aria-hidden="true"></span>
+          <a class="menu-link" href="#about">About</a>
+          <a class="menu-link" href="#work">Projects</a>
+          <a class="menu-link" href="#contact">Contact</a>
+          <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to light mode"
+            aria-pressed="false" title="Switch to light mode">
+            <span class="theme-toggle-icon" aria-hidden="true">☼</span>
+            <span class="theme-toggle-label">Light</span>
           </button>
-          <div class="nav-drawer-meta">
-            <span>Aditya Sood</span>
-            <span>Available worldwide</span>
+        </nav>
+        <button class="menu-hamburger" id="menu-toggle" type="button" aria-label="Open navigation menu"
+          aria-expanded="false" aria-controls="nav-drawer">
+          <span class="hamburger-lines" aria-hidden="true">
+            <span></span>
+            <span></span>
+            <span></span>
+          </span>
+        </button>
+        <p class="hero-coordinate">Independent engineer <span>·</span> Worldwide</p>
+        <div class="hero-copy">
+          <p class="hero-eyebrow">Hi, I’m</p>
+          <h1 class="hero-name script-name" id="hero-name">Aditya Sood</h1>
+          <p class="hero-bio" id="hero-bio">
+            I build fast, reliable full-stack products and expressive interfaces with thoughtful motion.
+          </p>
+          <div class="hero-actions">
+            <a class="button button-solid" id="resume-link" href="/api/cv/download">
+              Resume <span class="round-arrow" aria-hidden="true">↗</span>
+            </a>
+            <a class="button button-outline" href="#contact">Let’s talk</a>
           </div>
         </div>
-      </aside>
+        <div class="hero-hint"><span class="hint-dot"></span> Move your cursor to look around</div>
+        <div class="hero-index">01 <span>/</span> 05</div>
+      </section>
+
+      <section class="about-panel paper-surface" id="about" data-surface="light" aria-labelledby="about-title">
+        <div class="section-topline">
+          <span>01 — The approach</span>
+          <span>Curiosity, made useful.</span>
+        </div>
+        <div class="about-content">
+          <p class="section-kicker">A little about how I work</p>
+          <h2 class="about-statement" id="about-title">
+            <span class="statement-word">Engineering</span>
+            <span class="statement-word">with</span>
+            <span class="statement-word">intention.</span>
+            <span class="statement-word">Interfaces</span>
+            <span class="statement-word">with</span>
+            <span class="statement-word">a</span>
+            <span class="statement-word">point</span>
+            <span class="statement-word">of</span>
+            <span class="statement-word">view.</span>
+          </h2>
+          <div class="about-bottom">
+            <p>
+              I pair resilient full-stack systems with clear, tactile interfaces. The details should feel effortless;
+              the engineering underneath should be anything but.
+            </p>
+            <span class="about-location">Software engineer · Available worldwide</span>
+          </div>
+        </div>
+      </section>
     </div>
 
-    <main>
-      <div class="hero-story">
-        <section class="hero" id="hero" data-surface="dark" aria-labelledby="hero-name">
-          <canvas class="portrait-canvas" id="hero-canvas" aria-label="Interactive portrait that follows your cursor"></canvas>
-          <div class="hero-wash" aria-hidden="true"></div>
-          <nav class="menu-pill" aria-label="Main navigation">
-            <a class="menu-mark" href="#hero" aria-label="Back to top">
-              <span class="menu-mark-initials" aria-hidden="true">AS<span>®</span></span>
-              <span class="menu-mark-name" id="menu-mark-name" aria-hidden="true"></span>
-            </a>
-            <span class="menu-divider" aria-hidden="true"></span>
-            <a class="menu-link" href="#about">About</a>
-            <a class="menu-link" href="#work">Projects</a>
-            <a class="menu-link" href="#contact">Contact</a>
-            <button
-              class="theme-toggle"
-              id="theme-toggle"
-              type="button"
-              aria-label="Switch to light mode"
-              aria-pressed="false"
-              title="Switch to light mode"
-            >
-              <span class="theme-toggle-icon" aria-hidden="true">☼</span>
-              <span class="theme-toggle-label">Light</span>
-            </button>
-          </nav>
-          <button
-            class="menu-hamburger"
-            id="menu-toggle"
-            type="button"
-            aria-label="Open navigation menu"
-            aria-expanded="false"
-            aria-controls="nav-drawer"
-          >
-            <span class="hamburger-lines" aria-hidden="true">
-              <span></span>
-              <span></span>
-              <span></span>
-            </span>
-          </button>
-          <p class="hero-coordinate">Independent engineer <span>·</span> Worldwide</p>
-          <div class="hero-copy">
-            <p class="hero-eyebrow">Hi, I’m</p>
-            <h1 class="hero-name script-name" id="hero-name">Aditya Sood</h1>
-            <p class="hero-bio" id="hero-bio">
-              I build fast, reliable full-stack products and expressive interfaces with thoughtful motion.
-            </p>
-            <div class="hero-actions">
-              <a class="button button-solid" id="resume-link" href="/api/cv/download">
-                Resume <span class="round-arrow" aria-hidden="true">↗</span>
-              </a>
-              <a class="button button-outline" href="#contact">Let’s talk</a>
-            </div>
-          </div>
-          <div class="hero-hint"><span class="hint-dot"></span> Move your cursor to look around</div>
-          <div class="hero-index">01 <span>/</span> 05</div>
-        </section>
-
-        <section class="about-panel paper-surface" id="about" data-surface="light" aria-labelledby="about-title">
-          <div class="section-topline">
-            <span>01 — The approach</span>
-            <span>Curiosity, made useful.</span>
-          </div>
-          <div class="about-content">
-            <p class="section-kicker">A little about how I work</p>
-            <h2 class="about-statement" id="about-title">
-              <span class="statement-word">Engineering</span>
-              <span class="statement-word">with</span>
-              <span class="statement-word">intention.</span>
-              <span class="statement-word">Interfaces</span>
-              <span class="statement-word">with</span>
-              <span class="statement-word">a</span>
-              <span class="statement-word">point</span>
-              <span class="statement-word">of</span>
-              <span class="statement-word">view.</span>
-            </h2>
-            <div class="about-bottom">
-              <p>
-                I pair resilient full-stack systems with clear, tactile interfaces. The details should feel effortless;
-                the engineering underneath should be anything but.
-              </p>
-              <span class="about-location">Software engineer · Available worldwide</span>
-            </div>
-          </div>
-        </section>
-      </div>
-
-      <section class="skills-section" id="skills" data-surface="dark" aria-labelledby="skills-title">
+      <section class="experience-section" id="education" data-surface="dark" aria-labelledby="education-title">
         <div class="section-topline section-topline-dark">
-          <span>02 — Capabilities</span>
-          <span id="skills-title">Systems, interfaces, and everything between.</span>
-        </div>
-        <div class="skills-rails" id="skills-rails"></div>
-        <p class="skills-footnote">A practical toolkit, shaped around the problem.</p>
-      </section>
-
-      <section class="work-section paper-surface" id="work" data-surface="light" aria-labelledby="work-title">
-        <div class="work-stage">
-          <div class="work-heading">
-            <div>
-              <p class="section-kicker">03 — Selected work</p>
-              <h2 id="work-title">Proof of work<span>.</span></h2>
-            </div>
-            <p class="work-instruction">Scroll to explore <span aria-hidden="true">↓</span></p>
-          </div>
-          <div class="work-window">
-            <div class="work-track" id="work-track"></div>
-          </div>
-          <div class="work-progress" aria-hidden="true"><span id="work-progress"></span></div>
-        </div>
-      </section>
-
-      <section class="experience-section" id="experience" data-surface="dark" aria-labelledby="experience-title">
-        <div class="section-topline section-topline-dark">
-          <span>04 — The path</span>
-          <span>Experience &amp; education</span>
+          <span>04 — Education</span>
+          <span>Academic background</span>
         </div>
         <div class="experience-header">
-          <p class="section-kicker">Building, learning, sharing</p>
-          <h2 id="experience-title">Good work<br />keeps moving.</h2>
+          <p class="section-kicker">Academic journey</p>
+          <h2 id="education-title">Learning never stops.</h2>
         </div>
-        <div class="timeline" id="timeline">
-          <span class="timeline-track" aria-hidden="true"></span>
-          <span class="timeline-progress" id="timeline-progress" aria-hidden="true"></span>
-          <div class="timeline-rows" id="timeline-rows"></div>
-        </div>
-      </section>
-
-      <section class="contact-section paper-surface" id="contact" data-surface="light" aria-labelledby="contact-title">
-        <div class="contact-topline">
-          <span>05 — Open conversation</span>
-          <span>Have something good in mind?</span>
-        </div>
-        <div class="contact-content">
-          <div class="contact-portrait-wrap">
-            <canvas class="contact-portrait" id="contact-canvas" aria-label="A close-up portrait that follows your cursor"></canvas>
-            <span class="portrait-ring" aria-hidden="true"></span>
-          </div>
-          <div class="contact-copy">
-            <p class="section-kicker">Let’s make it real</p>
-            <h2 id="contact-title">Let’s build<br />something <em>lasting.</em></h2>
-            <a class="contact-email" id="contact-email" href="mailto:aditya.sood@example.com">
-              aditya.sood@example.com
-            </a>
-            <div class="contact-links" id="contact-links"></div>
-            <p class="contact-signoff script-name">Aditya Sood</p>
-          </div>
-        </div>
-        <div class="contact-footer">
-          <span>© <span id="year"></span> Aditya Sood</span>
-          <a href="#hero">Back to the beginning ↑</a>
-          <span>Made with intention.</span>
-        </div>
-      </section>
-    </main>
-
-    <dialog class="resume-auth-dialog" id="resume-auth-dialog" aria-labelledby="resume-auth-title">
-      <div class="resume-auth-panel">
-        <button class="resume-auth-close" type="button" data-auth-close aria-label="Close resume access">
-          &times;
-        </button>
-        <p class="resume-auth-kicker">Protected document</p>
-        <h2 id="resume-auth-title">Log in to continue</h2>
-        <p class="resume-auth-description" id="resume-auth-description">
-          Sign in or create an account to access the resume.
-        </p>
-        <div class="resume-auth-tabs" role="group" aria-label="Choose an authentication method">
-          <button class="resume-auth-tab is-active" type="button" data-auth-mode="login" aria-pressed="true">
-            Log in
-          </button>
-          <button class="resume-auth-tab" type="button" data-auth-mode="register" aria-pressed="false">
-            Create account
-          </button>
-        </div>
-        <form class="resume-auth-form" id="resume-auth-form">
-          <label class="resume-auth-field" id="auth-name-field" hidden>
-            <span>Full name</span>
-            <input id="auth-name" name="name" type="text" autocomplete="name" minlength="2" maxlength="80" />
-          </label>
-          <label class="resume-auth-field">
-            <span>Email</span>
-            <input id="auth-email" name="email" type="email" autocomplete="email" maxlength="120" required />
-          </label>
-          <label class="resume-auth-field" id="auth-company-field" hidden>
-            <span>Company <small>(optional)</small></span>
-            <input id="auth-company" name="company" type="text" autocomplete="organization" maxlength="100" />
-          </label>
-          <label class="resume-auth-field">
-            <span>Password</span>
-            <input id="auth-password" name="password" type="password" autocomplete="current-password" minlength="6" required />
-          </label>
-          <p class="resume-auth-feedback" id="resume-auth-feedback" role="status" aria-live="polite" hidden></p>
-          <button class="button button-solid resume-auth-submit" id="resume-auth-submit" type="submit">
-            Log in and download
-          </button>
-        </form>
-        <p class="resume-auth-note">Your sign-in is used only to protect resume access.</p>
+        <div class="work-progress" aria-hidden="true"><span id="work-progress"></span></div>
       </div>
-    </dialog>
+    </section>
 
-    <script type="module" src="/src/main.js"></script>
-  </body>
+    <section class="experience-section" id="experience" data-surface="dark" aria-labelledby="experience-title">
+      <div class="section-topline section-topline-dark">
+        <span>04 — The path</span>
+        <span>Experience &amp; education</span>
+      </div>
+      <div class="experience-header">
+        <p class="section-kicker">Building, learning, sharing</p>
+        <h2 id="experience-title">Good work<br />keeps moving.</h2>
+      </div>
+      <div class="timeline" id="timeline">
+        <span class="timeline-track" aria-hidden="true"></span>
+        <span class="timeline-progress" id="timeline-progress" aria-hidden="true"></span>
+        <div class="timeline-rows" id="timeline-rows"></div>
+      </div>
+    </section>
+
+    <section class="contact-section paper-surface" id="contact" data-surface="light" aria-labelledby="contact-title">
+      <div class="contact-topline">
+        <span>05 — Open conversation</span>
+        <span>Have something good in mind?</span>
+      </div>
+      <div class="contact-content">
+        <div class="contact-portrait-wrap">
+          <canvas class="contact-portrait" id="contact-canvas"
+            aria-label="A close-up portrait that follows your cursor"></canvas>
+          <span class="portrait-ring" aria-hidden="true"></span>
+        </div>
+        <div class="contact-copy">
+          <p class="section-kicker">Let’s make it real</p>
+          <h2 id="contact-title">Let’s build<br />something <em>lasting.</em></h2>
+          <a class="contact-email" id="contact-email" href="mailto:aditya.sood@example.com">
+            aditya.sood@example.com
+          </a>
+          <div class="contact-links" id="contact-links"></div>
+          <p class="contact-signoff script-name">Aditya Sood</p>
+        </div>
+      </div>
+      <div class="contact-footer">
+        <span>© <span id="year"></span> Aditya Sood</span>
+        <a href="#hero">Back to the beginning ↑</a>
+        <span>Made with intention.</span>
+      </div>
+    </section>
+  </main>
+
+  <dialog class="resume-auth-dialog" id="resume-auth-dialog" aria-labelledby="resume-auth-title">
+    <div class="resume-auth-panel">
+      <button class="resume-auth-close" type="button" data-auth-close aria-label="Close resume access">
+        &times;
+      </button>
+      <p class="resume-auth-kicker">Protected document</p>
+      <h2 id="resume-auth-title">Log in to continue</h2>
+      <p class="resume-auth-description" id="resume-auth-description">
+        Sign in or create an account to access the resume.
+      </p>
+      <div class="resume-auth-tabs" role="group" aria-label="Choose an authentication method">
+        <button class="resume-auth-tab is-active" type="button" data-auth-mode="login" aria-pressed="true">
+          Log in
+        </button>
+        <button class="resume-auth-tab" type="button" data-auth-mode="register" aria-pressed="false">
+          Create account
+        </button>
+      </div>
+      <form class="resume-auth-form" id="resume-auth-form">
+        <label class="resume-auth-field" id="auth-name-field" hidden>
+          <span>Full name</span>
+          <input id="auth-name" name="name" type="text" autocomplete="name" minlength="2" maxlength="80" />
+        </label>
+        <label class="resume-auth-field">
+          <span>Email</span>
+          <input id="auth-email" name="email" type="email" autocomplete="email" maxlength="120" required />
+        </label>
+        <label class="resume-auth-field" id="auth-company-field" hidden>
+          <span>Company <small>(optional)</small></span>
+          <input id="auth-company" name="company" type="text" autocomplete="organization" maxlength="100" />
+        </label>
+        <label class="resume-auth-field">
+          <span>Password</span>
+          <input id="auth-password" name="password" type="password" autocomplete="current-password" minlength="6"
+            required />
+        </label>
+        <p class="resume-auth-feedback" id="resume-auth-feedback" role="status" aria-live="polite" hidden></p>
+        <button class="button button-solid resume-auth-submit" id="resume-auth-submit" type="submit">
+          Log in and download
+        </button>
+      </form>
+      <p class="resume-auth-note">Your sign-in is used only to protect resume access.</p>
+    </div>
+  </dialog>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+
 </html>
