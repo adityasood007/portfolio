@@ -1,0 +1,23 @@
+{
+  "visits": 128,
+  "likes": {
+    "pulseboard": 54,
+    "studyforge": 67,
+    "chronos-kv": 43,
+    "atelier-ui": 51,
+    "campus-mesh": 38,
+    "vision-sort": 45
+  },
+  "likedBySession": {},
+  "messages": [
+    {
+      "id": "welcome-msg",
+      "name": "Academic Evaluator Demo",
+      "email": "reviewer@university.edu",
+      "subject": "Sample Persisted Inquiry",
+      "message": "This sample entry confirms the Node.js Express API persists contact form submissions in server/data/runtime.json. Submit the contact form to add your own live entry.",
+      "createdAt": "2026-12-20T10:30:00.000Z",
+      "isSample": true
+    }
+  ]
+}
