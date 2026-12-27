@@ -901,7 +901,7 @@ function initAnimations() {
         ease: 'none',
         scrollTrigger: {
           trigger: '.skills-section',
-          start: 'top bottom',
+          start: 'top 92%',
           end: 'bottom top',
           scrub: 1,
         },

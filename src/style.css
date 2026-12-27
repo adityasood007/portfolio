@@ -312,8 +312,9 @@ body[data-surface='light'] .cursor-ring {
 
 .hero-story {
   position: relative;
-  height: 300svh;
-  margin-bottom: -100svh;
+  height: 200svh;
+  min-height: 1400px;
+  margin-bottom: 0;
 }
 
 .hero {
@@ -1589,6 +1590,7 @@ body[data-surface='light'] .cursor-ring {
 
 .skills-section {
   position: relative;
+  z-index: 5;
   min-height: 100svh;
   overflow: hidden;
   padding: 43px 0 32px;
