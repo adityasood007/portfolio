@@ -130,58 +130,16 @@
     </button>
   </div>
 
-        <ul class="nav-drawer-list">
-          <li>
-            <a class="nav-drawer-link" href="#about" data-drawer-link data-cursor-hover>
-              <span class="nav-drawer-index">01</span>
-              <span class="nav-drawer-text">
-                <strong>About</strong>
-                <small>The approach &amp; principles</small>
-              </span>
-              <span class="nav-drawer-arrow" aria-hidden="true">→</span>
-            </a>
-          </li>
-          <li>
-            <a class="nav-drawer-link" href="#skills" data-drawer-link data-cursor-hover>
-              <span class="nav-drawer-index">02</span>
-              <span class="nav-drawer-text">
-                <strong>Capabilities</strong>
-                <small>Systems &amp; interface stack</small>
-              </span>
-              <span class="nav-drawer-arrow" aria-hidden="true">→</span>
-            </a>
-          </li>
-          <li>
-            <a class="nav-drawer-link" href="#work" data-drawer-link data-cursor-hover>
-              <span class="nav-drawer-index">03</span>
-              <span class="nav-drawer-text">
-                <strong>Projects</strong>
-                <small>Selected proof of work</small>
-              </span>
-              <span class="nav-drawer-arrow" aria-hidden="true">→</span>
-            </a>
-          </li>
-          <li>
-            <a class="nav-drawer-link" href="#education" data-drawer-link data-cursor-hover>
-              <span class="nav-drawer-index">04</span>
-              <span class="nav-drawer-text">
-                <strong>Education</strong>
-                <small>Academic background</small>
-              </span>
-              <span class="nav-drawer-arrow" aria-hidden="true">→</span>
-            </a>
-          </li>
-          <li>
-            <a class="nav-drawer-link" href="#contact" data-drawer-link data-cursor-hover>
-              <span class="nav-drawer-index">05</span>
-              <span class="nav-drawer-text">
-                <strong>Contact</strong>
-                <small>Start a conversation</small>
-              </span>
-              <span class="nav-drawer-arrow" aria-hidden="true">→</span>
-            </a>
-          </li>
-        </ul>
+  <div class="nav-drawer" id="nav-drawer" aria-hidden="true">
+    <div class="nav-drawer-backdrop" data-drawer-close></div>
+    <aside class="nav-drawer-panel" role="dialog" aria-modal="true" aria-label="Site navigation">
+      <div class="nav-drawer-top">
+        <span class="nav-drawer-kicker">Navigation</span>
+        <button class="nav-drawer-close" id="nav-drawer-close" type="button" data-drawer-close
+          aria-label="Close navigation menu">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
 
       <ul class="nav-drawer-list">
         <li>
@@ -215,11 +173,11 @@
           </a>
         </li>
         <li>
-          <a class="nav-drawer-link" href="#experience" data-drawer-link data-cursor-hover>
+          <a class="nav-drawer-link" href="#education" data-drawer-link data-cursor-hover>
             <span class="nav-drawer-index">04</span>
             <span class="nav-drawer-text">
-              <strong>Experience</strong>
-              <small>Timeline &amp; education</small>
+              <strong>Education</strong>
+              <small>Academic background</small>
             </span>
             <span class="nav-drawer-arrow" aria-hidden="true">→</span>
           </a>
@@ -324,27 +282,39 @@
       </section>
     </div>
 
-      <section class="experience-section" id="education" data-surface="dark" aria-labelledby="education-title">
-        <div class="section-topline section-topline-dark">
-          <span>04 — Education</span>
-          <span>Academic background</span>
+    <section class="skills-section" id="skills" data-surface="dark" aria-labelledby="skills-title">
+      <div class="section-topline section-topline-dark">
+        <span>02 — Capabilities</span>
+        <span id="skills-title">Systems, interfaces, and everything between.</span>
+      </div>
+      <div class="skills-rails" id="skills-rails"></div>
+      <p class="skills-footnote">A practical toolkit, shaped around the problem.</p>
+    </section>
+
+    <section class="work-section paper-surface" id="work" data-surface="light" aria-labelledby="work-title">
+      <div class="work-stage">
+        <div class="work-heading">
+          <div>
+            <p class="section-kicker">03 — Selected work</p>
+            <h2 id="work-title">Proof of work<span>.</span></h2>
+          </div>
+          <p class="work-instruction">Scroll to explore <span aria-hidden="true">↓</span></p>
         </div>
-        <div class="experience-header">
-          <p class="section-kicker">Academic journey</p>
-          <h2 id="education-title">Learning never stops.</h2>
+        <div class="work-window">
+          <div class="work-track" id="work-track"></div>
         </div>
         <div class="work-progress" aria-hidden="true"><span id="work-progress"></span></div>
       </div>
     </section>
 
-    <section class="experience-section" id="experience" data-surface="dark" aria-labelledby="experience-title">
+    <section class="experience-section" id="education" data-surface="dark" aria-labelledby="education-title">
       <div class="section-topline section-topline-dark">
-        <span>04 — The path</span>
-        <span>Experience &amp; education</span>
+        <span>04 — Education</span>
+        <span>Academic background</span>
       </div>
       <div class="experience-header">
-        <p class="section-kicker">Building, learning, sharing</p>
-        <h2 id="experience-title">Good work<br />keeps moving.</h2>
+        <p class="section-kicker">Academic journey</p>
+        <h2 id="education-title">Learning never stops.</h2>
       </div>
       <div class="timeline" id="timeline">
         <span class="timeline-track" aria-hidden="true"></span>
