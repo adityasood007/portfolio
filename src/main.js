@@ -804,6 +804,12 @@ function initAnimations() {
     gsap.set('.timeline-row', { opacity: 1, y: 0 });
     gsap.set('.timeline-progress', { height: '100%' });
     gsap.set('.contact-portrait-wrap', { opacity: 1, scale: 1, y: 0 });
+    gsap.set('.footer-signature-tagline, .footer-signature-box, .footer-signature-name', {
+      opacity: 1,
+      y: 0,
+      scaleX: 1,
+      scaleY: 1,
+    });
     gsap.set('.skill-rail', { x: 0 });
     gsap.set('#work-track', { x: 0 });
     return;
@@ -966,6 +972,62 @@ function initAnimations() {
       scrollTrigger: { trigger: '.contact-section', start: 'top 70%' },
     }
   );
+
+  const footerSig = document.getElementById('footer-signature');
+  const footerSigBox = document.getElementById('footer-signature-box');
+  const footerSigName = document.getElementById('footer-signature-name');
+  if (footerSig && footerSigBox && footerSigName) {
+    gsap.fromTo(
+      '.footer-signature-tagline',
+      { opacity: 0, y: 18 },
+      {
+        opacity: 1,
+        y: 0,
+        duration: 0.65,
+        ease: 'power3.out',
+        scrollTrigger: {
+          trigger: footerSig,
+          start: 'top 92%',
+          toggleActions: 'play none none reverse',
+        },
+      }
+    );
+
+    gsap.fromTo(
+      footerSigBox,
+      { scaleX: 0.86, opacity: 0.25 },
+      {
+        scaleX: 1,
+        opacity: 1,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: footerSig,
+          start: 'top 96%',
+          end: 'bottom bottom',
+          scrub: 0.6,
+        },
+      }
+    );
+
+    gsap.fromTo(
+      footerSigName,
+      { scaleX: 0.78, scaleY: 1.32, y: 26, opacity: 0 },
+      {
+        scaleX: 1,
+        scaleY: 1,
+        y: 0,
+        opacity: 1,
+        duration: 0.95,
+        ease: 'power3.out',
+        clearProps: 'transform',
+        scrollTrigger: {
+          trigger: footerSig,
+          start: 'top 90%',
+          toggleActions: 'play none none reverse',
+        },
+      }
+    );
+  }
 
   gsap.utils.toArray('[data-surface]').forEach((section) => {
     ScrollTrigger.create({

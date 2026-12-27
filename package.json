@@ -17,6 +17,7 @@
   },
   "dependencies": {
     "@fontsource-variable/geist": "^6.0.0",
+    "@fontsource/anton": "^6.0.1",
     "@fontsource/dancing-script": "^6.0.0",
     "bcryptjs": "^3.0.3",
     "cookie-parser": "^1.4.7",
