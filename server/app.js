@@ -7,8 +7,9 @@ import apiRouter from './routes/api.js';
 import authRouter from './routes/auth.js';
 import cvRouter from './routes/cv.js';
 
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const ROOT_DIR = path.resolve(__dirname, '..');
+const ROOT_DIR = typeof import.meta?.url === 'string'
+  ? path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
+  : process.cwd();
 const DIST_DIR = path.join(ROOT_DIR, 'dist');
 
 export function createApp({ serveStatic = true } = {}) {

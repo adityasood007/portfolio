@@ -9,6 +9,15 @@ const serverlessHandler = serverless(app, {
 
 export async function handler(event, context) {
   context.callbackWaitsForEmptyEventLoop = false;
-  await connectDB();
-  return serverlessHandler(event, context);
+  try {
+    await connectDB();
+    return await serverlessHandler(event, context);
+  } catch (error) {
+    console.error('[NETLIFY API ERROR]', error);
+    return {
+      statusCode: 500,
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ error: 'Server error while processing the request.' }),
+    };
+  }
 }

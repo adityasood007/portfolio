@@ -4,11 +4,13 @@ import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { portfolioData } from './portfolioData.js';
 
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const MODULE_DIR = typeof import.meta?.url === 'string'
+  ? path.dirname(fileURLToPath(import.meta.url))
+  : process.cwd();
 const IS_SERVERLESS = Boolean(process.env.NETLIFY || process.env.AWS_LAMBDA_FUNCTION_NAME);
 const RUNTIME_FILE = IS_SERVERLESS
   ? path.join('/tmp', 'runtime.json')
-  : path.join(__dirname, 'runtime.json');
+  : path.join(MODULE_DIR, 'runtime.json');
 
 function createDefaultState() {
   const likes = {};

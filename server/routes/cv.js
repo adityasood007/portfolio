@@ -5,11 +5,13 @@ import { Router } from 'express';
 import { requireAuth } from '../middleware/auth.js';
 
 const router = Router();
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const MODULE_DIR = typeof import.meta?.url === 'string'
+  ? path.dirname(fileURLToPath(import.meta.url))
+  : process.cwd();
 
 function resolveCvPath() {
   const candidates = [
-    path.resolve(__dirname, '../assets/Aditya_Sood_CV.pdf'),
+    path.resolve(MODULE_DIR, '../assets/Aditya_Sood_CV.pdf'),
     path.resolve(process.cwd(), 'server/assets/Aditya_Sood_CV.pdf'),
   ];
   return candidates.find((candidate) => fs.existsSync(candidate)) || null;
