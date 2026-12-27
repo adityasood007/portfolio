@@ -2169,6 +2169,10 @@ body[data-surface='light'] .cursor-ring {
     display: none;
   }
 
+  .hero-story {
+    min-height: 1240px;
+  }
+
   .hero,
   .about-panel,
   .work-stage {
@@ -2244,6 +2248,12 @@ body[data-surface='light'] .cursor-ring {
     color: var(--hero-muted);
   }
 
+  .hero-story {
+    height: auto;
+    min-height: 0;
+    margin-bottom: 0;
+  }
+
   .hero {
     min-height: 650px;
   }
@@ -2306,9 +2316,17 @@ body[data-surface='light'] .cursor-ring {
   }
 
   .about-panel {
-    min-height: 650px;
-    padding: 24px 23px;
+    position: relative;
+    height: auto;
+    min-height: max(650px, 100svh);
+    padding: 32px 23px 40px;
     border-radius: 22px 22px 0 0;
+  }
+
+  .about-content {
+    height: auto;
+    min-height: calc(max(650px, 100svh) - 108px);
+    padding: 28px 0 0;
   }
 
   .section-topline {
@@ -2331,7 +2349,10 @@ body[data-surface='light'] .cursor-ring {
   }
 
   .skills-section {
+    position: relative;
+    z-index: 5;
     min-height: 720px;
+    padding-top: 48px;
   }
 
   .skills-section>.section-topline {
