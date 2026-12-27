@@ -1090,13 +1090,25 @@ body[data-surface='light'] .cursor-ring {
 
 @media (max-width: 620px) {
   .music-player {
-    right: max(16px, env(safe-area-inset-right));
-    bottom: max(16px, env(safe-area-inset-bottom));
+    top: max(18px, env(safe-area-inset-top));
+    right: calc(max(16px, env(safe-area-inset-right)) + 51px);
+    bottom: auto;
+    z-index: 36;
+  }
+
+  .music-toggle {
+    width: 43px;
+    height: 43px;
   }
 
   .music-panel {
+    top: 54px;
+    right: -51px;
+    bottom: auto;
     width: min(300px, calc(100vw - 32px));
     padding: 15px;
+    transform-origin: top right;
+    transform: translate3d(0, -10px, 0) scale(0.92);
   }
 }
 
@@ -2259,9 +2271,9 @@ body[data-surface='light'] .cursor-ring {
   }
 
   .menu-pill {
-    top: 18px;
-    left: 16px;
-    right: 70px;
+    top: max(18px, env(safe-area-inset-top));
+    left: max(16px, env(safe-area-inset-left));
+    right: calc(max(16px, env(safe-area-inset-right)) + 102px);
     justify-content: space-between;
     gap: 9px;
     min-height: 43px;
@@ -2269,8 +2281,8 @@ body[data-surface='light'] .cursor-ring {
   }
 
   .menu-hamburger {
-    top: 18px;
-    right: 16px;
+    top: max(18px, env(safe-area-inset-top));
+    right: max(16px, env(safe-area-inset-right));
     width: 43px;
     height: 43px;
   }
