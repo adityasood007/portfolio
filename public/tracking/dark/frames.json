@@ -1,0 +1,4641 @@
+{
+  "source": "/Users/adityasood/Downloads/authenticated_video_7666078941842488941.MP4",
+  "width": 1280,
+  "height": 720,
+  "sourceFps": 24,
+  "background": "#1B1324",
+  "angleConvention": "Screen degrees: 0=right, 90=down, 180=left, 270=up.",
+  "interpolatedAnchors": [
+    {
+      "frame": 0,
+      "unwrappedAngle": 300,
+      "note": "up-right approach"
+    },
+    {
+      "frame": 16,
+      "unwrappedAngle": 300,
+      "note": "up-right approach"
+    },
+    {
+      "frame": 24,
+      "unwrappedAngle": 315,
+      "note": "up-right"
+    },
+    {
+      "frame": 50,
+      "unwrappedAngle": 335,
+      "note": "up-right"
+    },
+    {
+      "frame": 75,
+      "unwrappedAngle": 360,
+      "note": "right"
+    },
+    {
+      "frame": 97,
+      "unwrappedAngle": 390,
+      "note": "down-right"
+    },
+    {
+      "frame": 118,
+      "unwrappedAngle": 450,
+      "note": "down"
+    },
+    {
+      "frame": 140,
+      "unwrappedAngle": 495,
+      "note": "down-left"
+    },
+    {
+      "frame": 160,
+      "unwrappedAngle": 540,
+      "note": "left"
+    },
+    {
+      "frame": 180,
+      "unwrappedAngle": 585,
+      "note": "up-left"
+    },
+    {
+      "frame": 196,
+      "unwrappedAngle": 615,
+      "note": "up"
+    },
+    {
+      "frame": 210,
+      "unwrappedAngle": 675,
+      "note": "center return"
+    },
+    {
+      "frame": 239,
+      "unwrappedAngle": 675,
+      "note": "center return"
+    }
+  ],
+  "blinkFrames": [
+    105,
+    124
+  ],
+  "frames": [
+    {
+      "index": 0,
+      "file": "/tracking/dark/frames/frame-0000.webp",
+      "angle": 300,
+      "unwrappedAngle": 300,
+      "pose": "camera",
+      "center": true,
+      "blink": false,
+      "faceBox": [
+        474,
+        146,
+        331.01,
+        331.01
+      ],
+      "faceCenter": [
+        639.5,
+        311.51
+      ]
+    },
+    {
+      "index": 1,
+      "file": "/tracking/dark/frames/frame-0001.webp",
+      "angle": 300,
+      "unwrappedAngle": 300,
+      "pose": "camera",
+      "center": true,
+      "blink": false,
+      "faceBox": [
+        474,
+        147.01,
+        331.01,
+        331.01
+      ],
+      "faceCenter": [
+        639.5,
+        312.51
+      ]
+    },
+    {
+      "index": 2,
+      "file": "/tracking/dark/frames/frame-0002.webp",
+      "angle": 300,
+      "unwrappedAngle": 300,
+      "pose": "camera",
+      "center": true,
+      "blink": false,
+      "faceBox": [
+        474,
+        147.01,
+        331.01,
+        331.01
+      ],
+      "faceCenter": [
+        639.5,
+        312.51
+      ]
+    },
+    {
+      "index": 3,
+      "file": "/tracking/dark/frames/frame-0003.webp",
+      "angle": 300,
+      "unwrappedAngle": 300,
+      "pose": "camera",
+      "center": true,
+      "blink": false,
+      "faceBox": [
+        473,
+        146,
+        332,
+        332
+      ],
+      "faceCenter": [
+        638.99,
+        312
+      ]
+    },
+    {
+      "index": 4,
+      "file": "/tracking/dark/frames/frame-0004.webp",
+      "angle": 300,
+      "unwrappedAngle": 300,
+      "pose": "camera",
+      "center": true,
+      "blink": false,
+      "faceBox": [
+        473,
+        146,
+        332,
+        332
+      ],
+      "faceCenter": [
+        638.99,
+        312
+      ]
+    },
+    {
+      "index": 5,
+      "file": "/tracking/dark/frames/frame-0005.webp",
+      "angle": 300,
+      "unwrappedAngle": 300,
+      "pose": "camera",
+      "center": true,
+      "blink": false,
+      "faceBox": [
+        473,
+        147.01,
+        331.01,
+        331.01
+      ],
+      "faceCenter": [
+        638.49,
+        312.51
+      ]
+    },
+    {
+      "index": 6,
+      "file": "/tracking/dark/frames/frame-0006.webp",
+      "angle": 300,
+      "unwrappedAngle": 300,
+      "pose": "camera",
+      "center": true,
+      "blink": false,
+      "faceBox": [
+        473,
+        147.01,
+        331.01,
+        331.01
+      ],
+      "faceCenter": [
+        638.49,
+        312.51
+      ]
+    },
+    {
+      "index": 7,
+      "file": "/tracking/dark/frames/frame-0007.webp",
+      "angle": 300,
+      "unwrappedAngle": 300,
+      "pose": "camera",
+      "center": true,
+      "blink": false,
+      "faceBox": [
+        474,
+        147.01,
+        331.01,
+        331.01
+      ],
+      "faceCenter": [
+        639.5,
+        312.51
+      ]
+    },
+    {
+      "index": 8,
+      "file": "/tracking/dark/frames/frame-0008.webp",
+      "angle": 300,
+      "unwrappedAngle": 300,
+      "pose": "camera",
+      "center": true,
+      "blink": false,
+      "faceBox": [
+        474,
+        148,
+        330,
+        330
+      ],
+      "faceCenter": [
+        639.01,
+        312.99
+      ]
+    },
+    {
+      "index": 9,
+      "file": "/tracking/dark/frames/frame-0009.webp",
+      "angle": 300,
+      "unwrappedAngle": 300,
+      "pose": "camera",
+      "center": true,
+      "blink": false,
+      "faceBox": [
+        474,
+        148,
+        330,
+        330
+      ],
+      "faceCenter": [
+        639.01,
+        312.99
+      ]
+    },
+    {
+      "index": 10,
+      "file": "/tracking/dark/frames/frame-0010.webp",
+      "angle": 300,
+      "unwrappedAngle": 300,
+      "pose": "camera",
+      "center": true,
+      "blink": false,
+      "faceBox": [
+        473,
+        147.01,
+        332.99,
+        332.99
+      ],
+      "faceCenter": [
+        639.49,
+        313.5
+      ]
+    },
+    {
+      "index": 11,
+      "file": "/tracking/dark/frames/frame-0011.webp",
+      "angle": 300,
+      "unwrappedAngle": 300,
+      "pose": "camera",
+      "center": true,
+      "blink": false,
+      "faceBox": [
+        473,
+        147.01,
+        332.99,
+        332.99
+      ],
+      "faceCenter": [
+        639.49,
+        313.5
+      ]
+    },
+    {
+      "index": 12,
+      "file": "/tracking/dark/frames/frame-0012.webp",
+      "angle": 300,
+      "unwrappedAngle": 300,
+      "pose": "camera",
+      "center": true,
+      "blink": false,
+      "faceBox": [
+        473,
+        146,
+        332,
+        332
+      ],
+      "faceCenter": [
+        638.99,
+        312
+      ]
+    },
+    {
+      "index": 13,
+      "file": "/tracking/dark/frames/frame-0013.webp",
+      "angle": 300,
+      "unwrappedAngle": 300,
+      "pose": "camera",
+      "center": true,
+      "blink": false,
+      "faceBox": [
+        475.01,
+        142,
+        332.99,
+        332.99
+      ],
+      "faceCenter": [
+        641.51,
+        308.5
+      ]
+    },
+    {
+      "index": 14,
+      "file": "/tracking/dark/frames/frame-0014.webp",
+      "angle": 300,
+      "unwrappedAngle": 300,
+      "pose": "camera",
+      "center": true,
+      "blink": false,
+      "faceBox": [
+        475.01,
+        142,
+        332.99,
+        332.99
+      ],
+      "faceCenter": [
+        641.51,
+        308.5
+      ]
+    },
+    {
+      "index": 15,
+      "file": "/tracking/dark/frames/frame-0015.webp",
+      "angle": 300,
+      "unwrappedAngle": 300,
+      "pose": "camera",
+      "center": true,
+      "blink": false,
+      "faceBox": [
+        473,
+        138,
+        332.99,
+        332.99
+      ],
+      "faceCenter": [
+        639.49,
+        304.5
+      ]
+    },
+    {
+      "index": 16,
+      "file": "/tracking/dark/frames/frame-0016.webp",
+      "angle": 300,
+      "unwrappedAngle": 300,
+      "pose": "gaze",
+      "center": false,
+      "blink": false,
+      "faceBox": [
+        473,
+        138,
+        332.99,
+        332.99
+      ],
+      "faceCenter": [
+        639.49,
+        304.5
+      ]
+    },
+    {
+      "index": 17,
+      "file": "/tracking/dark/frames/frame-0017.webp",
+      "angle": 301.88,
+      "unwrappedAngle": 301.88,
+      "pose": "gaze",
+      "center": false,
+      "blink": false,
+      "faceBox": [
+        468.99,
+        129,
+        342,
+        342
+      ],
+      "faceCenter": [
+        640,
+        300
+      ]
+    },
+    {
+      "index": 18,
+      "file": "/tracking/dark/frames/frame-0018.webp",
+      "angle": 303.75,
+      "unwrappedAngle": 303.75,
+      "pose": "gaze",
+      "center": false,
+      "blink": false,
+      "faceBox": [
+        468.99,
+        129,
+        342,
+        342
+      ],
+      "faceCenter": [
+        640,
+        300
+      ]
+    },
+    {
+      "index": 19,
+      "file": "/tracking/dark/frames/frame-0019.webp",
+      "angle": 305.63,
+      "unwrappedAngle": 305.63,
+      "pose": "gaze",
+      "center": false,
+      "blink": false,
+      "faceBox": [
+        473,
+        129,
+        335.01,
+        335.01
+      ],
+      "faceCenter": [
+        640.5,
+        296.49
+      ]
+    },
+    {
+      "index": 20,
+      "file": "/tracking/dark/frames/frame-0020.webp",
+      "angle": 307.5,
+      "unwrappedAngle": 307.5,
+      "pose": "gaze",
+      "center": false,
+      "blink": false,
+      "faceBox": [
+        468.99,
+        120,
+        346,
+        346
+      ],
+      "faceCenter": [
+        642,
+        292.99
+      ]
+    },
+    {
+      "index": 21,
+      "file": "/tracking/dark/frames/frame-0021.webp",
+      "angle": 309.38,
+      "unwrappedAngle": 309.38,
+      "pose": "gaze",
+      "center": false,
+      "blink": false,
+      "faceBox": [
+        468.99,
+        120,
+        346,
+        346
+      ],
+      "faceCenter": [
+        642,
+        292.99
+      ]
+    },
+    {
+      "index": 22,
+      "file": "/tracking/dark/frames/frame-0022.webp",
+      "angle": 311.25,
+      "unwrappedAngle": 311.25,
+      "pose": "gaze",
+      "center": false,
+      "blink": false,
+      "faceBox": [
+        468.99,
+        115.01,
+        345,
+        345
+      ],
+      "faceCenter": [
+        641.49,
+        287.5
+      ]
+    },
+    {
+      "index": 23,
+      "file": "/tracking/dark/frames/frame-0023.webp",
+      "angle": 313.13,
+      "unwrappedAngle": 313.13,
+      "pose": "gaze",
+      "center": false,
+      "blink": false,
+      "faceBox": [
+        468.99,
+        115.01,
+        345,
+        345
+      ],
+      "faceCenter": [
+        641.49,
+        287.5
+      ]
+    },
+    {
+      "index": 24,
+      "file": "/tracking/dark/frames/frame-0024.webp",
+      "angle": 315,
+      "unwrappedAngle": 315,
+      "pose": "gaze",
+      "center": false,
+      "blink": false,
+      "faceBox": [
+        473,
+        116.99,
+        339.01,
+        339
+      ],
+      "faceCenter": [
+        642.5,
+        286.5
+      ]
+    },
+    {
+      "index": 25,
+      "file": "/tracking/dark/frames/frame-0025.webp",
+      "angle": 315.77,
+      "unwrappedAngle": 315.77,
+      "pose": "gaze",
+      "center": false,
+      "blink": false,
+      "faceBox": [
+        473,
+        116.99,
+        339.01,
+        339
+      ],
+      "faceCenter": [
+        642.5,
+        286.5
+      ]
+    },
+    {
+      "index": 26,
+      "file": "/tracking/dark/frames/frame-0026.webp",
+      "angle": 316.54,
+      "unwrappedAngle": 316.54,
+      "pose": "gaze",
+      "center": false,
+      "blink": false,
+      "faceBox": [
+        475.01,
+        115.01,
+        338,
+        338
+      ],
+      "faceCenter": [
+        644,
+        284
+      ]
+    },
+    {
+      "index": 27,
+      "file": "/tracking/dark/frames/frame-0027.webp",
+      "angle": 317.31,
+      "unwrappedAngle": 317.31,
+      "pose": "gaze",
+      "center": false,
+      "blink": false,
+      "faceBox": [
+        476,
+        112.99,
+        336.99,
+        336.99
+      ],
+      "faceCenter": [
+        644.49,
+        281.49
+      ]
+    },
+    {
+      "index": 28,
+      "file": "/tracking/dark/frames/frame-0028.webp",
+      "angle": 318.08,
+      "unwrappedAngle": 318.08,
+      "pose": "gaze",
+      "center": false,
+      "blink": false,
+      "faceBox": [
+        476,
+        112.99,
+        336.99,
+        336.99
+      ],
+      "faceCenter": [
+        644.49,
+        281.49
+      ]
+    },
+    {
+      "index": 29,
+      "file": "/tracking/dark/frames/frame-0029.webp",
+      "angle": 318.85,
+      "unwrappedAngle": 318.85,
+      "pose": "gaze",
+      "center": false,
+      "blink": false,
+      "faceBox": [
+        474,
+        110,
+        345,
+        345
+      ],
+      "faceCenter": [
+        646.5,
+        282.49
+      ]
+    },
+    {
+      "index": 30,
+      "file": "/tracking/dark/frames/frame-0030.webp",
+      "angle": 319.62,
+      "unwrappedAngle": 319.62,
+      "pose": "gaze",
+      "center": false,
+      "blink": false,
+      "faceBox": [
+        474,
+        110,
+        345,
+        345
+      ],
+      "faceCenter": [
+        646.5,
+        282.49
+      ]
+    },
+    {
+      "index": 31,
+      "file": "/tracking/dark/frames/frame-0031.webp",
+      "angle": 320.38,
+      "unwrappedAngle": 320.38,
+      "pose": "gaze",
+      "center": false,
+      "blink": false,
+      "faceBox": [
+        476,
+        110,
+        344,
+        344
+      ],
+      "faceCenter": [
+        648,
+        282
+      ]
+    },
+    {
+      "index": 32,
+      "file": "/tracking/dark/frames/frame-0032.webp",
+      "angle": 321.15,
+      "unwrappedAngle": 321.15,
+      "pose": "gaze",
+      "center": false,
+      "blink": false,
+      "faceBox": [
+        476,
+        110,
+        344,
+        344
+      ],
+      "faceCenter": [
+        648,
+        282
+      ]
+    },
+    {
+      "index": 33,
+      "file": "/tracking/dark/frames/frame-0033.webp",
+      "angle": 321.92,
+      "unwrappedAngle": 321.92,
+      "pose": "gaze",
+      "center": false,
+      "blink": false,
+      "faceBox": [
+        476.99,
+        111.01,
+        345,
+        345
+      ],
+      "faceCenter": [
+        649.49,
+        283.51
+      ]
+    },
+    {
+      "index": 34,
+      "file": "/tracking/dark/frames/frame-0034.webp",
+      "angle": 322.69,
+      "unwrappedAngle": 322.69,
+      "pose": "gaze",
+      "center": false,
+      "blink": false,
+      "faceBox": [
+        483.01,
+        112.99,
+        336.99,
+        336.99
+      ],
+      "faceCenter": [
+        651.51,
+        281.49
+      ]
+    },
+    {
+      "index": 35,
+      "file": "/tracking/dark/frames/frame-0035.webp",
+      "angle": 323.46,
+      "unwrappedAngle": 323.46,
+      "pose": "gaze",
+      "center": false,
+      "blink": false,
+      "faceBox": [
+        483.01,
+        112.99,
+        336.99,
+        336.99
+      ],
+      "faceCenter": [
+        651.51,
+        281.49
+      ]
+    },
+    {
+      "index": 36,
+      "file": "/tracking/dark/frames/frame-0036.webp",
+      "angle": 324.23,
+      "unwrappedAngle": 324.23,
+      "pose": "gaze",
+      "center": false,
+      "blink": false,
+      "faceBox": [
+        484.99,
+        114,
+        336.99,
+        336.99
+      ],
+      "faceCenter": [
+        653.49,
+        282.49
+      ]
+    },
+    {
+      "index": 37,
+      "file": "/tracking/dark/frames/frame-0037.webp",
+      "angle": 325,
+      "unwrappedAngle": 325,
+      "pose": "gaze",
+      "center": false,
+      "blink": false,
+      "faceBox": [
+        484.99,
+        114,
+        336.99,
+        336.99
+      ],
+      "faceCenter": [
+        653.49,
+        282.49
+      ]
+    },
+    {
+      "index": 38,
+      "file": "/tracking/dark/frames/frame-0038.webp",
+      "angle": 325.77,
+      "unwrappedAngle": 325.77,
+      "pose": "gaze",
+      "center": false,
+      "blink": false,
+      "faceBox": [
+        487,
+        114,
+        340.99,
+        340.99
+      ],
+      "faceCenter": [
+        657.51,
+        284.5
+      ]
+    },
+    {
+      "index": 39,
+      "file": "/tracking/dark/frames/frame-0039.webp",
+      "angle": 326.54,
+      "unwrappedAngle": 326.54,
+      "pose": "gaze",
+      "center": false,
+      "blink": false,
+      "faceBox": [
+        488,
+        112.99,
+        340,
+        340
+      ],
+      "faceCenter": [
+        658,
+        282.99
+      ]
+    },
+    {
+      "index": 40,
+      "file": "/tracking/dark/frames/frame-0040.webp",
+      "angle": 327.31,
+      "unwrappedAngle": 327.31,
+      "pose": "gaze",
+      "center": false,
+      "blink": false,
+      "faceBox": [
+        488,
+        112.99,
+        340,
+        340
+      ],
+      "faceCenter": [
+        658,
+        282.99
+      ]
+    },
+    {
+      "index": 41,
+      "file": "/tracking/dark/frames/frame-0041.webp",
+      "angle": 328.08,
+      "unwrappedAngle": 328.08,
+      "pose": "gaze",
+      "center": false,
+      "blink": false,
+      "faceBox": [
+        494,
+        116,
+        335.01,
+        335.01
+      ],
+      "faceCenter": [
+        661.51,
+        283.51
+      ]
+    },
+    {
+      "index": 42,
+      "file": "/tracking/dark/frames/frame-0042.webp",
+      "angle": 328.85,
+      "unwrappedAngle": 328.85,
+      "pose": "gaze",
+      "center": false,
+      "blink": false,
+      "faceBox": [
+        494,
+        116,
+        335.01,
+        335.01
+      ],
+      "faceCenter": [
+        661.51,
+        283.51
+      ]
+    },
+    {
+      "index": 43,
+      "file": "/tracking/dark/frames/frame-0043.webp",
+      "angle": 329.62,
+      "unwrappedAngle": 329.62,
+      "pose": "gaze",
+      "center": false,
+      "blink": false,
+      "faceBox": [
+        496,
+        116.99,
+        336,
+        336
+      ],
+      "faceCenter": [
+        664,
+        284.99
+      ]
+    },
+    {
+      "index": 44,
+      "file": "/tracking/dark/frames/frame-0044.webp",
+      "angle": 330.38,
+      "unwrappedAngle": 330.38,
+      "pose": "gaze",
+      "center": false,
+      "blink": false,
+      "faceBox": [
+        496,
+        116.99,
+        336,
+        336
+      ],
+      "faceCenter": [
+        664,
+        284.99
+      ]
+    },
+    {
+      "index": 45,
+      "file": "/tracking/dark/frames/frame-0045.webp",
+      "angle": 331.15,
+      "unwrappedAngle": 331.15,
+      "pose": "gaze",
+      "center": false,
+      "blink": false,
+      "faceBox": [
+        496.99,
+        112.99,
+        340,
+        340
+      ],
+      "faceCenter": [
+        666.99,
+        282.99
+      ]
+    },
+    {
+      "index": 46,
+      "file": "/tracking/dark/frames/frame-0046.webp",
+      "angle": 331.92,
+      "unwrappedAngle": 331.92,
+      "pose": "gaze",
+      "center": false,
+      "blink": false,
+      "faceBox": [
+        504,
+        118,
+        332,
+        332
+      ],
+      "faceCenter": [
+        670,
+        284
+      ]
+    },
+    {
+      "index": 47,
+      "file": "/tracking/dark/frames/frame-0047.webp",
+      "angle": 332.69,
+      "unwrappedAngle": 332.69,
+      "pose": "gaze",
+      "center": false,
+      "blink": false,
+      "faceBox": [
+        504,
+        118,
+        332,
+        332
+      ],
+      "faceCenter": [
+        670,
+        284
+      ]
+    },
+    {
+      "index": 48,
+      "file": "/tracking/dark/frames/frame-0048.webp",
+      "angle": 333.46,
+      "unwrappedAngle": 333.46,
+      "pose": "gaze",
+      "center": false,
+      "blink": false,
+      "faceBox": [
+        500,
+        111.01,
+        340.99,
+        340.99
+      ],
+      "faceCenter": [
+        670.49,
+        281.5
+      ]
+    },
+    {
+      "index": 49,
+      "file": "/tracking/dark/frames/frame-0049.webp",
+      "angle": 334.23,
+      "unwrappedAngle": 334.23,
+      "pose": "gaze",
+      "center": false,
+      "blink": false,
+      "faceBox": [
+        500,
+        111.01,
+        340.99,
+        340.99
+      ],
+      "faceCenter": [
+        670.49,
+        281.5
+      ]
+    },
+    {
+      "index": 50,
+      "file": "/tracking/dark/frames/frame-0050.webp",
+      "angle": 335,
+      "unwrappedAngle": 335,
+      "pose": "gaze",
+      "center": false,
+      "blink": false,
+      "faceBox": [
+        510,
+        118,
+        334,
+        334
+      ],
+      "faceCenter": [
+        676.99,
+        284.99
+      ]
+    },
+    {
+      "index": 51,
+      "file": "/tracking/dark/frames/frame-0051.webp",
+      "angle": 336,
+      "unwrappedAngle": 336,
+      "pose": "gaze",
+      "center": false,
+      "blink": false,
+      "faceBox": [
+        510,
+        118,
+        334,
+        334
+      ],
+      "faceCenter": [
+        676.99,
+        284.99
+      ]
+    },
+    {
+      "index": 52,
+      "file": "/tracking/dark/frames/frame-0052.webp",
+      "angle": 337,
+      "unwrappedAngle": 337,
+      "pose": "gaze",
+      "center": false,
+      "blink": false,
+      "faceBox": [
+        518,
+        119.01,
+        327,
+        327.01
+      ],
+      "faceCenter": [
+        681.5,
+        282.51
+      ]
+    },
+    {
+      "index": 53,
+      "file": "/tracking/dark/frames/frame-0053.webp",
+      "angle": 338,
+      "unwrappedAngle": 338,
+      "pose": "gaze",
+      "center": false,
+      "blink": false,
+      "faceBox": [
+        526,
+        123,
+        320,
+        320
+      ],
+      "faceCenter": [
+        686,
+        283.01
+      ]
+    },
+    {
+      "index": 54,
+      "file": "/tracking/dark/frames/frame-0054.webp",
+      "angle": 339,
+      "unwrappedAngle": 339,
+      "pose": "gaze",
+      "center": false,
+      "blink": false,
+      "faceBox": [
+        526,
+        123,
+        320,
+        320
+      ],
+      "faceCenter": [
+        686,
+        283.01
+      ]
+    },
+    {
+      "index": 55,
+      "file": "/tracking/dark/frames/frame-0055.webp",
+      "angle": 340,
+      "unwrappedAngle": 340,
+      "pose": "gaze",
+      "center": false,
+      "blink": false,
+      "faceBox": [
+        528.99,
+        124,
+        315.01,
+        315.01
+      ],
+      "faceCenter": [
+        686.49,
+        281.5
+      ]
+    },
+    {
+      "index": 56,
+      "file": "/tracking/dark/frames/frame-0056.webp",
+      "angle": 341,
+      "unwrappedAngle": 341,
+      "pose": "gaze",
+      "center": false,
+      "blink": false,
+      "faceBox": [
+        528.99,
+        124,
+        315.01,
+        315.01
+      ],
+      "faceCenter": [
+        686.49,
+        281.5
+      ]
+    },
+    {
+      "index": 57,
+      "file": "/tracking/dark/frames/frame-0057.webp",
+      "angle": 342,
+      "unwrappedAngle": 342,
+      "pose": "gaze",
+      "center": false,
+      "blink": false,
+      "faceBox": [
+        528.99,
+        123,
+        322,
+        322
+      ],
+      "faceCenter": [
+        690,
+        284
+      ]
+    },
+    {
+      "index": 58,
+      "file": "/tracking/dark/frames/frame-0058.webp",
+      "angle": 343,
+      "unwrappedAngle": 343,
+      "pose": "gaze",
+      "center": false,
+      "blink": false,
+      "faceBox": [
+        528.99,
+        123,
+        322,
+        322
+      ],
+      "faceCenter": [
+        690,
+        284
+      ]
+    },
+    {
+      "index": 59,
+      "file": "/tracking/dark/frames/frame-0059.webp",
+      "angle": 344,
+      "unwrappedAngle": 344,
+      "pose": "gaze",
+      "center": false,
+      "blink": false,
+      "faceBox": [
+        539.01,
+        124.99,
+        314,
+        314
+      ],
+      "faceCenter": [
+        696,
+        282
+      ]
+    },
+    {
+      "index": 60,
+      "file": "/tracking/dark/frames/frame-0060.webp",
+      "angle": 345,
+      "unwrappedAngle": 345,
+      "pose": "gaze",
+      "center": false,
+      "blink": false,
+      "faceBox": [
+        540.99,
+        126,
+        312,
+        312
+      ],
+      "faceCenter": [
+        697,
+        282
+      ]
+    },
+    {
+      "index": 61,
+      "file": "/tracking/dark/frames/frame-0061.webp",
+      "angle": 346,
+      "unwrappedAngle": 346,
+      "pose": "gaze",
+      "center": false,
+      "blink": false,
+      "faceBox": [
+        540.99,
+        126,
+        312,
+        312
+      ],
+      "faceCenter": [
+        697,
+        282
+      ]
+    },
+    {
+      "index": 62,
+      "file": "/tracking/dark/frames/frame-0062.webp",
+      "angle": 347,
+      "unwrappedAngle": 347,
+      "pose": "gaze",
+      "center": false,
+      "blink": false,
+      "faceBox": [
+        543.01,
+        127.01,
+        312,
+        312
+      ],
+      "faceCenter": [
+        699.01,
+        283.01
+      ]
+    },
+    {
+      "index": 63,
+      "file": "/tracking/dark/frames/frame-0063.webp",
+      "angle": 348,
+      "unwrappedAngle": 348,
+      "pose": "gaze",
+      "center": false,
+      "blink": false,
+      "faceBox": [
+        543.01,
+        127.01,
+        312,
+        312
+      ],
+      "faceCenter": [
+        699.01,
+        283.01
+      ]
+    },
+    {
+      "index": 64,
+      "file": "/tracking/dark/frames/frame-0064.webp",
+      "angle": 349,
+      "unwrappedAngle": 349,
+      "pose": "gaze",
+      "center": false,
+      "blink": false,
+      "faceBox": [
+        546,
+        127.01,
+        311,
+        311.01
+      ],
+      "faceCenter": [
+        701.5,
+        282.51
+      ]
+    },
+    {
+      "index": 65,
+      "file": "/tracking/dark/frames/frame-0065.webp",
+      "angle": 350,
+      "unwrappedAngle": 350,
+      "pose": "gaze",
+      "center": false,
+      "blink": false,
+      "faceBox": [
+        547.01,
+        126,
+        314,
+        314
+      ],
+      "faceCenter": [
+        704,
+        283.01
+      ]
+    },
+    {
+      "index": 66,
+      "file": "/tracking/dark/frames/frame-0066.webp",
+      "angle": 351,
+      "unwrappedAngle": 351,
+      "pose": "gaze",
+      "center": false,
+      "blink": false,
+      "faceBox": [
+        547.01,
+        126,
+        314,
+        314
+      ],
+      "faceCenter": [
+        704,
+        283.01
+      ]
+    },
+    {
+      "index": 67,
+      "file": "/tracking/dark/frames/frame-0067.webp",
+      "angle": 352,
+      "unwrappedAngle": 352,
+      "pose": "gaze",
+      "center": false,
+      "blink": false,
+      "faceBox": [
+        543.01,
+        127.01,
+        322,
+        322
+      ],
+      "faceCenter": [
+        704,
+        288
+      ]
+    },
+    {
+      "index": 68,
+      "file": "/tracking/dark/frames/frame-0068.webp",
+      "angle": 353,
+      "unwrappedAngle": 353,
+      "pose": "gaze",
+      "center": false,
+      "blink": false,
+      "faceBox": [
+        543.01,
+        127.01,
+        322,
+        322
+      ],
+      "faceCenter": [
+        704,
+        288
+      ]
+    },
+    {
+      "index": 69,
+      "file": "/tracking/dark/frames/frame-0069.webp",
+      "angle": 354,
+      "unwrappedAngle": 354,
+      "pose": "gaze",
+      "center": false,
+      "blink": false,
+      "faceBox": [
+        547.01,
+        127.01,
+        320.99,
+        320.99
+      ],
+      "faceCenter": [
+        707.5,
+        287.5
+      ]
+    },
+    {
+      "index": 70,
+      "file": "/tracking/dark/frames/frame-0070.webp",
+      "angle": 355,
+      "unwrappedAngle": 355,
+      "pose": "gaze",
+      "center": false,
+      "blink": false,
+      "faceBox": [
+        547.01,
+        127.01,
+        320.99,
+        320.99
+      ],
+      "faceCenter": [
+        707.5,
+        287.5
+      ]
+    },
+    {
+      "index": 71,
+      "file": "/tracking/dark/frames/frame-0071.webp",
+      "angle": 356,
+      "unwrappedAngle": 356,
+      "pose": "gaze",
+      "center": false,
+      "blink": false,
+      "faceBox": [
+        548.99,
+        132,
+        315.01,
+        315.01
+      ],
+      "faceCenter": [
+        706.5,
+        289.5
+      ]
+    },
+    {
+      "index": 72,
+      "file": "/tracking/dark/frames/frame-0072.webp",
+      "angle": 357,
+      "unwrappedAngle": 357,
+      "pose": "gaze",
+      "center": false,
+      "blink": false,
+      "faceBox": [
+        547.01,
+        131.01,
+        318,
+        318
+      ],
+      "faceCenter": [
+        706,
+        290
+      ]
+    },
+    {
+      "index": 73,
+      "file": "/tracking/dark/frames/frame-0073.webp",
+      "angle": 358,
+      "unwrappedAngle": 358,
+      "pose": "gaze",
+      "center": false,
+      "blink": false,
+      "faceBox": [
+        547.01,
+        131.01,
+        318,
+        318
+      ],
+      "faceCenter": [
+        706,
+        290
+      ]
+    },
+    {
+      "index": 74,
+      "file": "/tracking/dark/frames/frame-0074.webp",
+      "angle": 359,
+      "unwrappedAngle": 359,
+      "pose": "gaze",
+      "center": false,
+      "blink": false,
+      "faceBox": [
+        552,
+        132,
+        312,
+        312
+      ],
+      "faceCenter": [
+        708,
+        288
+      ]
+    },
+    {
+      "index": 75,
+      "file": "/tracking/dark/frames/frame-0075.webp",
+      "angle": 0,
+      "unwrappedAngle": 360,
+      "pose": "gaze",
+      "center": false,
+      "blink": false,
+      "faceBox": [
+        552,
+        132,
+        312,
+        312
+      ],
+      "faceCenter": [
+        708,
+        288
+      ]
+    },
+    {
+      "index": 76,
+      "file": "/tracking/dark/frames/frame-0076.webp",
+      "angle": 1.36,
+      "unwrappedAngle": 361.36,
+      "pose": "gaze",
+      "center": false,
+      "blink": false,
+      "faceBox": [
+        555.01,
+        138,
+        308.99,
+        309
+      ],
+      "faceCenter": [
+        709.51,
+        292.49
+      ]
+    },
+    {
+      "index": 77,
+      "file": "/tracking/dark/frames/frame-0077.webp",
+      "angle": 2.73,
+      "unwrappedAngle": 362.73,
+      "pose": "gaze",
+      "center": false,
+      "blink": false,
+      "faceBox": [
+        555.01,
+        138,
+        308.99,
+        309
+      ],
+      "faceCenter": [
+        709.51,
+        292.49
+      ]
+    },
+    {
+      "index": 78,
+      "file": "/tracking/dark/frames/frame-0078.webp",
+      "angle": 4.09,
+      "unwrappedAngle": 364.09,
+      "pose": "gaze",
+      "center": false,
+      "blink": false,
+      "faceBox": [
+        555.01,
+        139.01,
+        312,
+        312
+      ],
+      "faceCenter": [
+        711,
+        295.01
+      ]
+    },
+    {
+      "index": 79,
+      "file": "/tracking/dark/frames/frame-0079.webp",
+      "angle": 5.45,
+      "unwrappedAngle": 365.45,
+      "pose": "gaze",
+      "center": false,
+      "blink": false,
+      "faceBox": [
+        558,
+        140.99,
+        311,
+        311.01
+      ],
+      "faceCenter": [
+        713.5,
+        296.49
+      ]
+    },
+    {
+      "index": 80,
+      "file": "/tracking/dark/frames/frame-0080.webp",
+      "angle": 6.82,
+      "unwrappedAngle": 366.82,
+      "pose": "gaze",
+      "center": false,
+      "blink": false,
+      "faceBox": [
+        558,
+        140.99,
+        311,
+        311.01
+      ],
+      "faceCenter": [
+        713.5,
+        296.49
+      ]
+    },
+    {
+      "index": 81,
+      "file": "/tracking/dark/frames/frame-0081.webp",
+      "angle": 8.18,
+      "unwrappedAngle": 368.18,
+      "pose": "gaze",
+      "center": false,
+      "blink": false,
+      "faceBox": [
+        556,
+        144,
+        311,
+        311.01
+      ],
+      "faceCenter": [
+        711.5,
+        299.5
+      ]
+    },
+    {
+      "index": 82,
+      "file": "/tracking/dark/frames/frame-0082.webp",
+      "angle": 9.55,
+      "unwrappedAngle": 369.55,
+      "pose": "gaze",
+      "center": false,
+      "blink": false,
+      "faceBox": [
+        556,
+        144,
+        311,
+        311.01
+      ],
+      "faceCenter": [
+        711.5,
+        299.5
+      ]
+    },
+    {
+      "index": 83,
+      "file": "/tracking/dark/frames/frame-0083.webp",
+      "angle": 10.91,
+      "unwrappedAngle": 370.91,
+      "pose": "gaze",
+      "center": false,
+      "blink": false,
+      "faceBox": [
+        556.99,
+        144.99,
+        312,
+        312
+      ],
+      "faceCenter": [
+        713,
+        300.99
+      ]
+    },
+    {
+      "index": 84,
+      "file": "/tracking/dark/frames/frame-0084.webp",
+      "angle": 12.27,
+      "unwrappedAngle": 372.27,
+      "pose": "gaze",
+      "center": false,
+      "blink": false,
+      "faceBox": [
+        556.99,
+        148,
+        310,
+        310
+      ],
+      "faceCenter": [
+        712,
+        303
+      ]
+    },
+    {
+      "index": 85,
+      "file": "/tracking/dark/frames/frame-0085.webp",
+      "angle": 13.64,
+      "unwrappedAngle": 373.64,
+      "pose": "gaze",
+      "center": false,
+      "blink": false,
+      "faceBox": [
+        556.99,
+        148,
+        310,
+        310
+      ],
+      "faceCenter": [
+        712,
+        303
+      ]
+    },
+    {
+      "index": 86,
+      "file": "/tracking/dark/frames/frame-0086.webp",
+      "angle": 15,
+      "unwrappedAngle": 375,
+      "pose": "gaze",
+      "center": false,
+      "blink": false,
+      "faceBox": [
+        555.01,
+        148.99,
+        313,
+        312.99
+      ],
+      "faceCenter": [
+        711.5,
+        305.49
+      ]
+    },
+    {
+      "index": 87,
+      "file": "/tracking/dark/frames/frame-0087.webp",
+      "angle": 16.36,
+      "unwrappedAngle": 376.36,
+      "pose": "gaze",
+      "center": false,
+      "blink": false,
+      "faceBox": [
+        555.01,
+        148.99,
+        313,
+        312.99
+      ],
+      "faceCenter": [
+        711.5,
+        305.49
+      ]
+    },
+    {
+      "index": 88,
+      "file": "/tracking/dark/frames/frame-0088.webp",
+      "angle": 17.73,
+      "unwrappedAngle": 377.73,
+      "pose": "gaze",
+      "center": false,
+      "blink": false,
+      "faceBox": [
+        554,
+        151.01,
+        310,
+        310
+      ],
+      "faceCenter": [
+        708.99,
+        306
+      ]
+    },
+    {
+      "index": 89,
+      "file": "/tracking/dark/frames/frame-0089.webp",
+      "angle": 19.09,
+      "unwrappedAngle": 379.09,
+      "pose": "gaze",
+      "center": false,
+      "blink": false,
+      "faceBox": [
+        554,
+        151.01,
+        310,
+        310
+      ],
+      "faceCenter": [
+        708.99,
+        306
+      ]
+    },
+    {
+      "index": 90,
+      "file": "/tracking/dark/frames/frame-0090.webp",
+      "angle": 20.45,
+      "unwrappedAngle": 380.45,
+      "pose": "gaze",
+      "center": false,
+      "blink": false,
+      "faceBox": [
+        556.99,
+        158,
+        300.99,
+        300.99
+      ],
+      "faceCenter": [
+        707.49,
+        308.5
+      ]
+    },
+    {
+      "index": 91,
+      "file": "/tracking/dark/frames/frame-0091.webp",
+      "angle": 21.82,
+      "unwrappedAngle": 381.82,
+      "pose": "gaze",
+      "center": false,
+      "blink": false,
+      "faceBox": [
+        552,
+        156.99,
+        307.01,
+        307.01
+      ],
+      "faceCenter": [
+        705.51,
+        310.49
+      ]
+    },
+    {
+      "index": 92,
+      "file": "/tracking/dark/frames/frame-0092.webp",
+      "angle": 23.18,
+      "unwrappedAngle": 383.18,
+      "pose": "gaze",
+      "center": false,
+      "blink": false,
+      "faceBox": [
+        552,
+        156.99,
+        307.01,
+        307.01
+      ],
+      "faceCenter": [
+        705.51,
+        310.49
+      ]
+    },
+    {
+      "index": 93,
+      "file": "/tracking/dark/frames/frame-0093.webp",
+      "angle": 24.55,
+      "unwrappedAngle": 384.55,
+      "pose": "gaze",
+      "center": false,
+      "blink": false,
+      "faceBox": [
+        548,
+        159,
+        308.99,
+        309
+      ],
+      "faceCenter": [
+        702.49,
+        313.5
+      ]
+    },
+    {
+      "index": 94,
+      "file": "/tracking/dark/frames/frame-0094.webp",
+      "angle": 25.91,
+      "unwrappedAngle": 385.91,
+      "pose": "gaze",
+      "center": false,
+      "blink": false,
+      "faceBox": [
+        548,
+        159,
+        308.99,
+        309
+      ],
+      "faceCenter": [
+        702.49,
+        313.5
+      ]
+    },
+    {
+      "index": 95,
+      "file": "/tracking/dark/frames/frame-0095.webp",
+      "angle": 27.27,
+      "unwrappedAngle": 387.27,
+      "pose": "gaze",
+      "center": false,
+      "blink": false,
+      "faceBox": [
+        544,
+        158,
+        313,
+        312.99
+      ],
+      "faceCenter": [
+        700.5,
+        314.49
+      ]
+    },
+    {
+      "index": 96,
+      "file": "/tracking/dark/frames/frame-0096.webp",
+      "angle": 28.64,
+      "unwrappedAngle": 388.64,
+      "pose": "gaze",
+      "center": false,
+      "blink": false,
+      "faceBox": [
+        544,
+        158,
+        313,
+        312.99
+      ],
+      "faceCenter": [
+        700.5,
+        314.49
+      ]
+    },
+    {
+      "index": 97,
+      "file": "/tracking/dark/frames/frame-0097.webp",
+      "angle": 30,
+      "unwrappedAngle": 390,
+      "pose": "gaze",
+      "center": false,
+      "blink": false,
+      "faceBox": [
+        532,
+        156,
+        327,
+        327.01
+      ],
+      "faceCenter": [
+        695.5,
+        319.51
+      ]
+    },
+    {
+      "index": 98,
+      "file": "/tracking/dark/frames/frame-0098.webp",
+      "angle": 32.86,
+      "unwrappedAngle": 392.86,
+      "pose": "gaze",
+      "center": false,
+      "blink": false,
+      "faceBox": [
+        528.99,
+        159,
+        323.01,
+        323.01
+      ],
+      "faceCenter": [
+        690.5,
+        320.51
+      ]
+    },
+    {
+      "index": 99,
+      "file": "/tracking/dark/frames/frame-0099.webp",
+      "angle": 35.71,
+      "unwrappedAngle": 395.71,
+      "pose": "gaze",
+      "center": false,
+      "blink": false,
+      "faceBox": [
+        528.99,
+        159,
+        323.01,
+        323.01
+      ],
+      "faceCenter": [
+        690.5,
+        320.51
+      ]
+    },
+    {
+      "index": 100,
+      "file": "/tracking/dark/frames/frame-0100.webp",
+      "angle": 38.57,
+      "unwrappedAngle": 398.57,
+      "pose": "gaze",
+      "center": false,
+      "blink": false,
+      "faceBox": [
+        522,
+        156,
+        331.01,
+        331.01
+      ],
+      "faceCenter": [
+        687.5,
+        321.5
+      ]
+    },
+    {
+      "index": 101,
+      "file": "/tracking/dark/frames/frame-0101.webp",
+      "angle": 41.43,
+      "unwrappedAngle": 401.43,
+      "pose": "gaze",
+      "center": false,
+      "blink": false,
+      "faceBox": [
+        522,
+        156,
+        331.01,
+        331.01
+      ],
+      "faceCenter": [
+        687.5,
+        321.5
+      ]
+    },
+    {
+      "index": 102,
+      "file": "/tracking/dark/frames/frame-0102.webp",
+      "angle": 44.29,
+      "unwrappedAngle": 404.29,
+      "pose": "gaze",
+      "center": false,
+      "blink": false,
+      "faceBox": [
+        523.01,
+        160,
+        324,
+        324
+      ],
+      "faceCenter": [
+        685.01,
+        322
+      ]
+    },
+    {
+      "index": 103,
+      "file": "/tracking/dark/frames/frame-0103.webp",
+      "angle": 47.14,
+      "unwrappedAngle": 407.14,
+      "pose": "gaze",
+      "center": false,
+      "blink": false,
+      "faceBox": [
+        523.01,
+        160,
+        324,
+        324
+      ],
+      "faceCenter": [
+        685.01,
+        322
+      ]
+    },
+    {
+      "index": 104,
+      "file": "/tracking/dark/frames/frame-0104.webp",
+      "angle": 50,
+      "unwrappedAngle": 410,
+      "pose": "gaze",
+      "center": false,
+      "blink": false,
+      "faceBox": [
+        514,
+        158,
+        330,
+        330
+      ],
+      "faceCenter": [
+        679,
+        323.01
+      ]
+    },
+    {
+      "index": 105,
+      "file": "/tracking/dark/frames/frame-0105.webp",
+      "angle": 52.86,
+      "unwrappedAngle": 412.86,
+      "pose": "gaze",
+      "center": false,
+      "blink": true,
+      "faceBox": [
+        507.01,
+        160,
+        332.99,
+        332.99
+      ],
+      "faceCenter": [
+        673.51,
+        326.5
+      ]
+    },
+    {
+      "index": 106,
+      "file": "/tracking/dark/frames/frame-0106.webp",
+      "angle": 55.71,
+      "unwrappedAngle": 415.71,
+      "pose": "gaze",
+      "center": false,
+      "blink": false,
+      "faceBox": [
+        507.01,
+        160,
+        332.99,
+        332.99
+      ],
+      "faceCenter": [
+        673.51,
+        326.5
+      ]
+    },
+    {
+      "index": 107,
+      "file": "/tracking/dark/frames/frame-0107.webp",
+      "angle": 58.57,
+      "unwrappedAngle": 418.57,
+      "pose": "gaze",
+      "center": false,
+      "blink": false,
+      "faceBox": [
+        502,
+        158,
+        332.99,
+        332.99
+      ],
+      "faceCenter": [
+        668.5,
+        324.5
+      ]
+    },
+    {
+      "index": 108,
+      "file": "/tracking/dark/frames/frame-0108.webp",
+      "angle": 61.43,
+      "unwrappedAngle": 421.43,
+      "pose": "gaze",
+      "center": false,
+      "blink": false,
+      "faceBox": [
+        502,
+        158,
+        332.99,
+        332.99
+      ],
+      "faceCenter": [
+        668.5,
+        324.5
+      ]
+    },
+    {
+      "index": 109,
+      "file": "/tracking/dark/frames/frame-0109.webp",
+      "angle": 64.29,
+      "unwrappedAngle": 424.29,
+      "pose": "gaze",
+      "center": false,
+      "blink": false,
+      "faceBox": [
+        505,
+        164,
+        326,
+        326
+      ],
+      "faceCenter": [
+        668,
+        327.01
+      ]
+    },
+    {
+      "index": 110,
+      "file": "/tracking/dark/frames/frame-0110.webp",
+      "angle": 67.14,
+      "unwrappedAngle": 427.14,
+      "pose": "gaze",
+      "center": false,
+      "blink": false,
+      "faceBox": [
+        492.99,
+        156,
+        338,
+        338
+      ],
+      "faceCenter": [
+        662,
+        324.99
+      ]
+    },
+    {
+      "index": 111,
+      "file": "/tracking/dark/frames/frame-0111.webp",
+      "angle": 70,
+      "unwrappedAngle": 430,
+      "pose": "gaze",
+      "center": false,
+      "blink": false,
+      "faceBox": [
+        492.99,
+        156,
+        338,
+        338
+      ],
+      "faceCenter": [
+        662,
+        324.99
+      ]
+    },
+    {
+      "index": 112,
+      "file": "/tracking/dark/frames/frame-0112.webp",
+      "angle": 72.86,
+      "unwrappedAngle": 432.86,
+      "pose": "gaze",
+      "center": false,
+      "blink": false,
+      "faceBox": [
+        491.01,
+        163.01,
+        331.01,
+        331.01
+      ],
+      "faceCenter": [
+        656.51,
+        328.51
+      ]
+    },
+    {
+      "index": 113,
+      "file": "/tracking/dark/frames/frame-0113.webp",
+      "angle": 75.71,
+      "unwrappedAngle": 435.71,
+      "pose": "gaze",
+      "center": false,
+      "blink": false,
+      "faceBox": [
+        491.01,
+        163.01,
+        331.01,
+        331.01
+      ],
+      "faceCenter": [
+        656.51,
+        328.51
+      ]
+    },
+    {
+      "index": 114,
+      "file": "/tracking/dark/frames/frame-0114.webp",
+      "angle": 78.57,
+      "unwrappedAngle": 438.57,
+      "pose": "gaze",
+      "center": false,
+      "blink": false,
+      "faceBox": [
+        484,
+        160.99,
+        336,
+        336
+      ],
+      "faceCenter": [
+        652,
+        328.99
+      ]
+    },
+    {
+      "index": 115,
+      "file": "/tracking/dark/frames/frame-0115.webp",
+      "angle": 81.43,
+      "unwrappedAngle": 441.43,
+      "pose": "gaze",
+      "center": false,
+      "blink": false,
+      "faceBox": [
+        484,
+        160.99,
+        336,
+        336
+      ],
+      "faceCenter": [
+        652,
+        328.99
+      ]
+    },
+    {
+      "index": 116,
+      "file": "/tracking/dark/frames/frame-0116.webp",
+      "angle": 84.29,
+      "unwrappedAngle": 444.29,
+      "pose": "gaze",
+      "center": false,
+      "blink": false,
+      "faceBox": [
+        484.99,
+        167.01,
+        324.99,
+        324.99
+      ],
+      "faceCenter": [
+        647.49,
+        329.51
+      ]
+    },
+    {
+      "index": 117,
+      "file": "/tracking/dark/frames/frame-0117.webp",
+      "angle": 87.14,
+      "unwrappedAngle": 447.14,
+      "pose": "gaze",
+      "center": false,
+      "blink": false,
+      "faceBox": [
+        482,
+        167.01,
+        323.01,
+        323.01
+      ],
+      "faceCenter": [
+        643.5,
+        328.51
+      ]
+    },
+    {
+      "index": 118,
+      "file": "/tracking/dark/frames/frame-0118.webp",
+      "angle": 90,
+      "unwrappedAngle": 450,
+      "pose": "gaze",
+      "center": false,
+      "blink": false,
+      "faceBox": [
+        482,
+        167.01,
+        323.01,
+        323.01
+      ],
+      "faceCenter": [
+        643.5,
+        328.51
+      ]
+    },
+    {
+      "index": 119,
+      "file": "/tracking/dark/frames/frame-0119.webp",
+      "angle": 92.05,
+      "unwrappedAngle": 452.05,
+      "pose": "gaze",
+      "center": false,
+      "blink": false,
+      "faceBox": [
+        479.01,
+        167.01,
+        320,
+        320
+      ],
+      "faceCenter": [
+        639.01,
+        327.01
+      ]
+    },
+    {
+      "index": 120,
+      "file": "/tracking/dark/frames/frame-0120.webp",
+      "angle": 94.09,
+      "unwrappedAngle": 454.09,
+      "pose": "gaze",
+      "center": false,
+      "blink": false,
+      "faceBox": [
+        479.01,
+        167.01,
+        320,
+        320
+      ],
+      "faceCenter": [
+        639.01,
+        327.01
+      ]
+    },
+    {
+      "index": 121,
+      "file": "/tracking/dark/frames/frame-0121.webp",
+      "angle": 96.14,
+      "unwrappedAngle": 456.14,
+      "pose": "gaze",
+      "center": false,
+      "blink": false,
+      "faceBox": [
+        472,
+        166,
+        326,
+        326
+      ],
+      "faceCenter": [
+        635.01,
+        328.99
+      ]
+    },
+    {
+      "index": 122,
+      "file": "/tracking/dark/frames/frame-0122.webp",
+      "angle": 98.18,
+      "unwrappedAngle": 458.18,
+      "pose": "gaze",
+      "center": false,
+      "blink": false,
+      "faceBox": [
+        472,
+        166,
+        326,
+        326
+      ],
+      "faceCenter": [
+        635.01,
+        328.99
+      ]
+    },
+    {
+      "index": 123,
+      "file": "/tracking/dark/frames/frame-0123.webp",
+      "angle": 100.23,
+      "unwrappedAngle": 460.23,
+      "pose": "gaze",
+      "center": false,
+      "blink": false,
+      "faceBox": [
+        467.01,
+        160.99,
+        332.99,
+        332.99
+      ],
+      "faceCenter": [
+        633.5,
+        327.49
+      ]
+    },
+    {
+      "index": 124,
+      "file": "/tracking/dark/frames/frame-0124.webp",
+      "angle": 102.27,
+      "unwrappedAngle": 462.27,
+      "pose": "gaze",
+      "center": false,
+      "blink": true,
+      "faceBox": [
+        466,
+        163.01,
+        328,
+        328
+      ],
+      "faceCenter": [
+        630,
+        327.01
+      ]
+    },
+    {
+      "index": 125,
+      "file": "/tracking/dark/frames/frame-0125.webp",
+      "angle": 104.32,
+      "unwrappedAngle": 464.32,
+      "pose": "gaze",
+      "center": false,
+      "blink": false,
+      "faceBox": [
+        466,
+        163.01,
+        328,
+        328
+      ],
+      "faceCenter": [
+        630,
+        327.01
+      ]
+    },
+    {
+      "index": 126,
+      "file": "/tracking/dark/frames/frame-0126.webp",
+      "angle": 106.36,
+      "unwrappedAngle": 466.36,
+      "pose": "gaze",
+      "center": false,
+      "blink": false,
+      "faceBox": [
+        463.01,
+        163.01,
+        327,
+        327.01
+      ],
+      "faceCenter": [
+        626.51,
+        326.51
+      ]
+    },
+    {
+      "index": 127,
+      "file": "/tracking/dark/frames/frame-0127.webp",
+      "angle": 108.41,
+      "unwrappedAngle": 468.41,
+      "pose": "gaze",
+      "center": false,
+      "blink": false,
+      "faceBox": [
+        463.01,
+        163.01,
+        327,
+        327.01
+      ],
+      "faceCenter": [
+        626.51,
+        326.51
+      ]
+    },
+    {
+      "index": 128,
+      "file": "/tracking/dark/frames/frame-0128.webp",
+      "angle": 110.45,
+      "unwrappedAngle": 470.45,
+      "pose": "gaze",
+      "center": false,
+      "blink": false,
+      "faceBox": [
+        463.01,
+        165,
+        324.99,
+        324.99
+      ],
+      "faceCenter": [
+        625.51,
+        327.49
+      ]
+    },
+    {
+      "index": 129,
+      "file": "/tracking/dark/frames/frame-0129.webp",
+      "angle": 112.5,
+      "unwrappedAngle": 472.5,
+      "pose": "gaze",
+      "center": false,
+      "blink": false,
+      "faceBox": [
+        463.01,
+        165,
+        324.99,
+        324.99
+      ],
+      "faceCenter": [
+        625.51,
+        327.49
+      ]
+    },
+    {
+      "index": 130,
+      "file": "/tracking/dark/frames/frame-0130.webp",
+      "angle": 114.55,
+      "unwrappedAngle": 474.55,
+      "pose": "gaze",
+      "center": false,
+      "blink": false,
+      "faceBox": [
+        459.01,
+        159,
+        329,
+        328.99
+      ],
+      "faceCenter": [
+        623.5,
+        323.5
+      ]
+    },
+    {
+      "index": 131,
+      "file": "/tracking/dark/frames/frame-0131.webp",
+      "angle": 116.59,
+      "unwrappedAngle": 476.59,
+      "pose": "gaze",
+      "center": false,
+      "blink": false,
+      "faceBox": [
+        457,
+        160,
+        326,
+        326
+      ],
+      "faceCenter": [
+        620,
+        323.01
+      ]
+    },
+    {
+      "index": 132,
+      "file": "/tracking/dark/frames/frame-0132.webp",
+      "angle": 118.64,
+      "unwrappedAngle": 478.64,
+      "pose": "gaze",
+      "center": false,
+      "blink": false,
+      "faceBox": [
+        457,
+        160,
+        326,
+        326
+      ],
+      "faceCenter": [
+        620,
+        323.01
+      ]
+    },
+    {
+      "index": 133,
+      "file": "/tracking/dark/frames/frame-0133.webp",
+      "angle": 120.68,
+      "unwrappedAngle": 480.68,
+      "pose": "gaze",
+      "center": false,
+      "blink": false,
+      "faceBox": [
+        457,
+        158,
+        327,
+        327.01
+      ],
+      "faceCenter": [
+        620.5,
+        321.5
+      ]
+    },
+    {
+      "index": 134,
+      "file": "/tracking/dark/frames/frame-0134.webp",
+      "angle": 122.73,
+      "unwrappedAngle": 482.73,
+      "pose": "gaze",
+      "center": false,
+      "blink": false,
+      "faceBox": [
+        457,
+        158,
+        327,
+        327.01
+      ],
+      "faceCenter": [
+        620.5,
+        321.5
+      ]
+    },
+    {
+      "index": 135,
+      "file": "/tracking/dark/frames/frame-0135.webp",
+      "angle": 124.77,
+      "unwrappedAngle": 484.77,
+      "pose": "gaze",
+      "center": false,
+      "blink": false,
+      "faceBox": [
+        456,
+        160.99,
+        324,
+        324
+      ],
+      "faceCenter": [
+        618,
+        322.99
+      ]
+    },
+    {
+      "index": 136,
+      "file": "/tracking/dark/frames/frame-0136.webp",
+      "angle": 126.82,
+      "unwrappedAngle": 486.82,
+      "pose": "gaze",
+      "center": false,
+      "blink": false,
+      "faceBox": [
+        451.01,
+        156.99,
+        332.99,
+        332.99
+      ],
+      "faceCenter": [
+        617.5,
+        323.49
+      ]
+    },
+    {
+      "index": 137,
+      "file": "/tracking/dark/frames/frame-0137.webp",
+      "angle": 128.86,
+      "unwrappedAngle": 488.86,
+      "pose": "gaze",
+      "center": false,
+      "blink": false,
+      "faceBox": [
+        451.01,
+        156.99,
+        332.99,
+        332.99
+      ],
+      "faceCenter": [
+        617.5,
+        323.49
+      ]
+    },
+    {
+      "index": 138,
+      "file": "/tracking/dark/frames/frame-0138.webp",
+      "angle": 130.91,
+      "unwrappedAngle": 490.91,
+      "pose": "gaze",
+      "center": false,
+      "blink": false,
+      "faceBox": [
+        450,
+        155.01,
+        336,
+        336
+      ],
+      "faceCenter": [
+        618,
+        323.01
+      ]
+    },
+    {
+      "index": 139,
+      "file": "/tracking/dark/frames/frame-0139.webp",
+      "angle": 132.95,
+      "unwrappedAngle": 492.95,
+      "pose": "gaze",
+      "center": false,
+      "blink": false,
+      "faceBox": [
+        450,
+        155.01,
+        336,
+        336
+      ],
+      "faceCenter": [
+        618,
+        323.01
+      ]
+    },
+    {
+      "index": 140,
+      "file": "/tracking/dark/frames/frame-0140.webp",
+      "angle": 135,
+      "unwrappedAngle": 495,
+      "pose": "gaze",
+      "center": false,
+      "blink": false,
+      "faceBox": [
+        452.99,
+        154,
+        328,
+        328
+      ],
+      "faceCenter": [
+        617,
+        318
+      ]
+    },
+    {
+      "index": 141,
+      "file": "/tracking/dark/frames/frame-0141.webp",
+      "angle": 137.25,
+      "unwrappedAngle": 497.25,
+      "pose": "gaze",
+      "center": false,
+      "blink": false,
+      "faceBox": [
+        452.99,
+        154,
+        328,
+        328
+      ],
+      "faceCenter": [
+        617,
+        318
+      ]
+    },
+    {
+      "index": 142,
+      "file": "/tracking/dark/frames/frame-0142.webp",
+      "angle": 139.5,
+      "unwrappedAngle": 499.5,
+      "pose": "gaze",
+      "center": false,
+      "blink": false,
+      "faceBox": [
+        451.01,
+        152.99,
+        329,
+        328.99
+      ],
+      "faceCenter": [
+        615.5,
+        317.49
+      ]
+    },
+    {
+      "index": 143,
+      "file": "/tracking/dark/frames/frame-0143.webp",
+      "angle": 141.75,
+      "unwrappedAngle": 501.75,
+      "pose": "gaze",
+      "center": false,
+      "blink": false,
+      "faceBox": [
+        452.99,
+        151.01,
+        329,
+        328.99
+      ],
+      "faceCenter": [
+        617.49,
+        315.51
+      ]
+    },
+    {
+      "index": 144,
+      "file": "/tracking/dark/frames/frame-0144.webp",
+      "angle": 144,
+      "unwrappedAngle": 504,
+      "pose": "gaze",
+      "center": false,
+      "blink": false,
+      "faceBox": [
+        452.99,
+        151.01,
+        329,
+        328.99
+      ],
+      "faceCenter": [
+        617.49,
+        315.51
+      ]
+    },
+    {
+      "index": 145,
+      "file": "/tracking/dark/frames/frame-0145.webp",
+      "angle": 146.25,
+      "unwrappedAngle": 506.25,
+      "pose": "gaze",
+      "center": false,
+      "blink": false,
+      "faceBox": [
+        457,
+        152,
+        324,
+        324
+      ],
+      "faceCenter": [
+        618.99,
+        314
+      ]
+    },
+    {
+      "index": 146,
+      "file": "/tracking/dark/frames/frame-0146.webp",
+      "angle": 148.5,
+      "unwrappedAngle": 508.5,
+      "pose": "gaze",
+      "center": false,
+      "blink": false,
+      "faceBox": [
+        457,
+        152,
+        324,
+        324
+      ],
+      "faceCenter": [
+        618.99,
+        314
+      ]
+    },
+    {
+      "index": 147,
+      "file": "/tracking/dark/frames/frame-0147.webp",
+      "angle": 150.75,
+      "unwrappedAngle": 510.75,
+      "pose": "gaze",
+      "center": false,
+      "blink": false,
+      "faceBox": [
+        451.01,
+        146,
+        329,
+        328.99
+      ],
+      "faceCenter": [
+        615.5,
+        310.49
+      ]
+    },
+    {
+      "index": 148,
+      "file": "/tracking/dark/frames/frame-0148.webp",
+      "angle": 153,
+      "unwrappedAngle": 513,
+      "pose": "gaze",
+      "center": false,
+      "blink": false,
+      "faceBox": [
+        451.01,
+        146,
+        329,
+        328.99
+      ],
+      "faceCenter": [
+        615.5,
+        310.49
+      ]
+    },
+    {
+      "index": 149,
+      "file": "/tracking/dark/frames/frame-0149.webp",
+      "angle": 155.25,
+      "unwrappedAngle": 515.25,
+      "pose": "gaze",
+      "center": false,
+      "blink": false,
+      "faceBox": [
+        455,
+        147.01,
+        322,
+        322
+      ],
+      "faceCenter": [
+        616,
+        308
+      ]
+    },
+    {
+      "index": 150,
+      "file": "/tracking/dark/frames/frame-0150.webp",
+      "angle": 157.5,
+      "unwrappedAngle": 517.5,
+      "pose": "gaze",
+      "center": false,
+      "blink": false,
+      "faceBox": [
+        455,
+        144.99,
+        326,
+        326
+      ],
+      "faceCenter": [
+        618,
+        308
+      ]
+    },
+    {
+      "index": 151,
+      "file": "/tracking/dark/frames/frame-0151.webp",
+      "angle": 159.75,
+      "unwrappedAngle": 519.75,
+      "pose": "gaze",
+      "center": false,
+      "blink": false,
+      "faceBox": [
+        455,
+        144.99,
+        326,
+        326
+      ],
+      "faceCenter": [
+        618,
+        308
+      ]
+    },
+    {
+      "index": 152,
+      "file": "/tracking/dark/frames/frame-0152.webp",
+      "angle": 162,
+      "unwrappedAngle": 522,
+      "pose": "gaze",
+      "center": false,
+      "blink": false,
+      "faceBox": [
+        448,
+        135.01,
+        338,
+        338
+      ],
+      "faceCenter": [
+        617,
+        304
+      ]
+    },
+    {
+      "index": 153,
+      "file": "/tracking/dark/frames/frame-0153.webp",
+      "angle": 164.25,
+      "unwrappedAngle": 524.25,
+      "pose": "gaze",
+      "center": false,
+      "blink": false,
+      "faceBox": [
+        448,
+        135.01,
+        338,
+        338
+      ],
+      "faceCenter": [
+        617,
+        304
+      ]
+    },
+    {
+      "index": 154,
+      "file": "/tracking/dark/frames/frame-0154.webp",
+      "angle": 166.5,
+      "unwrappedAngle": 526.5,
+      "pose": "gaze",
+      "center": false,
+      "blink": false,
+      "faceBox": [
+        452,
+        140,
+        332.99,
+        332.99
+      ],
+      "faceCenter": [
+        618.49,
+        306.5
+      ]
+    },
+    {
+      "index": 155,
+      "file": "/tracking/dark/frames/frame-0155.webp",
+      "angle": 168.75,
+      "unwrappedAngle": 528.75,
+      "pose": "gaze",
+      "center": false,
+      "blink": false,
+      "faceBox": [
+        452,
+        140,
+        332.99,
+        332.99
+      ],
+      "faceCenter": [
+        618.49,
+        306.5
+      ]
+    },
+    {
+      "index": 156,
+      "file": "/tracking/dark/frames/frame-0156.webp",
+      "angle": 171,
+      "unwrappedAngle": 531,
+      "pose": "gaze",
+      "center": false,
+      "blink": false,
+      "faceBox": [
+        448.99,
+        132,
+        339.01,
+        339
+      ],
+      "faceCenter": [
+        618.49,
+        301.51
+      ]
+    },
+    {
+      "index": 157,
+      "file": "/tracking/dark/frames/frame-0157.webp",
+      "angle": 173.25,
+      "unwrappedAngle": 533.25,
+      "pose": "gaze",
+      "center": false,
+      "blink": false,
+      "faceBox": [
+        448.99,
+        128,
+        343,
+        343.01
+      ],
+      "faceCenter": [
+        620.5,
+        299.5
+      ]
+    },
+    {
+      "index": 158,
+      "file": "/tracking/dark/frames/frame-0158.webp",
+      "angle": 175.5,
+      "unwrappedAngle": 535.5,
+      "pose": "gaze",
+      "center": false,
+      "blink": false,
+      "faceBox": [
+        448.99,
+        128,
+        343,
+        343.01
+      ],
+      "faceCenter": [
+        620.5,
+        299.5
+      ]
+    },
+    {
+      "index": 159,
+      "file": "/tracking/dark/frames/frame-0159.webp",
+      "angle": 177.75,
+      "unwrappedAngle": 537.75,
+      "pose": "gaze",
+      "center": false,
+      "blink": false,
+      "faceBox": [
+        450,
+        126,
+        340,
+        340
+      ],
+      "faceCenter": [
+        620,
+        296
+      ]
+    },
+    {
+      "index": 160,
+      "file": "/tracking/dark/frames/frame-0160.webp",
+      "angle": 180,
+      "unwrappedAngle": 540,
+      "pose": "gaze",
+      "center": false,
+      "blink": false,
+      "faceBox": [
+        450,
+        126,
+        340,
+        340
+      ],
+      "faceCenter": [
+        620,
+        296
+      ]
+    },
+    {
+      "index": 161,
+      "file": "/tracking/dark/frames/frame-0161.webp",
+      "angle": 182.25,
+      "unwrappedAngle": 542.25,
+      "pose": "gaze",
+      "center": false,
+      "blink": false,
+      "faceBox": [
+        451.01,
+        126,
+        338,
+        338
+      ],
+      "faceCenter": [
+        620,
+        295.01
+      ]
+    },
+    {
+      "index": 162,
+      "file": "/tracking/dark/frames/frame-0162.webp",
+      "angle": 184.5,
+      "unwrappedAngle": 544.5,
+      "pose": "gaze",
+      "center": false,
+      "blink": false,
+      "faceBox": [
+        450,
+        124.99,
+        334,
+        334
+      ],
+      "faceCenter": [
+        617,
+        292
+      ]
+    },
+    {
+      "index": 163,
+      "file": "/tracking/dark/frames/frame-0163.webp",
+      "angle": 186.75,
+      "unwrappedAngle": 546.75,
+      "pose": "gaze",
+      "center": false,
+      "blink": false,
+      "faceBox": [
+        450,
+        124.99,
+        334,
+        334
+      ],
+      "faceCenter": [
+        617,
+        292
+      ]
+    },
+    {
+      "index": 164,
+      "file": "/tracking/dark/frames/frame-0164.webp",
+      "angle": 189,
+      "unwrappedAngle": 549,
+      "pose": "gaze",
+      "center": false,
+      "blink": false,
+      "faceBox": [
+        452,
+        128,
+        332,
+        332
+      ],
+      "faceCenter": [
+        618,
+        294
+      ]
+    },
+    {
+      "index": 165,
+      "file": "/tracking/dark/frames/frame-0165.webp",
+      "angle": 191.25,
+      "unwrappedAngle": 551.25,
+      "pose": "gaze",
+      "center": false,
+      "blink": false,
+      "faceBox": [
+        452,
+        128,
+        332,
+        332
+      ],
+      "faceCenter": [
+        618,
+        294
+      ]
+    },
+    {
+      "index": 166,
+      "file": "/tracking/dark/frames/frame-0166.webp",
+      "angle": 193.5,
+      "unwrappedAngle": 553.5,
+      "pose": "gaze",
+      "center": false,
+      "blink": false,
+      "faceBox": [
+        456,
+        130,
+        324.99,
+        324.99
+      ],
+      "faceCenter": [
+        618.49,
+        292.49
+      ]
+    },
+    {
+      "index": 167,
+      "file": "/tracking/dark/frames/frame-0167.webp",
+      "angle": 195.75,
+      "unwrappedAngle": 555.75,
+      "pose": "gaze",
+      "center": false,
+      "blink": false,
+      "faceBox": [
+        456,
+        130,
+        324.99,
+        324.99
+      ],
+      "faceCenter": [
+        618.49,
+        292.49
+      ]
+    },
+    {
+      "index": 168,
+      "file": "/tracking/dark/frames/frame-0168.webp",
+      "angle": 198,
+      "unwrappedAngle": 558,
+      "pose": "gaze",
+      "center": false,
+      "blink": false,
+      "faceBox": [
+        451.01,
+        124.99,
+        334,
+        334
+      ],
+      "faceCenter": [
+        618,
+        292
+      ]
+    },
+    {
+      "index": 169,
+      "file": "/tracking/dark/frames/frame-0169.webp",
+      "angle": 200.25,
+      "unwrappedAngle": 560.25,
+      "pose": "gaze",
+      "center": false,
+      "blink": false,
+      "faceBox": [
+        447.01,
+        120.99,
+        343,
+        343.01
+      ],
+      "faceCenter": [
+        618.51,
+        292.49
+      ]
+    },
+    {
+      "index": 170,
+      "file": "/tracking/dark/frames/frame-0170.webp",
+      "angle": 202.5,
+      "unwrappedAngle": 562.5,
+      "pose": "gaze",
+      "center": false,
+      "blink": false,
+      "faceBox": [
+        447.01,
+        120.99,
+        343,
+        343.01
+      ],
+      "faceCenter": [
+        618.51,
+        292.49
+      ]
+    },
+    {
+      "index": 171,
+      "file": "/tracking/dark/frames/frame-0171.webp",
+      "angle": 204.75,
+      "unwrappedAngle": 564.75,
+      "pose": "gaze",
+      "center": false,
+      "blink": false,
+      "faceBox": [
+        444.99,
+        116.99,
+        347.01,
+        347.01
+      ],
+      "faceCenter": [
+        618.49,
+        290.5
+      ]
+    },
+    {
+      "index": 172,
+      "file": "/tracking/dark/frames/frame-0172.webp",
+      "angle": 207,
+      "unwrappedAngle": 567,
+      "pose": "gaze",
+      "center": false,
+      "blink": false,
+      "faceBox": [
+        444.99,
+        116.99,
+        347.01,
+        347.01
+      ],
+      "faceCenter": [
+        618.49,
+        290.5
+      ]
+    },
+    {
+      "index": 173,
+      "file": "/tracking/dark/frames/frame-0173.webp",
+      "angle": 209.25,
+      "unwrappedAngle": 569.25,
+      "pose": "gaze",
+      "center": false,
+      "blink": false,
+      "faceBox": [
+        444.99,
+        116.99,
+        347.01,
+        347.01
+      ],
+      "faceCenter": [
+        618.49,
+        290.5
+      ]
+    },
+    {
+      "index": 174,
+      "file": "/tracking/dark/frames/frame-0174.webp",
+      "angle": 211.5,
+      "unwrappedAngle": 571.5,
+      "pose": "gaze",
+      "center": false,
+      "blink": false,
+      "faceBox": [
+        444.99,
+        116.99,
+        347.01,
+        347.01
+      ],
+      "faceCenter": [
+        618.49,
+        290.5
+      ]
+    },
+    {
+      "index": 175,
+      "file": "/tracking/dark/frames/frame-0175.webp",
+      "angle": 213.75,
+      "unwrappedAngle": 573.75,
+      "pose": "gaze",
+      "center": false,
+      "blink": false,
+      "faceBox": [
+        448.99,
+        120.99,
+        340.99,
+        340.99
+      ],
+      "faceCenter": [
+        619.48,
+        291.49
+      ]
+    },
+    {
+      "index": 176,
+      "file": "/tracking/dark/frames/frame-0176.webp",
+      "angle": 216,
+      "unwrappedAngle": 576,
+      "pose": "gaze",
+      "center": false,
+      "blink": false,
+      "faceBox": [
+        452,
+        122,
+        336,
+        336
+      ],
+      "faceCenter": [
+        620,
+        290
+      ]
+    },
+    {
+      "index": 177,
+      "file": "/tracking/dark/frames/frame-0177.webp",
+      "angle": 218.25,
+      "unwrappedAngle": 578.25,
+      "pose": "gaze",
+      "center": false,
+      "blink": false,
+      "faceBox": [
+        452,
+        122,
+        336,
+        336
+      ],
+      "faceCenter": [
+        620,
+        290
+      ]
+    },
+    {
+      "index": 178,
+      "file": "/tracking/dark/frames/frame-0178.webp",
+      "angle": 220.5,
+      "unwrappedAngle": 580.5,
+      "pose": "gaze",
+      "center": false,
+      "blink": false,
+      "faceBox": [
+        452,
+        120.99,
+        336,
+        336
+      ],
+      "faceCenter": [
+        620,
+        288.99
+      ]
+    },
+    {
+      "index": 179,
+      "file": "/tracking/dark/frames/frame-0179.webp",
+      "angle": 222.75,
+      "unwrappedAngle": 582.75,
+      "pose": "gaze",
+      "center": false,
+      "blink": false,
+      "faceBox": [
+        452,
+        120.99,
+        336,
+        336
+      ],
+      "faceCenter": [
+        620,
+        288.99
+      ]
+    },
+    {
+      "index": 180,
+      "file": "/tracking/dark/frames/frame-0180.webp",
+      "angle": 225,
+      "unwrappedAngle": 585,
+      "pose": "gaze",
+      "center": false,
+      "blink": false,
+      "faceBox": [
+        454,
+        123,
+        332.99,
+        332.99
+      ],
+      "faceCenter": [
+        620.5,
+        289.5
+      ]
+    },
+    {
+      "index": 181,
+      "file": "/tracking/dark/frames/frame-0181.webp",
+      "angle": 226.88,
+      "unwrappedAngle": 586.88,
+      "pose": "gaze",
+      "center": false,
+      "blink": false,
+      "faceBox": [
+        454,
+        122,
+        332.99,
+        332.99
+      ],
+      "faceCenter": [
+        620.5,
+        288.5
+      ]
+    },
+    {
+      "index": 182,
+      "file": "/tracking/dark/frames/frame-0182.webp",
+      "angle": 228.75,
+      "unwrappedAngle": 588.75,
+      "pose": "gaze",
+      "center": false,
+      "blink": false,
+      "faceBox": [
+        454,
+        122,
+        332.99,
+        332.99
+      ],
+      "faceCenter": [
+        620.5,
+        288.5
+      ]
+    },
+    {
+      "index": 183,
+      "file": "/tracking/dark/frames/frame-0183.webp",
+      "angle": 230.63,
+      "unwrappedAngle": 590.63,
+      "pose": "gaze",
+      "center": false,
+      "blink": false,
+      "faceBox": [
+        450,
+        119.01,
+        340,
+        340
+      ],
+      "faceCenter": [
+        620,
+        289.01
+      ]
+    },
+    {
+      "index": 184,
+      "file": "/tracking/dark/frames/frame-0184.webp",
+      "angle": 232.5,
+      "unwrappedAngle": 592.5,
+      "pose": "gaze",
+      "center": false,
+      "blink": false,
+      "faceBox": [
+        450,
+        119.01,
+        340,
+        340
+      ],
+      "faceCenter": [
+        620,
+        289.01
+      ]
+    },
+    {
+      "index": 185,
+      "file": "/tracking/dark/frames/frame-0185.webp",
+      "angle": 234.38,
+      "unwrappedAngle": 594.38,
+      "pose": "gaze",
+      "center": false,
+      "blink": false,
+      "faceBox": [
+        451.01,
+        120,
+        336.99,
+        336.99
+      ],
+      "faceCenter": [
+        619.51,
+        288.5
+      ]
+    },
+    {
+      "index": 186,
+      "file": "/tracking/dark/frames/frame-0186.webp",
+      "angle": 236.25,
+      "unwrappedAngle": 596.25,
+      "pose": "gaze",
+      "center": false,
+      "blink": false,
+      "faceBox": [
+        451.01,
+        120,
+        336.99,
+        336.99
+      ],
+      "faceCenter": [
+        619.51,
+        288.5
+      ]
+    },
+    {
+      "index": 187,
+      "file": "/tracking/dark/frames/frame-0187.webp",
+      "angle": 238.13,
+      "unwrappedAngle": 598.13,
+      "pose": "gaze",
+      "center": false,
+      "blink": false,
+      "faceBox": [
+        451.01,
+        120.99,
+        339.01,
+        339
+      ],
+      "faceCenter": [
+        620.51,
+        290.5
+      ]
+    },
+    {
+      "index": 188,
+      "file": "/tracking/dark/frames/frame-0188.webp",
+      "angle": 240,
+      "unwrappedAngle": 600,
+      "pose": "gaze",
+      "center": false,
+      "blink": false,
+      "faceBox": [
+        450,
+        118,
+        344,
+        344
+      ],
+      "faceCenter": [
+        622,
+        290
+      ]
+    },
+    {
+      "index": 189,
+      "file": "/tracking/dark/frames/frame-0189.webp",
+      "angle": 241.88,
+      "unwrappedAngle": 601.88,
+      "pose": "gaze",
+      "center": false,
+      "blink": false,
+      "faceBox": [
+        450,
+        118,
+        344,
+        344
+      ],
+      "faceCenter": [
+        622,
+        290
+      ]
+    },
+    {
+      "index": 190,
+      "file": "/tracking/dark/frames/frame-0190.webp",
+      "angle": 243.75,
+      "unwrappedAngle": 603.75,
+      "pose": "gaze",
+      "center": false,
+      "blink": false,
+      "faceBox": [
+        451.01,
+        123,
+        336,
+        336
+      ],
+      "faceCenter": [
+        619.01,
+        291.01
+      ]
+    },
+    {
+      "index": 191,
+      "file": "/tracking/dark/frames/frame-0191.webp",
+      "angle": 245.63,
+      "unwrappedAngle": 605.63,
+      "pose": "gaze",
+      "center": false,
+      "blink": false,
+      "faceBox": [
+        451.01,
+        123,
+        336,
+        336
+      ],
+      "faceCenter": [
+        619.01,
+        291.01
+      ]
+    },
+    {
+      "index": 192,
+      "file": "/tracking/dark/frames/frame-0192.webp",
+      "angle": 247.5,
+      "unwrappedAngle": 607.5,
+      "pose": "gaze",
+      "center": false,
+      "blink": false,
+      "faceBox": [
+        454,
+        124,
+        332.99,
+        332.99
+      ],
+      "faceCenter": [
+        620.5,
+        290.5
+      ]
+    },
+    {
+      "index": 193,
+      "file": "/tracking/dark/frames/frame-0193.webp",
+      "angle": 249.38,
+      "unwrappedAngle": 609.38,
+      "pose": "gaze",
+      "center": false,
+      "blink": false,
+      "faceBox": [
+        454,
+        124,
+        332.99,
+        332.99
+      ],
+      "faceCenter": [
+        620.5,
+        290.5
+      ]
+    },
+    {
+      "index": 194,
+      "file": "/tracking/dark/frames/frame-0194.webp",
+      "angle": 251.25,
+      "unwrappedAngle": 611.25,
+      "pose": "gaze",
+      "center": false,
+      "blink": false,
+      "faceBox": [
+        452.99,
+        124,
+        336,
+        336
+      ],
+      "faceCenter": [
+        620.99,
+        292
+      ]
+    },
+    {
+      "index": 195,
+      "file": "/tracking/dark/frames/frame-0195.webp",
+      "angle": 253.13,
+      "unwrappedAngle": 613.13,
+      "pose": "gaze",
+      "center": false,
+      "blink": false,
+      "faceBox": [
+        458,
+        130,
+        328,
+        328
+      ],
+      "faceCenter": [
+        622,
+        294
+      ]
+    },
+    {
+      "index": 196,
+      "file": "/tracking/dark/frames/frame-0196.webp",
+      "angle": 255,
+      "unwrappedAngle": 615,
+      "pose": "gaze",
+      "center": false,
+      "blink": false,
+      "faceBox": [
+        458,
+        130,
+        328,
+        328
+      ],
+      "faceCenter": [
+        622,
+        294
+      ]
+    },
+    {
+      "index": 197,
+      "file": "/tracking/dark/frames/frame-0197.webp",
+      "angle": 259.29,
+      "unwrappedAngle": 619.29,
+      "pose": "gaze",
+      "center": false,
+      "blink": false,
+      "faceBox": [
+        448.99,
+        124,
+        347.01,
+        347.01
+      ],
+      "faceCenter": [
+        622.49,
+        297.51
+      ]
+    },
+    {
+      "index": 198,
+      "file": "/tracking/dark/frames/frame-0198.webp",
+      "angle": 263.57,
+      "unwrappedAngle": 623.57,
+      "pose": "gaze",
+      "center": false,
+      "blink": false,
+      "faceBox": [
+        448.99,
+        124,
+        347.01,
+        347.01
+      ],
+      "faceCenter": [
+        622.49,
+        297.51
+      ]
+    },
+    {
+      "index": 199,
+      "file": "/tracking/dark/frames/frame-0199.webp",
+      "angle": 267.86,
+      "unwrappedAngle": 627.86,
+      "pose": "gaze",
+      "center": false,
+      "blink": false,
+      "faceBox": [
+        452.99,
+        124,
+        345,
+        345
+      ],
+      "faceCenter": [
+        625.49,
+        296.49
+      ]
+    },
+    {
+      "index": 200,
+      "file": "/tracking/dark/frames/frame-0200.webp",
+      "angle": 272.14,
+      "unwrappedAngle": 632.14,
+      "pose": "gaze",
+      "center": false,
+      "blink": false,
+      "faceBox": [
+        452.99,
+        124,
+        345,
+        345
+      ],
+      "faceCenter": [
+        625.49,
+        296.49
+      ]
+    },
+    {
+      "index": 201,
+      "file": "/tracking/dark/frames/frame-0201.webp",
+      "angle": 276.43,
+      "unwrappedAngle": 636.43,
+      "pose": "gaze",
+      "center": false,
+      "blink": false,
+      "faceBox": [
+        460,
+        130,
+        334,
+        334
+      ],
+      "faceCenter": [
+        627.01,
+        296.99
+      ]
+    },
+    {
+      "index": 202,
+      "file": "/tracking/dark/frames/frame-0202.webp",
+      "angle": 280.71,
+      "unwrappedAngle": 640.71,
+      "pose": "gaze",
+      "center": false,
+      "blink": false,
+      "faceBox": [
+        455,
+        128,
+        347.01,
+        347.01
+      ],
+      "faceCenter": [
+        628.52,
+        301.51
+      ]
+    },
+    {
+      "index": 203,
+      "file": "/tracking/dark/frames/frame-0203.webp",
+      "angle": 285,
+      "unwrappedAngle": 645,
+      "pose": "gaze",
+      "center": false,
+      "blink": false,
+      "faceBox": [
+        455,
+        128,
+        347.01,
+        347.01
+      ],
+      "faceCenter": [
+        628.52,
+        301.51
+      ]
+    },
+    {
+      "index": 204,
+      "file": "/tracking/dark/frames/frame-0204.webp",
+      "angle": 289.29,
+      "unwrappedAngle": 649.29,
+      "pose": "gaze",
+      "center": false,
+      "blink": false,
+      "faceBox": [
+        460,
+        130,
+        339.01,
+        339
+      ],
+      "faceCenter": [
+        629.51,
+        299.5
+      ]
+    },
+    {
+      "index": 205,
+      "file": "/tracking/dark/frames/frame-0205.webp",
+      "angle": 293.57,
+      "unwrappedAngle": 653.57,
+      "pose": "gaze",
+      "center": false,
+      "blink": false,
+      "faceBox": [
+        460,
+        130,
+        339.01,
+        339
+      ],
+      "faceCenter": [
+        629.51,
+        299.5
+      ]
+    },
+    {
+      "index": 206,
+      "file": "/tracking/dark/frames/frame-0206.webp",
+      "angle": 297.86,
+      "unwrappedAngle": 657.86,
+      "pose": "gaze",
+      "center": false,
+      "blink": false,
+      "faceBox": [
+        459.01,
+        129,
+        343,
+        343.01
+      ],
+      "faceCenter": [
+        630.51,
+        300.49
+      ]
+    },
+    {
+      "index": 207,
+      "file": "/tracking/dark/frames/frame-0207.webp",
+      "angle": 302.14,
+      "unwrappedAngle": 662.14,
+      "pose": "gaze",
+      "center": false,
+      "blink": false,
+      "faceBox": [
+        456,
+        127.01,
+        355.01,
+        355.01
+      ],
+      "faceCenter": [
+        633.5,
+        304.51
+      ]
+    },
+    {
+      "index": 208,
+      "file": "/tracking/dark/frames/frame-0208.webp",
+      "angle": 306.43,
+      "unwrappedAngle": 666.43,
+      "pose": "gaze",
+      "center": false,
+      "blink": false,
+      "faceBox": [
+        456,
+        127.01,
+        355.01,
+        355.01
+      ],
+      "faceCenter": [
+        633.5,
+        304.51
+      ]
+    },
+    {
+      "index": 209,
+      "file": "/tracking/dark/frames/frame-0209.webp",
+      "angle": 310.71,
+      "unwrappedAngle": 670.71,
+      "pose": "gaze",
+      "center": false,
+      "blink": false,
+      "faceBox": [
+        462,
+        132.99,
+        345,
+        345
+      ],
+      "faceCenter": [
+        634.49,
+        305.49
+      ]
+    },
+    {
+      "index": 210,
+      "file": "/tracking/dark/frames/frame-0210.webp",
+      "angle": 315,
+      "unwrappedAngle": 675,
+      "pose": "gaze",
+      "center": false,
+      "blink": false,
+      "faceBox": [
+        462,
+        132.99,
+        345,
+        345
+      ],
+      "faceCenter": [
+        634.49,
+        305.49
+      ]
+    },
+    {
+      "index": 211,
+      "file": "/tracking/dark/frames/frame-0211.webp",
+      "angle": 315,
+      "unwrappedAngle": 675,
+      "pose": "gaze",
+      "center": false,
+      "blink": false,
+      "faceBox": [
+        460,
+        132,
+        346,
+        346
+      ],
+      "faceCenter": [
+        633,
+        304.99
+      ]
+    },
+    {
+      "index": 212,
+      "file": "/tracking/dark/frames/frame-0212.webp",
+      "angle": 315,
+      "unwrappedAngle": 675,
+      "pose": "gaze",
+      "center": false,
+      "blink": false,
+      "faceBox": [
+        460,
+        132,
+        346,
+        346
+      ],
+      "faceCenter": [
+        633,
+        304.99
+      ]
+    },
+    {
+      "index": 213,
+      "file": "/tracking/dark/frames/frame-0213.webp",
+      "angle": 315,
+      "unwrappedAngle": 675,
+      "pose": "gaze",
+      "center": false,
+      "blink": false,
+      "faceBox": [
+        464,
+        135.01,
+        343,
+        343.01
+      ],
+      "faceCenter": [
+        635.51,
+        306.51
+      ]
+    },
+    {
+      "index": 214,
+      "file": "/tracking/dark/frames/frame-0214.webp",
+      "angle": 315,
+      "unwrappedAngle": 675,
+      "pose": "gaze",
+      "center": false,
+      "blink": false,
+      "faceBox": [
+        468.99,
+        140,
+        332.99,
+        332.99
+      ],
+      "faceCenter": [
+        635.48,
+        306.5
+      ]
+    },
+    {
+      "index": 215,
+      "file": "/tracking/dark/frames/frame-0215.webp",
+      "angle": 315,
+      "unwrappedAngle": 675,
+      "pose": "gaze",
+      "center": false,
+      "blink": false,
+      "faceBox": [
+        468.99,
+        140,
+        332.99,
+        332.99
+      ],
+      "faceCenter": [
+        635.48,
+        306.5
+      ]
+    },
+    {
+      "index": 216,
+      "file": "/tracking/dark/frames/frame-0216.webp",
+      "angle": 315,
+      "unwrappedAngle": 675,
+      "pose": "gaze",
+      "center": false,
+      "blink": false,
+      "faceBox": [
+        472,
+        140.99,
+        331.01,
+        331.01
+      ],
+      "faceCenter": [
+        637.5,
+        306.5
+      ]
+    },
+    {
+      "index": 217,
+      "file": "/tracking/dark/frames/frame-0217.webp",
+      "angle": 315,
+      "unwrappedAngle": 675,
+      "pose": "gaze",
+      "center": false,
+      "blink": false,
+      "faceBox": [
+        472,
+        140.99,
+        331.01,
+        331.01
+      ],
+      "faceCenter": [
+        637.5,
+        306.5
+      ]
+    },
+    {
+      "index": 218,
+      "file": "/tracking/dark/frames/frame-0218.webp",
+      "angle": 315,
+      "unwrappedAngle": 675,
+      "pose": "gaze",
+      "center": false,
+      "blink": false,
+      "faceBox": [
+        475.01,
+        142,
+        332,
+        332
+      ],
+      "faceCenter": [
+        641.01,
+        308
+      ]
+    },
+    {
+      "index": 219,
+      "file": "/tracking/dark/frames/frame-0219.webp",
+      "angle": 315,
+      "unwrappedAngle": 675,
+      "pose": "gaze",
+      "center": false,
+      "blink": false,
+      "faceBox": [
+        475.01,
+        142,
+        332,
+        332
+      ],
+      "faceCenter": [
+        641.01,
+        308
+      ]
+    },
+    {
+      "index": 220,
+      "file": "/tracking/dark/frames/frame-0220.webp",
+      "angle": 315,
+      "unwrappedAngle": 675,
+      "pose": "gaze",
+      "center": false,
+      "blink": false,
+      "faceBox": [
+        478,
+        144,
+        330,
+        330
+      ],
+      "faceCenter": [
+        643.01,
+        309
+      ]
+    },
+    {
+      "index": 221,
+      "file": "/tracking/dark/frames/frame-0221.webp",
+      "angle": 315,
+      "unwrappedAngle": 675,
+      "pose": "gaze",
+      "center": false,
+      "blink": false,
+      "faceBox": [
+        476.99,
+        146,
+        330,
+        330
+      ],
+      "faceCenter": [
+        642,
+        311.01
+      ]
+    },
+    {
+      "index": 222,
+      "file": "/tracking/dark/frames/frame-0222.webp",
+      "angle": 315,
+      "unwrappedAngle": 675,
+      "pose": "gaze",
+      "center": false,
+      "blink": false,
+      "faceBox": [
+        476.99,
+        146,
+        330,
+        330
+      ],
+      "faceCenter": [
+        642,
+        311.01
+      ]
+    },
+    {
+      "index": 223,
+      "file": "/tracking/dark/frames/frame-0223.webp",
+      "angle": 315,
+      "unwrappedAngle": 675,
+      "pose": "gaze",
+      "center": false,
+      "blink": false,
+      "faceBox": [
+        476,
+        143.01,
+        332.99,
+        332.99
+      ],
+      "faceCenter": [
+        642.5,
+        309.5
+      ]
+    },
+    {
+      "index": 224,
+      "file": "/tracking/dark/frames/frame-0224.webp",
+      "angle": 315,
+      "unwrappedAngle": 675,
+      "pose": "gaze",
+      "center": false,
+      "blink": false,
+      "faceBox": [
+        476,
+        143.01,
+        332.99,
+        332.99
+      ],
+      "faceCenter": [
+        642.5,
+        309.5
+      ]
+    },
+    {
+      "index": 225,
+      "file": "/tracking/dark/frames/frame-0225.webp",
+      "angle": 315,
+      "unwrappedAngle": 675,
+      "pose": "camera",
+      "center": true,
+      "blink": false,
+      "faceBox": [
+        476,
+        142,
+        336.99,
+        336.99
+      ],
+      "faceCenter": [
+        644.49,
+        310.49
+      ]
+    },
+    {
+      "index": 226,
+      "file": "/tracking/dark/frames/frame-0226.webp",
+      "angle": 315,
+      "unwrappedAngle": 675,
+      "pose": "camera",
+      "center": true,
+      "blink": false,
+      "faceBox": [
+        476,
+        142,
+        336.99,
+        336.99
+      ],
+      "faceCenter": [
+        644.49,
+        310.49
+      ]
+    },
+    {
+      "index": 227,
+      "file": "/tracking/dark/frames/frame-0227.webp",
+      "angle": 315,
+      "unwrappedAngle": 675,
+      "pose": "camera",
+      "center": true,
+      "blink": false,
+      "faceBox": [
+        476,
+        144,
+        334,
+        334
+      ],
+      "faceCenter": [
+        643.01,
+        311.01
+      ]
+    },
+    {
+      "index": 228,
+      "file": "/tracking/dark/frames/frame-0228.webp",
+      "angle": 315,
+      "unwrappedAngle": 675,
+      "pose": "camera",
+      "center": true,
+      "blink": false,
+      "faceBox": [
+        476.99,
+        143.01,
+        332.99,
+        332.99
+      ],
+      "faceCenter": [
+        643.49,
+        309.5
+      ]
+    },
+    {
+      "index": 229,
+      "file": "/tracking/dark/frames/frame-0229.webp",
+      "angle": 315,
+      "unwrappedAngle": 675,
+      "pose": "camera",
+      "center": true,
+      "blink": false,
+      "faceBox": [
+        476.99,
+        143.01,
+        332.99,
+        332.99
+      ],
+      "faceCenter": [
+        643.49,
+        309.5
+      ]
+    },
+    {
+      "index": 230,
+      "file": "/tracking/dark/frames/frame-0230.webp",
+      "angle": 315,
+      "unwrappedAngle": 675,
+      "pose": "camera",
+      "center": true,
+      "blink": false,
+      "faceBox": [
+        476.99,
+        144,
+        334,
+        334
+      ],
+      "faceCenter": [
+        644,
+        311.01
+      ]
+    },
+    {
+      "index": 231,
+      "file": "/tracking/dark/frames/frame-0231.webp",
+      "angle": 315,
+      "unwrappedAngle": 675,
+      "pose": "camera",
+      "center": true,
+      "blink": false,
+      "faceBox": [
+        476.99,
+        144,
+        334,
+        334
+      ],
+      "faceCenter": [
+        644,
+        311.01
+      ]
+    },
+    {
+      "index": 232,
+      "file": "/tracking/dark/frames/frame-0232.webp",
+      "angle": 315,
+      "unwrappedAngle": 675,
+      "pose": "camera",
+      "center": true,
+      "blink": false,
+      "faceBox": [
+        476,
+        142,
+        336.99,
+        336.99
+      ],
+      "faceCenter": [
+        644.49,
+        310.49
+      ]
+    },
+    {
+      "index": 233,
+      "file": "/tracking/dark/frames/frame-0233.webp",
+      "angle": 315,
+      "unwrappedAngle": 675,
+      "pose": "camera",
+      "center": true,
+      "blink": false,
+      "faceBox": [
+        476,
+        142,
+        338,
+        338
+      ],
+      "faceCenter": [
+        644.99,
+        311.01
+      ]
+    },
+    {
+      "index": 234,
+      "file": "/tracking/dark/frames/frame-0234.webp",
+      "angle": 315,
+      "unwrappedAngle": 675,
+      "pose": "camera",
+      "center": true,
+      "blink": false,
+      "faceBox": [
+        476,
+        142,
+        338,
+        338
+      ],
+      "faceCenter": [
+        644.99,
+        311.01
+      ]
+    },
+    {
+      "index": 235,
+      "file": "/tracking/dark/frames/frame-0235.webp",
+      "angle": 315,
+      "unwrappedAngle": 675,
+      "pose": "camera",
+      "center": true,
+      "blink": false,
+      "faceBox": [
+        475.01,
+        144,
+        335.01,
+        335.01
+      ],
+      "faceCenter": [
+        642.51,
+        311.51
+      ]
+    },
+    {
+      "index": 236,
+      "file": "/tracking/dark/frames/frame-0236.webp",
+      "angle": 315,
+      "unwrappedAngle": 675,
+      "pose": "camera",
+      "center": true,
+      "blink": false,
+      "faceBox": [
+        475.01,
+        144,
+        335.01,
+        335.01
+      ],
+      "faceCenter": [
+        642.51,
+        311.51
+      ]
+    },
+    {
+      "index": 237,
+      "file": "/tracking/dark/frames/frame-0237.webp",
+      "angle": 315,
+      "unwrappedAngle": 675,
+      "pose": "camera",
+      "center": true,
+      "blink": false,
+      "faceBox": [
+        474,
+        142,
+        336.99,
+        336.99
+      ],
+      "faceCenter": [
+        642.5,
+        310.49
+      ]
+    },
+    {
+      "index": 238,
+      "file": "/tracking/dark/frames/frame-0238.webp",
+      "angle": 315,
+      "unwrappedAngle": 675,
+      "pose": "camera",
+      "center": true,
+      "blink": false,
+      "faceBox": [
+        474,
+        142,
+        336.99,
+        336.99
+      ],
+      "faceCenter": [
+        642.5,
+        310.49
+      ]
+    },
+    {
+      "index": 239,
+      "file": "/tracking/dark/frames/frame-0239.webp",
+      "angle": 315,
+      "unwrappedAngle": 675,
+      "pose": "camera",
+      "center": true,
+      "blink": false,
+      "faceBox": [
+        472,
+        140,
+        340.99,
+        340.99
+      ],
+      "faceCenter": [
+        642.5,
+        310.49
+      ]
+    }
+  ]
+}
