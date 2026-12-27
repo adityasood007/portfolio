@@ -721,9 +721,10 @@ body[data-surface='light'] .cursor-ring {
   --mp-track: rgba(233, 171, 59, 0.24);
   --mp-shadow: 0 22px 54px rgba(8, 3, 20, 0.52);
   position: fixed;
-  right: max(24px, env(safe-area-inset-right));
-  bottom: max(24px, env(safe-area-inset-bottom));
-  z-index: 50;
+  top: max(38px, env(safe-area-inset-top));
+  right: calc(max(5.2vw, env(safe-area-inset-right)) + 60px);
+  bottom: auto;
+  z-index: 36;
   display: flex;
   flex-direction: column;
   align-items: flex-end;
@@ -745,8 +746,8 @@ body[data-surface='light'] .cursor-ring {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 44px;
-  height: 44px;
+  width: 48px;
+  height: 48px;
   padding: 0;
   border: 1px solid var(--mp-border);
   border-radius: 50%;
@@ -838,8 +839,9 @@ body[data-surface='light'] .cursor-ring {
 
 .music-panel {
   position: absolute;
-  right: 0;
-  bottom: 56px;
+  top: 60px;
+  right: -60px;
+  bottom: auto;
   width: min(300px, calc(100vw - 32px));
   padding: 16px;
   border: 1px solid var(--mp-border);
@@ -847,9 +849,9 @@ body[data-surface='light'] .cursor-ring {
   background: var(--mp-bg);
   color: var(--mp-fg);
   box-shadow: var(--mp-shadow);
-  transform-origin: bottom right;
+  transform-origin: top right;
   opacity: 0;
-  transform: translate3d(0, 10px, 0) scale(0.92);
+  transform: translate3d(0, -10px, 0) scale(0.92);
   visibility: hidden;
   pointer-events: none;
   transition: opacity 0.24s cubic-bezier(0.16, 1, 0.3, 1),
@@ -1201,7 +1203,7 @@ body[data-surface='light'] .cursor-ring {
   position: absolute;
   z-index: 2;
   top: 54px;
-  right: calc(5.2vw + 64px);
+  right: calc(5.2vw + 124px);
   margin: 0;
   color: var(--hero-subtle);
   font-size: 10px;
