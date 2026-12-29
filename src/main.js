@@ -9,17 +9,17 @@ gsap.registerPlugin(ScrollTrigger);
 
 const { profile, projects, skills, timeline } = portfolioData;
 let reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-const STARTUP_ANIMATION_FRAME_COUNT = 61;
-const STARTUP_ANIMATION_FPS = 30;
-const STARTUP_ANIMATION_BACKGROUND = '#140A2B';
-const STARTUP_ANIMATION_GOLD = '#C38935';
+const STARTUP_ANIMATION_FRAME_COUNT = 121;
+const STARTUP_ANIMATION_FPS = 60;
+const STARTUP_ANIMATION_COVER_FRAME = 13;
 const frameProgress = document.getElementById('preloader-progress');
 const frameCount = document.getElementById('preloader-count');
 const frameProgressTrack = frameProgress.parentElement;
 const preloader = document.getElementById('preloader');
 const preloadNote = document.querySelector('.preloader-note');
+const preloaderName = document.getElementById('preloader-name');
 const startupCanvas = document.getElementById('startup-animation');
-const startupContext = startupCanvas.getContext('2d', { alpha: false });
+const startupContext = startupCanvas.getContext('2d', { alpha: true });
 const skipIntroButton = document.getElementById('skip-intro');
 let entranceState = 'loading';
 let preloadAssetsLoaded = 0;
@@ -67,6 +67,7 @@ themeToggle.addEventListener('click', () => {
 
 document.getElementById('hero-name').textContent = profile.name;
 document.getElementById('menu-mark-name').textContent = profile.name;
+if (preloaderName) preloaderName.textContent = profile.name;
 document.getElementById('hero-bio').textContent =
   'I build fast, reliable full-stack products and expressive interfaces with thoughtful motion.';
 document.getElementById('contact-email').textContent = profile.email;
@@ -215,9 +216,13 @@ function transitionEntranceState(nextState) {
   preloader.dataset.state = nextState;
   preloader.classList.toggle('is-intro', nextState === 'intro');
 
+  if (nextState === 'intro') {
+    document.body.classList.add('is-intro-active');
+  }
+
   if (nextState === 'ready') {
     skipIntroButton.hidden = true;
-    document.body.classList.remove('is-loading');
+    document.body.classList.remove('is-loading', 'is-intro-active');
     preloader.classList.add('is-done');
   }
 }
@@ -260,32 +265,20 @@ async function preloadFrames(frames, resolvePath, onProgress) {
   return loaded;
 }
 
-function startupFramePath(variant, index) {
+function startupFramePath(index) {
   const frameName = String(index).padStart(4, '0');
-  return `/startup-animation/${variant}/frame-${frameName}.webp`;
+  return `/startup-animation/frame-${frameName}.webp`;
 }
 
-async function preloadStartupSequence(variant) {
-  const frameBlobs = Array(STARTUP_ANIMATION_FRAME_COUNT);
-  const frameBitmaps = new Map();
+async function preloadStartupSequence() {
+  const frameBitmaps = Array(STARTUP_ANIMATION_FRAME_COUNT);
   let nextIndex = 0;
-  const workerCount = Math.min(4, STARTUP_ANIMATION_FRAME_COUNT);
+  const workerCount = Math.min(8, STARTUP_ANIMATION_FRAME_COUNT);
 
   const workers = Array.from({ length: workerCount }, async () => {
     while (nextIndex < STARTUP_ANIMATION_FRAME_COUNT) {
       const index = nextIndex++;
-      const path = startupFramePath(variant, index);
-      const response = await fetch(path);
-      if (!response.ok) throw new Error(`Could not load intro frame ${path}: ${response.status}`);
-      const blob = await response.blob();
-      const bitmap = await createImageBitmap(blob);
-      if (bitmap.width === 0 || bitmap.height === 0) {
-        bitmap.close();
-        throw new Error(`Decoded intro frame has no dimensions: ${path}`);
-      }
-      frameBlobs[index] = blob;
-      if (index < 2) frameBitmaps.set(index, bitmap);
-      else bitmap.close();
+      frameBitmaps[index] = await loadBitmap(startupFramePath(index));
       markPreloadAsset();
     }
   });
@@ -293,187 +286,139 @@ async function preloadStartupSequence(variant) {
   const results = await Promise.allSettled(workers);
   const failedWorker = results.find((result) => result.status === 'rejected');
   if (failedWorker) {
-    frameBitmaps.forEach((bitmap) => bitmap.close());
+    frameBitmaps.forEach((bitmap) => bitmap?.close());
     throw failedWorker.reason;
   }
 
-  let logoBitmap;
-  try {
-    const originalLogo = await loadBitmap('/images/aditya-sood-mark.png');
-    const tintedLogo = await tintLogo(originalLogo);
-    logoBitmap = tintedLogo.bitmap;
-    markPreloadAsset();
-    return {
-      variant,
-      frameBlobs,
-      frameBitmaps,
-      logoBitmap,
-      logoBounds: tintedLogo.bounds,
-    };
-  } catch (error) {
-    frameBitmaps.forEach((bitmap) => bitmap.close());
-    if (logoBitmap) logoBitmap.close();
-    throw error;
-  }
+  return { frameBitmaps };
 }
 
-async function tintLogo(originalBitmap) {
-  const canvas = document.createElement('canvas');
-  canvas.width = originalBitmap.width;
-  canvas.height = originalBitmap.height;
-  const context = canvas.getContext('2d', { willReadFrequently: true });
-  context.drawImage(originalBitmap, 0, 0);
-  originalBitmap.close();
-  context.globalCompositeOperation = 'source-in';
-  context.fillStyle = STARTUP_ANIMATION_GOLD;
-  context.fillRect(0, 0, canvas.width, canvas.height);
-  context.globalCompositeOperation = 'source-over';
+let startupCanvasCssWidth = 0;
+let startupCanvasCssHeight = 0;
+let startupCanvasPixelRatio = 1;
 
-  const { data } = context.getImageData(0, 0, canvas.width, canvas.height);
-  let left = canvas.width;
-  let top = canvas.height;
-  let right = 0;
-  let bottom = 0;
-  for (let y = 0; y < canvas.height; y += 1) {
-    for (let x = 0; x < canvas.width; x += 1) {
-      if (data[(y * canvas.width + x) * 4 + 3] === 0) continue;
-      left = Math.min(left, x);
-      top = Math.min(top, y);
-      right = Math.max(right, x + 1);
-      bottom = Math.max(bottom, y + 1);
-    }
-  }
-  if (right <= left || bottom <= top) {
-    throw new Error('The AS logo image is fully transparent.');
+function drawStartupFrame(frameBitmap) {
+  const width = Math.max(1, startupCanvas.clientWidth || window.innerWidth);
+  const height = Math.max(1, startupCanvas.clientHeight || window.innerHeight);
+  const pixelRatio = width < 960 ? Math.min(window.devicePixelRatio || 1, 2) : 1;
+  if (
+    width !== startupCanvasCssWidth
+    || height !== startupCanvasCssHeight
+    || pixelRatio !== startupCanvasPixelRatio
+  ) {
+    startupCanvasCssWidth = width;
+    startupCanvasCssHeight = height;
+    startupCanvasPixelRatio = pixelRatio;
+    startupCanvas.width = Math.round(width * pixelRatio);
+    startupCanvas.height = Math.round(height * pixelRatio);
+    startupContext.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+    startupContext.imageSmoothingEnabled = true;
+    startupContext.imageSmoothingQuality = 'medium';
   }
 
-  return {
-    bitmap: await createImageBitmap(canvas),
-    bounds: { x: left, y: top, width: right - left, height: bottom - top },
-  };
-}
+  startupContext.clearRect(0, 0, width, height);
 
-function getStartupLogoMotion(frameIndex) {
-  if (frameIndex < 8) return { widthRatio: 0, opacity: 0 };
-  if (frameIndex === 8) return { widthRatio: 0.6, opacity: 1 };
-  if (frameIndex === 9 || frameIndex === 46) return { widthRatio: 0.48, opacity: 1 };
-  if (frameIndex <= 45) return { widthRatio: 0.08, opacity: 1 };
-  if (frameIndex === 47) return { widthRatio: 0.6, opacity: 1 };
-  return {
-    widthRatio: 0.6,
-    opacity: Math.max(
-      0,
-      1 - (frameIndex - 47) / (STARTUP_ANIMATION_FRAME_COUNT - 1 - 47)
-    ),
-  };
-}
-
-function drawStartupFrame(frameBitmap, frameIndex, assets) {
-  const width = Math.max(1, startupCanvas.clientWidth);
-  const height = Math.max(1, startupCanvas.clientHeight);
-  const pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
-  const targetWidth = Math.round(width * pixelRatio);
-  const targetHeight = Math.round(height * pixelRatio);
-  if (startupCanvas.width !== targetWidth || startupCanvas.height !== targetHeight) {
-    startupCanvas.width = targetWidth;
-    startupCanvas.height = targetHeight;
-  }
-
-  startupContext.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
-  startupContext.imageSmoothingEnabled = true;
-  startupContext.imageSmoothingQuality = 'high';
-  startupContext.fillStyle = STARTUP_ANIMATION_BACKGROUND;
-  startupContext.fillRect(0, 0, width, height);
-
-  const stageScale = Math.min(width / frameBitmap.width, height / frameBitmap.height);
+  const stageScale = Math.max(width / frameBitmap.width, height / frameBitmap.height);
   const stageWidth = frameBitmap.width * stageScale;
   const stageHeight = frameBitmap.height * stageScale;
   const stageX = (width - stageWidth) / 2;
   const stageY = (height - stageHeight) / 2;
   startupContext.drawImage(frameBitmap, stageX, stageY, stageWidth, stageHeight);
-
-  const { widthRatio, opacity } = getStartupLogoMotion(frameIndex);
-  if (widthRatio === 0 || opacity === 0) return;
-
-  const { x, y, width: logoSourceWidth, height: logoSourceHeight } = assets.logoBounds;
-  const logoWidth = stageWidth * widthRatio;
-  const logoHeight = logoWidth * (logoSourceHeight / logoSourceWidth);
-  startupContext.globalAlpha = opacity;
-  startupContext.drawImage(
-    assets.logoBitmap,
-    x,
-    y,
-    logoSourceWidth,
-    logoSourceHeight,
-    stageX + (stageWidth - logoWidth) / 2,
-    stageY + (stageHeight - logoHeight) / 2,
-    logoWidth,
-    logoHeight
-  );
-  startupContext.globalAlpha = 1;
 }
 
-function releaseStartupAssets(assets, cachedFrames) {
-  cachedFrames.forEach((bitmap) => bitmap.close());
-  cachedFrames.clear();
-  assets.frameBitmaps.forEach((bitmap) => bitmap.close());
-  assets.frameBitmaps.clear();
-  assets.logoBitmap.close();
-  assets.frameBlobs.length = 0;
+function releaseStartupAssets(assets) {
+  assets.frameBitmaps.forEach((bitmap) => bitmap?.close());
+  assets.frameBitmaps.length = 0;
 }
 
-function playStartupAnimation(assets) {
+function updateStartupBrandText(elapsedMs) {
+  if (!preloaderName) return;
+  const frameProgress = (elapsedMs * STARTUP_ANIMATION_FPS) / 1000;
+
+  let opacity = 0;
+  let scale = 1;
+  let blur = 0;
+
+  if (frameProgress < 14) {
+    opacity = 0;
+  } else if (frameProgress < 24) {
+    const t = Math.min(1, (frameProgress - 14) / 10);
+    const eased = 1 - (1 - t) ** 3;
+    opacity = Math.min(1, (frameProgress - 14) / 6);
+    scale = 1.85 - 0.85 * eased;
+    blur = (1 - eased) * 5;
+  } else if (frameProgress <= 90) {
+    const holdT = (frameProgress - 24) / (90 - 24);
+    opacity = 1;
+    scale = 1 + 0.03 * holdT;
+    blur = 0;
+  } else if (frameProgress < 96) {
+    const t = Math.min(1, (frameProgress - 90) / 6);
+    const eased = t * t;
+    opacity = 1 - t;
+    scale = 1.03 + 0.72 * eased;
+    blur = eased * 5;
+  } else {
+    opacity = 0;
+  }
+
+  preloaderName.style.opacity = opacity.toFixed(3);
+  preloaderName.style.transform = `scale(${scale.toFixed(4)})`;
+  preloaderName.style.filter = blur > 0.05 ? `blur(${blur.toFixed(2)}px)` : 'none';
+}
+
+function playStartupAnimation(assets, onCover) {
   if (!assets || entranceState !== 'loading') return Promise.resolve();
 
   transitionEntranceState('intro');
   skipIntroButton.hidden = false;
+  updateStartupBrandText(0);
 
   return new Promise((resolve) => {
-    const frameCache = new Map(assets.frameBitmaps);
-    assets.frameBitmaps.clear();
-    const pendingFrames = new Set();
     let startedAt = null;
     let lastFrame = -1;
+    let releasedThrough = -1;
     let animationFrame = 0;
     let finished = false;
+    let covered = false;
+    let needsRedraw = false;
 
-    function finish() {
+    function triggerCover() {
+      if (covered) return;
+      covered = true;
+      if (onCover) onCover();
+    }
+
+    function finish(completedNaturally = false) {
       if (finished) return;
       finished = true;
       window.cancelAnimationFrame(animationFrame);
-      skipIntroButton.removeEventListener('click', finish);
+      skipIntroButton.removeEventListener('click', handleSkip);
       window.removeEventListener('keydown', handleKeyDown);
+      window.removeEventListener('resize', handleResize);
       skipIntroButton.hidden = true;
-      releaseStartupAssets(assets, frameCache);
+      triggerCover();
+      if (completedNaturally) {
+        if (preloaderName) preloaderName.style.opacity = '0';
+        startupContext.save();
+        startupContext.setTransform(1, 0, 0, 1, 0, 0);
+        startupContext.clearRect(0, 0, startupCanvas.width, startupCanvas.height);
+        startupContext.restore();
+      }
+      releaseStartupAssets(assets);
       resolve();
     }
 
-    function handleKeyDown(event) {
-      if (event.key === 'Escape') finish();
+    function handleSkip() {
+      finish(false);
     }
 
-    function queueFrame(index) {
-      if (
-        index >= STARTUP_ANIMATION_FRAME_COUNT
-        || frameCache.has(index)
-        || pendingFrames.has(index)
-      ) return;
+    function handleKeyDown(event) {
+      if (event.key === 'Escape') finish(false);
+    }
 
-      pendingFrames.add(index);
-      createImageBitmap(assets.frameBlobs[index])
-        .then((bitmap) => {
-          pendingFrames.delete(index);
-          if (finished) {
-            bitmap.close();
-            return;
-          }
-          frameCache.set(index, bitmap);
-        })
-        .catch((error) => {
-          pendingFrames.delete(index);
-          console.error(`Could not decode intro frame ${index}:`, error);
-          finish();
-        });
+    function handleResize() {
+      needsRedraw = true;
     }
 
     function tick(time) {
@@ -485,33 +430,33 @@ function playStartupAnimation(assets) {
         Math.floor((elapsed * STARTUP_ANIMATION_FPS) / 1000)
       );
 
-      queueFrame(frameIndex);
-      queueFrame(frameIndex + 1);
-      queueFrame(frameIndex + 2);
+      updateStartupBrandText(elapsed);
 
-      const bitmap = frameCache.get(frameIndex);
-      if (bitmap && frameIndex !== lastFrame) {
-        drawStartupFrame(bitmap, frameIndex, assets);
+      const bitmap = assets.frameBitmaps[frameIndex];
+      if (bitmap && (frameIndex !== lastFrame || needsRedraw)) {
+        drawStartupFrame(bitmap);
         lastFrame = frameIndex;
-        for (const [index, cachedBitmap] of frameCache) {
-          if (index < frameIndex) {
-            cachedBitmap.close();
-            frameCache.delete(index);
-          }
+        needsRedraw = false;
+        if (frameIndex >= STARTUP_ANIMATION_COVER_FRAME) {
+          triggerCover();
+        }
+        while (releasedThrough + 1 < frameIndex) {
+          releasedThrough += 1;
+          assets.frameBitmaps[releasedThrough]?.close();
+          assets.frameBitmaps[releasedThrough] = null;
         }
       }
 
       if (elapsed >= (STARTUP_ANIMATION_FRAME_COUNT / STARTUP_ANIMATION_FPS) * 1000) {
-        finish();
+        finish(true);
         return;
       }
       animationFrame = window.requestAnimationFrame(tick);
     }
 
-    skipIntroButton.addEventListener('click', finish);
+    skipIntroButton.addEventListener('click', handleSkip);
     window.addEventListener('keydown', handleKeyDown);
-    queueFrame(2);
-    queueFrame(3);
+    window.addEventListener('resize', handleResize, { passive: true });
     animationFrame = window.requestAnimationFrame(tick);
   });
 }
@@ -1137,13 +1082,14 @@ async function start() {
   preloadAssetsLoaded = 0;
   preloadAssetsTotal = TRACKING_CONFIGS[initialTheme].expectedFrames
     + 3
-    + 2
-    + (reduceMotion ? 0 : STARTUP_ANIMATION_FRAME_COUNT + 1);
+    + 3
+    + (reduceMotion ? 0 : STARTUP_ANIMATION_FRAME_COUNT);
   updatePreloadProgress();
 
   const initialTrackingPromise = loadTrackingSet(initialTheme, markPreloadAsset);
   const fontPromise = Promise.allSettled([
     document.fonts.load('400 16px "Geist Variable"'),
+    document.fonts.load('700 48px "Geist Variable"'),
     document.fonts.load('400 16px "Dancing Script"'),
   ]).then((results) => {
     results.forEach((result) => {
@@ -1153,10 +1099,9 @@ async function start() {
       markPreloadAsset();
     });
   });
-  const startupVariant = window.matchMedia('(max-width: 620px)').matches ? 'mobile' : 'desktop';
   const startupAssetsPromise = reduceMotion
     ? Promise.resolve(null)
-    : preloadStartupSequence(startupVariant).catch((error) => {
+    : preloadStartupSequence().catch((error) => {
       preloadNote.textContent = 'The intro could not be prepared. Opening your portfolio…';
       console.error('Could not preload the startup animation:', error);
       return null;
@@ -1169,29 +1114,27 @@ async function start() {
   ]);
   const startupAssets = startupResult.status === 'fulfilled' ? startupResult.value : null;
   if (trackingResult.status === 'rejected' || fontsResult.status === 'rejected') {
-    if (startupAssets) releaseStartupAssets(startupAssets, new Map());
+    if (startupAssets) releaseStartupAssets(startupAssets);
     throw trackingResult.status === 'rejected' ? trackingResult.reason : fontsResult.reason;
   }
 
   const initialSet = trackingResult.value;
   let activeSet = initialSet;
   const trackingSets = { [initialTheme]: activeSet };
-  const alternatePromise = loadTrackingSet(alternateTheme)
-    .then((set) => {
-      trackingSets[alternateTheme] = set;
-      return set;
-    })
-    .catch((error) => {
-      console.warn(`Background preload for ${alternateTheme} tracking set failed:`, error);
-      return null;
-    });
-
-  if (startupAssets) {
-    preloadNote.textContent = 'Everything is ready. Starting the intro…';
-    await new Promise((resolve) => window.requestAnimationFrame(resolve));
-    await playStartupAnimation(startupAssets);
-  } else if (reduceMotion) {
-    preloadNote.textContent = 'Opening your portfolio…';
+  let alternatePromise = null;
+  function ensureAlternateTrackingLoaded() {
+    if (!alternatePromise) {
+      alternatePromise = loadTrackingSet(alternateTheme)
+        .then((set) => {
+          trackingSets[alternateTheme] = set;
+          return set;
+        })
+        .catch((error) => {
+          console.warn(`Background preload for ${alternateTheme} tracking set failed:`, error);
+          return null;
+        });
+    }
+    return alternatePromise;
   }
 
   let heroHasPointer = false;
@@ -1217,7 +1160,7 @@ async function start() {
 
   window.addEventListener('portfolio-theme-change', async (event) => {
     const nextTheme = event.detail?.theme === 'light' ? 'light' : 'dark';
-    const nextSet = trackingSets[nextTheme] || (await alternatePromise);
+    const nextSet = trackingSets[nextTheme] || (await ensureAlternateTrackingLoaded());
     if (!nextSet || document.documentElement.dataset.theme !== nextTheme) return;
     activeSet = nextSet;
     if (heroHasPointer && !heroScrollActive) {
@@ -1272,6 +1215,7 @@ async function start() {
       syncTouch: false,
     });
   if (lenis) {
+    lenis.stop();
     lenis.on('scroll', () => {
       ScrollTrigger.update();
       updateScrollTracking();
@@ -1601,38 +1545,17 @@ async function start() {
     };
   }
 
-  setCustomCursor();
   let pageTransition = null;
   const drawerController = initNavigationDrawer(() => (pageTransition ? pageTransition.isBusy() : false));
   pageTransition = createPageTransitionController(lenis, drawerController.close, updateScrollTracking);
-  initAnimations();
-  drawHero({ frame: activeSet.centerFrame, centered: reduceMotion });
-  drawContact({ frame: activeSet.centerFrame, centered: true });
-  transitionEntranceState('ready');
-
-  if (window.location.hash && window.location.hash !== '#hero') {
-    const initialTarget = document.querySelector(window.location.hash);
-    if (initialTarget) {
-      pageTransition.scrollToTargetImmediate(initialTarget, window.location.hash);
-      pageTransition.syncActiveLinks(window.location.hash);
-    }
-  }
 
   const redrawStatic = () => {
     drawHero({ frame: activeSet.centerFrame, centered: true });
     drawContact({ frame: activeSet.centerFrame, centered: true });
   };
-  document.addEventListener('fullscreenchange', () => {
-    ScrollTrigger.refresh();
-    if (reduceMotion) redrawStatic();
-  });
-
-  if (reduceMotion) {
-    window.addEventListener('resize', redrawStatic, { passive: true });
-    return;
-  }
 
   let lastTime = 0;
+  let renderLoopStarted = false;
   function render(time) {
     const dt = lastTime === 0 ? 1 / 60 : Math.min((time - lastTime) / 1000, 1 / 30);
     lastTime = time;
@@ -1657,8 +1580,49 @@ async function start() {
     requestAnimationFrame(render);
   }
 
-  requestAnimationFrame(render);
+  // Prepare static homepage layout & portraits before the intro starts so playback has zero layout/render contention.
+  initAnimations();
+  drawHero({ frame: activeSet.centerFrame, centered: reduceMotion });
+  drawContact({ frame: activeSet.centerFrame, centered: true });
+
+  if (window.location.hash && window.location.hash !== '#hero') {
+    const initialTarget = document.querySelector(window.location.hash);
+    if (initialTarget) {
+      pageTransition.scrollToTargetImmediate(initialTarget, window.location.hash);
+      pageTransition.syncActiveLinks(window.location.hash);
+    }
+  }
+
+  document.addEventListener('fullscreenchange', () => {
+    ScrollTrigger.refresh();
+    if (reduceMotion) redrawStatic();
+  });
+
+  if (reduceMotion) {
+    window.addEventListener('resize', redrawStatic, { passive: true });
+  }
+
+  if (startupAssets) {
+    preloadNote.textContent = 'Everything is ready. Starting the intro…';
+    await new Promise((resolve) => window.requestAnimationFrame(resolve));
+    await playStartupAnimation(startupAssets, () => {
+      preloader.classList.add('is-covered');
+      document.body.classList.remove('is-loading');
+    });
+  } else if (reduceMotion) {
+    preloadNote.textContent = 'Opening your portfolio…';
+  }
+
+  document.body.classList.remove('is-loading');
+  transitionEntranceState('ready');
+  setCustomCursor();
+  if (lenis) lenis.start();
+  if (!reduceMotion && !renderLoopStarted) {
+    renderLoopStarted = true;
+    requestAnimationFrame(render);
+  }
   ScrollTrigger.refresh();
+  ensureAlternateTrackingLoaded();
 }
 
 function initMusicPlayer() {
