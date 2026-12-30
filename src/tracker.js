@@ -207,14 +207,28 @@ export function createFaceTracker({
     return { frame: currentFrame, centered: false };
   }
 
+  function syncState(angle, centered = false) {
+    activeSpoke = null;
+    currentAngle = normalizeAngle(angle);
+    targetAngle = currentAngle;
+    centerTarget = centered;
+    currentFrame = getNearestFrame(currentAngle);
+    const framePosition = directionalPosition.get(currentFrame.index);
+    if (framePosition !== undefined) circlePosition = framePosition;
+  }
+
   return {
     tick,
     setTarget,
+    syncState,
     get currentAngle() {
       return currentAngle;
     },
     get currentFrame() {
       return currentFrame;
+    },
+    get isCentered() {
+      return centerTarget;
     },
   };
 }

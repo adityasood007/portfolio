@@ -409,14 +409,14 @@ function createMobileFrameCache(
     return lastDrawnBySlot.get(slot) || centerEntry;
   }
 
-  function close() {
+  function close({ keepCenter = false } = {}) {
     disposed = true;
     cache.forEach((entry) => entry.bitmap.close());
     cache.clear();
     inFlight.clear();
     lastDrawnBySlot.clear();
     blobs.clear();
-    centerBitmap?.close();
+    if (!keepCenter) centerBitmap?.close();
   }
 
   return { get, close };
@@ -1169,7 +1169,7 @@ const TRACKING_CONFIGS = {
   },
 };
 
-async function loadTrackingSet(theme, onAssetLoaded = null) {
+async function loadTrackingSet(theme, onAssetLoaded = null, reuseCenterBitmap = null) {
   const config = TRACKING_CONFIGS[theme === 'light' ? 'light' : 'dark'];
   const [manifestResponse, spokesResponse] = await Promise.all([
     fetch(config.manifestUrl),
@@ -1192,14 +1192,21 @@ async function loadTrackingSet(theme, onAssetLoaded = null) {
     throw new Error(`Expected ${config.expectedFrames} portrait frames for ${theme}, received ${frames.length}.`);
   }
 
+  const centerPromise = reuseCenterBitmap
+    ? Promise.resolve(reuseCenterBitmap).then((bitmap) => {
+      if (onAssetLoaded) onAssetLoaded();
+      return bitmap;
+    })
+    : loadBitmap(config.centerUrl, 0).then((bitmap) => {
+      if (onAssetLoaded) onAssetLoaded();
+      return bitmap;
+    });
+
   const [framesResult, centerResult] = await Promise.allSettled([
     IS_MOBILE_DEVICE
       ? preloadFrameBlobs(frames, config.resolvePath, onAssetLoaded)
       : preloadFrames(frames, config.resolvePath, onAssetLoaded),
-    loadBitmap(config.centerUrl, 0).then((bitmap) => {
-      if (onAssetLoaded) onAssetLoaded();
-      return bitmap;
-    }),
+    centerPromise,
   ]);
   if (framesResult.status === 'rejected' || centerResult.status === 'rejected') {
     if (framesResult.status === 'fulfilled') {
@@ -1209,7 +1216,9 @@ async function loadTrackingSet(theme, onAssetLoaded = null) {
         framesResult.value.forEach((bitmap) => bitmap.close());
       }
     }
-    if (centerResult.status === 'fulfilled') centerResult.value.close();
+    if (centerResult.status === 'fulfilled' && centerResult.value !== reuseCenterBitmap) {
+      centerResult.value.close();
+    }
     throw framesResult.status === 'rejected' ? framesResult.reason : centerResult.reason;
   }
 
@@ -1322,25 +1331,50 @@ async function start() {
   const initialSet = trackingResult.value;
   let activeSet = initialSet;
   let activeThemeName = initialTheme;
+  let pendingTheme = null;
   const trackingSets = { [initialTheme]: activeSet };
   const themePromises = {};
+  const previewCenters = { [initialTheme]: initialSet.centerBitmap };
+  const previewPromises = {};
 
-  function releaseTrackingSet(set) {
+  function releaseTrackingSet(set, { keepCenter = false } = {}) {
     if (!set) return;
     if (set.frameCache) {
-      set.frameCache.close();
+      set.frameCache.close({ keepCenter });
       return;
     }
     set.frameBitmaps?.forEach((bitmap) => bitmap?.close());
     set.frameBitmaps?.clear();
-    set.centerBitmap?.close();
+    if (!keepCenter) set.centerBitmap?.close();
+  }
+
+  function ensurePreviewCenter(theme) {
+    if (previewCenters[theme]) return Promise.resolve(previewCenters[theme]);
+    if (!previewPromises[theme]) {
+      previewPromises[theme] = loadBitmap(TRACKING_CONFIGS[theme].centerUrl, 0)
+        .then((bitmap) => {
+          if (previewCenters[theme]) {
+            bitmap.close();
+            return previewCenters[theme];
+          }
+          previewCenters[theme] = bitmap;
+          return bitmap;
+        })
+        .catch((error) => {
+          console.warn(`Could not preload ${theme} preview center frame:`, error);
+          delete previewPromises[theme];
+          return null;
+        });
+    }
+    return previewPromises[theme];
   }
 
   function ensureTrackingLoaded(theme) {
     if (trackingSets[theme]) return Promise.resolve(trackingSets[theme]);
     if (!themePromises[theme]) {
-      themePromises[theme] = loadTrackingSet(theme)
+      themePromises[theme] = loadTrackingSet(theme, null, previewCenters[theme] || null)
         .then((set) => {
+          previewCenters[theme] = set.centerBitmap;
           trackingSets[theme] = set;
           return set;
         })
@@ -1379,6 +1413,10 @@ async function start() {
   });
 
   function drawHero(result, blinkProgress = 0) {
+    if (pendingTheme && previewCenters[pendingTheme]) {
+      drawHeroFrame(heroCanvas, heroContext, previewCenters[pendingTheme], activeSet.centerFrame, blinkProgress);
+      return;
+    }
     if (result.centered) {
       drawHeroFrame(heroCanvas, heroContext, activeSet.centerBitmap, activeSet.centerFrame, blinkProgress);
       return;
@@ -1397,6 +1435,10 @@ async function start() {
 
   function drawContact(result, blinkProgress = 0) {
     if (!contactCanvas || !contactContext) return;
+    if (pendingTheme && previewCenters[pendingTheme]) {
+      drawContactFrame(contactCanvas, contactContext, previewCenters[pendingTheme], activeSet.centerFrame, blinkProgress);
+      return;
+    }
     if (result.centered) {
       drawContactFrame(contactCanvas, contactContext, activeSet.centerBitmap, activeSet.centerFrame, blinkProgress);
       return;
@@ -1415,14 +1457,55 @@ async function start() {
 
   window.addEventListener('portfolio-theme-change', async (event) => {
     const nextTheme = event.detail?.theme === 'light' ? 'light' : 'dark';
+    if (nextTheme === activeThemeName && trackingSets[nextTheme]) {
+      pendingTheme = null;
+      if (reduceMotion) {
+        drawHero({ frame: activeSet.centerFrame, centered: true });
+        drawContact({ frame: activeSet.centerFrame, centered: true });
+      }
+      return;
+    }
+
+    if (trackingSets[nextTheme]) {
+      pendingTheme = null;
+    } else {
+      pendingTheme = nextTheme;
+      ensurePreviewCenter(nextTheme).then((bitmap) => {
+        if (reduceMotion && bitmap && pendingTheme === nextTheme && document.documentElement.dataset.theme === nextTheme) {
+          drawHero({ frame: activeSet.centerFrame, centered: true });
+          drawContact({ frame: activeSet.centerFrame, centered: true });
+        }
+      });
+    }
+
     const nextSet = await ensureTrackingLoaded(nextTheme);
-    if (!nextSet || document.documentElement.dataset.theme !== nextTheme) return;
+    if (!nextSet) {
+      if (document.documentElement.dataset.theme === nextTheme) pendingTheme = null;
+      return;
+    }
+    if (document.documentElement.dataset.theme !== nextTheme) {
+      if (IS_MOBILE_DEVICE && nextSet !== activeSet) {
+        previewCenters[nextTheme] = nextSet.centerBitmap;
+        releaseTrackingSet(nextSet, { keepCenter: true });
+        delete trackingSets[nextTheme];
+        delete themePromises[nextTheme];
+      }
+      return;
+    }
+
     const prevTheme = activeThemeName;
     const prevSet = activeSet;
+    if (prevSet !== nextSet) {
+      nextSet.heroTracker.syncState(prevSet.heroTracker.currentAngle, prevSet.heroTracker.isCentered);
+      nextSet.contactTracker.syncState(prevSet.contactTracker.currentAngle, prevSet.contactTracker.isCentered);
+    }
+
+    pendingTheme = null;
     activeThemeName = nextTheme;
     activeSet = nextSet;
     if (IS_MOBILE_DEVICE && prevTheme !== nextTheme && prevSet !== nextSet) {
-      releaseTrackingSet(prevSet);
+      previewCenters[prevTheme] = prevSet.centerBitmap;
+      releaseTrackingSet(prevSet, { keepCenter: true });
       delete trackingSets[prevTheme];
       delete themePromises[prevTheme];
     }
@@ -1864,8 +1947,10 @@ async function start() {
       }
 
       const contactResult = renderTrackingTick(activeSet.contactTracker, dt);
+      const contactPreviewing = Boolean(pendingTheme && previewCenters[pendingTheme]);
+      const contactCanBlink = contactResult.centered || contactPreviewing;
       let contactBlinkProgress = 0;
-      if (contactResult.centered) {
+      if (contactCanBlink) {
         contactBlinkProgress = contactBlink.tick(dt);
       } else if (contactBlink.value > 0) {
         contactBlink.reset();
@@ -1874,13 +1959,15 @@ async function start() {
     }
 
     const heroResult = renderTrackingTick(activeSet.heroTracker, dt);
-    if (heroResult.centered && !heroWasCentered) {
+    const heroPreviewing = Boolean(pendingTheme && previewCenters[pendingTheme]);
+    const heroCanBlink = heroResult.centered || heroPreviewing;
+    if (heroCanBlink && !heroWasCentered) {
       heroBlink.triggerSoon(0.65);
-    } else if (!heroResult.centered && heroBlink.value > 0) {
+    } else if (!heroCanBlink && heroBlink.value > 0) {
       heroBlink.reset();
     }
-    heroWasCentered = heroResult.centered;
-    const heroBlinkProgress = heroResult.centered ? heroBlink.tick(dt) : 0;
+    heroWasCentered = heroCanBlink;
+    const heroBlinkProgress = heroCanBlink ? heroBlink.tick(dt) : 0;
     drawHero(heroResult, heroBlinkProgress);
     requestAnimationFrame(render);
   }
@@ -1927,7 +2014,11 @@ async function start() {
     requestAnimationFrame(render);
   }
   ScrollTrigger.refresh();
-  ensureAlternateTrackingLoaded();
+  if (IS_MOBILE_DEVICE) {
+    ensurePreviewCenter(alternateTheme);
+  } else {
+    ensureTrackingLoaded(alternateTheme);
+  }
 }
 
 initResumeAuth();

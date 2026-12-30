@@ -432,7 +432,7 @@ body[data-surface='light'] .cursor-ring {
 
 :root[data-theme='light'] .hero,
 :root[data-theme='light'] .portrait-canvas {
-  background: var(--brand-yellow);
+  background: #C9933B;
 }
 
 .hero-wash {
