@@ -236,7 +236,9 @@ function transitionEntranceState(nextState) {
 const IS_MOBILE_DEVICE =
   /iPhone|iPad|iPod|Android/i.test(navigator.userAgent)
   || window.matchMedia('(max-width: 900px) and (pointer: coarse)').matches;
-const MOBILE_FRAME_MAX_WIDTH = IS_MOBILE_DEVICE ? 480 : 0;
+const MOBILE_STARTUP_MAX_WIDTH = IS_MOBILE_DEVICE ? 480 : 0;
+const MOBILE_LRU_CACHE_SIZE = 24;
+const MOBILE_LRU_MAX_IN_FLIGHT = 4;
 const MOBILE_DECODE_WORKERS = IS_MOBILE_DEVICE ? 4 : 12;
 
 async function decodeBitmap(blob, maxWidth = 0) {
@@ -299,7 +301,7 @@ async function preloadFrames(frames, resolvePath, onProgress) {
     while (nextIndex < frames.length) {
       const currentIndex = nextIndex++;
       const frame = frames[currentIndex];
-      loaded.set(frame.file, await loadBitmap(resolvePath(frame.file), MOBILE_FRAME_MAX_WIDTH));
+      loaded.set(frame.file, await loadBitmap(resolvePath(frame.file), 0));
       finished += 1;
       if (onProgress) onProgress(finished, frames.length);
     }
@@ -312,6 +314,111 @@ async function preloadFrames(frames, resolvePath, onProgress) {
     throw failedWorker.reason;
   }
   return loaded;
+}
+
+async function preloadFrameBlobs(frames, resolvePath, onProgress) {
+  const loaded = new Map();
+  let nextIndex = 0;
+  let finished = 0;
+  const workerCount = Math.min(MOBILE_DECODE_WORKERS, frames.length);
+
+  const workers = Array.from({ length: workerCount }, async () => {
+    while (nextIndex < frames.length) {
+      const currentIndex = nextIndex++;
+      const frame = frames[currentIndex];
+      const path = resolvePath(frame.file);
+      const response = await fetch(path);
+      if (!response.ok) {
+        throw new Error(`Could not load image ${path}: ${response.status}`);
+      }
+      loaded.set(frame.file, await response.blob());
+      finished += 1;
+      if (onProgress) onProgress(finished, frames.length);
+    }
+  });
+
+  const results = await Promise.allSettled(workers);
+  const failedWorker = results.find((result) => result.status === 'rejected');
+  if (failedWorker) {
+    loaded.clear();
+    throw failedWorker.reason;
+  }
+  return loaded;
+}
+
+function createMobileFrameCache(
+  blobs,
+  centerBitmap,
+  centerFrame,
+  maxEntries = MOBILE_LRU_CACHE_SIZE,
+  maxInFlight = MOBILE_LRU_MAX_IN_FLIGHT
+) {
+  const cache = new Map();
+  const inFlight = new Set();
+  const lastDrawnBySlot = new Map();
+  const centerEntry = { bitmap: centerBitmap, frame: centerFrame };
+  let disposed = false;
+
+  function isProtected(entry) {
+    for (const active of lastDrawnBySlot.values()) {
+      if (active === entry) return true;
+    }
+    return false;
+  }
+
+  function evictIfNeeded() {
+    if (cache.size <= maxEntries) return;
+    for (const [key, entry] of cache) {
+      if (cache.size <= maxEntries) break;
+      if (isProtected(entry)) continue;
+      cache.delete(key);
+      entry.bitmap.close();
+    }
+  }
+
+  function get(frame, slot = 'hero') {
+    if (disposed || !frame) return null;
+    const key = frame.file;
+    if (cache.has(key)) {
+      const entry = cache.get(key);
+      cache.delete(key);
+      cache.set(key, entry);
+      lastDrawnBySlot.set(slot, entry);
+      return entry;
+    }
+
+    if (!inFlight.has(key) && inFlight.size < maxInFlight && blobs.has(key)) {
+      const blob = blobs.get(key);
+      inFlight.add(key);
+      decodeBitmap(blob, 0)
+        .then((bitmap) => {
+          inFlight.delete(key);
+          if (disposed || cache.has(key)) {
+            bitmap.close();
+            return;
+          }
+          cache.set(key, { bitmap, frame });
+          evictIfNeeded();
+        })
+        .catch(() => {
+          inFlight.delete(key);
+        });
+    }
+
+    return lastDrawnBySlot.get(slot) || centerEntry;
+  }
+
+  function close() {
+    disposed = true;
+    cache.forEach((entry) => entry.bitmap.close());
+    cache.clear();
+    inFlight.clear();
+    lastDrawnBySlot.clear();
+    blobs.clear();
+    centerBitmap?.close();
+  }
+
+  return { get, close };
 }
 
 function startupFramePath(index) {
@@ -327,7 +434,7 @@ async function preloadStartupSequence() {
   const workers = Array.from({ length: workerCount }, async () => {
     while (nextIndex < STARTUP_ANIMATION_FRAME_COUNT) {
       const index = nextIndex++;
-      frameBitmaps[index] = await loadBitmap(startupFramePath(index), MOBILE_FRAME_MAX_WIDTH);
+      frameBitmaps[index] = await loadBitmap(startupFramePath(index), MOBILE_STARTUP_MAX_WIDTH);
       markPreloadAsset();
     }
   });
@@ -1073,21 +1180,26 @@ async function loadTrackingSet(theme, onAssetLoaded = null) {
   }
 
   const [framesResult, centerResult] = await Promise.allSettled([
-    preloadFrames(frames, config.resolvePath, onAssetLoaded),
-    loadBitmap(config.centerUrl, MOBILE_FRAME_MAX_WIDTH).then((bitmap) => {
+    IS_MOBILE_DEVICE
+      ? preloadFrameBlobs(frames, config.resolvePath, onAssetLoaded)
+      : preloadFrames(frames, config.resolvePath, onAssetLoaded),
+    loadBitmap(config.centerUrl, 0).then((bitmap) => {
       if (onAssetLoaded) onAssetLoaded();
       return bitmap;
     }),
   ]);
   if (framesResult.status === 'rejected' || centerResult.status === 'rejected') {
     if (framesResult.status === 'fulfilled') {
-      framesResult.value.forEach((bitmap) => bitmap.close());
+      if (IS_MOBILE_DEVICE) {
+        framesResult.value.clear();
+      } else {
+        framesResult.value.forEach((bitmap) => bitmap.close());
+      }
     }
     if (centerResult.status === 'fulfilled') centerResult.value.close();
     throw framesResult.status === 'rejected' ? framesResult.reason : centerResult.reason;
   }
 
-  const frameBitmaps = framesResult.value;
   const centerBitmap = centerResult.value;
   const scaleX = manifest.width ? centerBitmap.width / manifest.width : 1;
   const scaleY = manifest.height ? centerBitmap.height / manifest.height : 1;
@@ -1107,7 +1219,20 @@ async function loadTrackingSet(theme, onAssetLoaded = null) {
       ],
     }));
   const centerFrame = scaledFrames.find((frame) => frame.index === 0);
-  if (!centerFrame) throw new Error(`The ${theme} tracking set has no camera-facing center frame.`);
+  if (!centerFrame) {
+    if (IS_MOBILE_DEVICE) {
+      framesResult.value.clear();
+    } else {
+      framesResult.value.forEach((bitmap) => bitmap.close());
+    }
+    centerBitmap.close();
+    throw new Error(`The ${theme} tracking set has no camera-facing center frame.`);
+  }
+
+  const frameBitmaps = IS_MOBILE_DEVICE ? null : framesResult.value;
+  const frameCache = IS_MOBILE_DEVICE
+    ? createMobileFrameCache(framesResult.value, centerBitmap, centerFrame)
+    : null;
 
   const spokeFps = spokesManifest.fps || 40;
   const heroTracker = createFaceTracker({
@@ -1130,6 +1255,7 @@ async function loadTrackingSet(theme, onAssetLoaded = null) {
   return {
     frames: scaledFrames,
     frameBitmaps,
+    frameCache,
     centerBitmap,
     centerFrame,
     heroTracker,
@@ -1188,8 +1314,12 @@ async function start() {
 
   function releaseTrackingSet(set) {
     if (!set) return;
-    set.frameBitmaps.forEach((bitmap) => bitmap?.close());
-    set.frameBitmaps.clear();
+    if (set.frameCache) {
+      set.frameCache.close();
+      return;
+    }
+    set.frameBitmaps?.forEach((bitmap) => bitmap?.close());
+    set.frameBitmaps?.clear();
     set.centerBitmap?.close();
   }
 
@@ -1218,16 +1348,36 @@ async function start() {
   let idleAngle = 0;
 
   function drawHero(result) {
-    const frame = result.centered ? activeSet.centerFrame : result.frame;
-    const image = result.centered ? activeSet.centerBitmap : activeSet.frameBitmaps.get(frame.file);
+    if (result.centered) {
+      drawHeroFrame(heroCanvas, heroContext, activeSet.centerBitmap, activeSet.centerFrame);
+      return;
+    }
+    const frame = result.frame;
+    if (activeSet.frameCache) {
+      const entry = activeSet.frameCache.get(frame, 'hero');
+      if (!entry) return;
+      drawHeroFrame(heroCanvas, heroContext, entry.bitmap, entry.frame);
+      return;
+    }
+    const image = activeSet.frameBitmaps.get(frame.file);
     if (!image) throw new Error(`The decoded portrait frame is missing: ${frame.file}`);
     drawHeroFrame(heroCanvas, heroContext, image, frame);
   }
 
   function drawContact(result) {
     if (!contactCanvas || !contactContext) return;
-    const frame = result.centered ? activeSet.centerFrame : result.frame;
-    const image = result.centered ? activeSet.centerBitmap : activeSet.frameBitmaps.get(frame.file);
+    if (result.centered) {
+      drawContactFrame(contactCanvas, contactContext, activeSet.centerBitmap, activeSet.centerFrame);
+      return;
+    }
+    const frame = result.frame;
+    if (activeSet.frameCache) {
+      const entry = activeSet.frameCache.get(frame, 'contact');
+      if (!entry) return;
+      drawContactFrame(contactCanvas, contactContext, entry.bitmap, entry.frame);
+      return;
+    }
+    const image = activeSet.frameBitmaps.get(frame.file);
     if (!image) throw new Error(`The decoded contact frame is missing: ${frame.file}`);
     drawContactFrame(contactCanvas, contactContext, image, frame);
   }
