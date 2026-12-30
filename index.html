@@ -137,9 +137,16 @@
           aria-label="Interactive portrait that follows your cursor"></canvas>
         <div class="hero-wash" aria-hidden="true"></div>
         <nav class="menu-pill" aria-label="Main navigation">
-          <a class="menu-mark" href="#hero" aria-label="Back to top">
-            <span class="menu-mark-logo" aria-hidden="true"></span>
-          </a>
+          <div class="menu-mark-wrap">
+            <button class="menu-mark" id="as-logo-trigger" type="button" aria-label="Open navigation mode menu"
+              aria-haspopup="menu" aria-expanded="false" aria-controls="as-logo-menu">
+              <span class="menu-mark-logo" aria-hidden="true"></span>
+            </button>
+            <div class="as-mode-menu" id="as-logo-menu" role="menu" aria-label="Select mode" aria-hidden="true">
+              <a class="as-mode-option" href="/" role="menuitem" data-mode-visitor>Visitor</a>
+              <a class="as-mode-option" href="/admin/login" role="menuitem">Admin</a>
+            </div>
+          </div>
           <span class="menu-divider" aria-hidden="true"></span>
           <a class="menu-link" href="#about">About</a>
           <a class="menu-link" href="#work">Projects</a>

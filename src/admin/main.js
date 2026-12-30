@@ -67,6 +67,9 @@ function setUnreadCount(count) {
 
 function showLogin(errorMessage = '') {
   currentUser = null;
+  if (window.location.pathname !== '/admin/login') {
+    window.history.replaceState(null, '', '/admin/login');
+  }
   renderLoginView(root, {
     errorMessage,
     getTheme,
@@ -74,6 +77,7 @@ function showLogin(errorMessage = '') {
     onSuccess(user) {
       currentUser = user;
       activeRoute = parseRouteFromHash();
+      window.history.replaceState(null, '', `/admin#/${activeRoute}`);
       renderShell();
       navigate(activeRoute);
     },
@@ -221,6 +225,9 @@ async function bootstrap() {
     if (res?.user?.role === 'admin') {
       currentUser = res.user;
       activeRoute = parseRouteFromHash();
+      if (window.location.pathname === '/admin/login') {
+        window.history.replaceState(null, '', `/admin#/${activeRoute}`);
+      }
       renderShell();
       await navigate(activeRoute);
       return;

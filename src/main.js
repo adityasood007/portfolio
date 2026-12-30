@@ -2175,6 +2175,67 @@ async function start() {
 
 initResumeAuth();
 
+function initLogoModeMenu() {
+  const trigger = document.getElementById('as-logo-trigger');
+  const menu = document.getElementById('as-logo-menu');
+  const wrap = trigger?.closest('.menu-mark-wrap');
+  if (!trigger || !menu || !wrap) return;
+
+  const items = [...menu.querySelectorAll('[role="menuitem"]')];
+
+  function setOpen(nextOpen, { restoreFocus = false } = {}) {
+    menu.classList.toggle('is-open', nextOpen);
+    menu.setAttribute('aria-hidden', String(!nextOpen));
+    trigger.setAttribute('aria-expanded', String(nextOpen));
+    if (restoreFocus) trigger.focus();
+  }
+
+  trigger.addEventListener('click', (event) => {
+    event.stopPropagation();
+    const isOpen = menu.classList.contains('is-open');
+    setOpen(!isOpen);
+  });
+
+  menu.addEventListener('click', (event) => {
+    const link = event.target.closest('a[role="menuitem"]');
+    if (!link) return;
+    setOpen(false);
+    if (link.hasAttribute('data-mode-visitor') && window.location.pathname === '/' && !window.location.hash) {
+      event.preventDefault();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  });
+
+  document.addEventListener('click', (event) => {
+    if (!menu.classList.contains('is-open')) return;
+    if (!wrap.contains(event.target)) {
+      setOpen(false);
+    }
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (!menu.classList.contains('is-open')) return;
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      setOpen(false, { restoreFocus: true });
+    }
+  });
+
+  items.forEach((item, index) => {
+    item.addEventListener('keydown', (event) => {
+      if (event.key === 'ArrowDown') {
+        event.preventDefault();
+        items[(index + 1) % items.length]?.focus();
+      } else if (event.key === 'ArrowUp') {
+        event.preventDefault();
+        items[(index - 1 + items.length) % items.length]?.focus();
+      }
+    });
+  });
+}
+
+initLogoModeMenu();
+
 start().catch((error) => {
   frameCount.textContent = 'Load failed';
   frameProgressTrack.setAttribute('aria-valuetext', 'Loading failed');
