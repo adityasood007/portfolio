@@ -4,6 +4,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';
 import { portfolioData } from '../server/data/portfolioData.js';
 import { createFaceTracker, renderTrackingTick } from './tracker.js';
+import { createBlinkController, drawCharacterBlink } from './blink.js';
 import { initLeadForm } from './components/leadForm.js';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -634,7 +635,7 @@ function resizeCanvas(canvas, context) {
   return { width, height };
 }
 
-function drawHeroFrame(canvas, context, bitmap, frame) {
+function drawHeroFrame(canvas, context, bitmap, frame, blinkProgress = 0) {
   const { width, height } = resizeCanvas(canvas, context);
   const scale = Math.max(width / bitmap.width, height / bitmap.height);
   const drawWidth = bitmap.width * scale;
@@ -643,9 +644,12 @@ function drawHeroFrame(canvas, context, bitmap, frame) {
   const y = (height - drawHeight) / 2;
   context.clearRect(0, 0, width, height);
   context.drawImage(bitmap, x, y, drawWidth, drawHeight);
+  if (blinkProgress > 0.005) {
+    drawCharacterBlink(context, bitmap, blinkProgress, { mode: 'hero', x, y, scale });
+  }
 }
 
-function drawContactFrame(canvas, context, bitmap, frame) {
+function drawContactFrame(canvas, context, bitmap, frame, blinkProgress = 0) {
   const { width, height } = resizeCanvas(canvas, context);
   const [faceX, faceY, faceWidth, faceHeight] = frame.faceBox;
   const minCrop = 320 * (bitmap.width / 1280);
@@ -654,6 +658,15 @@ function drawContactFrame(canvas, context, bitmap, frame) {
   const sourceY = Math.max(0, Math.min(bitmap.height - cropSize, faceY + faceHeight / 2 - cropSize / 2));
   context.clearRect(0, 0, width, height);
   context.drawImage(bitmap, sourceX, sourceY, cropSize, cropSize, 0, 0, width, height);
+  if (blinkProgress > 0.005) {
+    drawCharacterBlink(context, bitmap, blinkProgress, {
+      mode: 'contact',
+      width,
+      sourceX,
+      sourceY,
+      cropSize,
+    });
+  }
 }
 
 function getHeroFaceGeometry(canvas, bitmap, frame) {
@@ -1345,11 +1358,29 @@ async function start() {
   let heroPointerTarget = { angle: 0, centered: false };
   let contactPointerTarget = { angle: 0, centered: true };
   let heroScrollActive = false;
-  let idleAngle = 0;
+  let idleAngle = 300;
+  let idleHoldingCenter = true;
+  let idleHoldTimer = 2.6;
+  let idleOrbitElapsed = 0;
+  let heroWasCentered = false;
+  const heroBlink = createBlinkController({
+    initialDelayMin: 0.85,
+    initialDelayMax: 1.35,
+    minInterval: 2.8,
+    maxInterval: 5.4,
+    doubleBlinkChance: 0.22,
+  });
+  const contactBlink = createBlinkController({
+    initialDelayMin: 1.2,
+    initialDelayMax: 2.4,
+    minInterval: 2.6,
+    maxInterval: 5.6,
+    doubleBlinkChance: 0.2,
+  });
 
-  function drawHero(result) {
+  function drawHero(result, blinkProgress = 0) {
     if (result.centered) {
-      drawHeroFrame(heroCanvas, heroContext, activeSet.centerBitmap, activeSet.centerFrame);
+      drawHeroFrame(heroCanvas, heroContext, activeSet.centerBitmap, activeSet.centerFrame, blinkProgress);
       return;
     }
     const frame = result.frame;
@@ -1364,10 +1395,10 @@ async function start() {
     drawHeroFrame(heroCanvas, heroContext, image, frame);
   }
 
-  function drawContact(result) {
+  function drawContact(result, blinkProgress = 0) {
     if (!contactCanvas || !contactContext) return;
     if (result.centered) {
-      drawContactFrame(contactCanvas, contactContext, activeSet.centerBitmap, activeSet.centerFrame);
+      drawContactFrame(contactCanvas, contactContext, activeSet.centerBitmap, activeSet.centerFrame, blinkProgress);
       return;
     }
     const frame = result.frame;
@@ -1802,12 +1833,29 @@ async function start() {
     lastTime = time;
 
     if (heroScrollActive) {
+      idleHoldingCenter = false;
       activeSet.heroTracker.setTarget(90, false);
     } else if (heroHasPointer) {
       activeSet.heroTracker.setTarget(heroPointerTarget.angle, heroPointerTarget.centered);
+    } else if (idleHoldingCenter) {
+      idleHoldTimer -= dt;
+      activeSet.heroTracker.setTarget(300, true);
+      if (idleHoldTimer <= 0) {
+        idleHoldingCenter = false;
+        idleAngle = 300;
+        idleOrbitElapsed = 0;
+        activeSet.heroTracker.setTarget(idleAngle, false);
+      }
     } else {
       idleAngle = (idleAngle + 18 * dt) % 360;
-      activeSet.heroTracker.setTarget(idleAngle, false);
+      idleOrbitElapsed += dt;
+      if (idleOrbitElapsed >= 20) {
+        idleHoldingCenter = true;
+        idleHoldTimer = 2.4;
+        activeSet.heroTracker.setTarget(300, true);
+      } else {
+        activeSet.heroTracker.setTarget(idleAngle, false);
+      }
     }
 
     if (contactCanvas) {
@@ -1816,11 +1864,24 @@ async function start() {
       }
 
       const contactResult = renderTrackingTick(activeSet.contactTracker, dt);
-      drawContact(contactResult);
+      let contactBlinkProgress = 0;
+      if (contactResult.centered) {
+        contactBlinkProgress = contactBlink.tick(dt);
+      } else if (contactBlink.value > 0) {
+        contactBlink.reset();
+      }
+      drawContact(contactResult, contactBlinkProgress);
     }
 
     const heroResult = renderTrackingTick(activeSet.heroTracker, dt);
-    drawHero(heroResult);
+    if (heroResult.centered && !heroWasCentered) {
+      heroBlink.triggerSoon(0.65);
+    } else if (!heroResult.centered && heroBlink.value > 0) {
+      heroBlink.reset();
+    }
+    heroWasCentered = heroResult.centered;
+    const heroBlinkProgress = heroResult.centered ? heroBlink.tick(dt) : 0;
+    drawHero(heroResult, heroBlinkProgress);
     requestAnimationFrame(render);
   }
 
