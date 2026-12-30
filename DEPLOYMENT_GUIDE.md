@@ -29,7 +29,7 @@
 2. Select **`adityasood007/portfolio`**, branch **`main`**.
 3. Configure:
    - **Framework preset:** `Vite`
-   - **Build command:** `npm run build`
+   - **Build command:** `npm run build:cloudflare`
    - **Build output directory:** `dist`
    - **Production branch:** `main`
 4. Under **Environment variables** (Production & Preview), add:
@@ -120,7 +120,7 @@ Confirm `"connected": true` and `"environment": "production"`.
 2. Select **`adityasood007/portfolio`**, branch **`main`**.
 3. Configure build settings:
    - **Framework preset:** `Vite`
-   - **Build command:** `npm run build`
+   - **Build command:** `npm run build:cloudflare`
    - **Build output directory:** `dist`
    - **Production branch:** `main`
 4. Add Pages Environment Variable (Production & Preview):

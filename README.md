@@ -31,7 +31,8 @@ npm run dev            # Runs Express API (:3001) + Vite dev server (:5173)
 | Command | Description |
 | --- | --- |
 | `npm run dev` | Start backend API and Vite frontend together |
-| `npm run build` | Build multi-page production output (`dist/index.html`, `dist/admin.html`, `dist/_redirects`) |
+| `npm run build` | Build multi-page production output (`dist/index.html`, `dist/admin.html`) |
+| `npm run build:cloudflare` | Build output and copy `cloudflare/_redirects` into `dist/_redirects` for Cloudflare Pages |
 | `npm start` | Run Express server (`PORT` env var, defaults to `3001`) |
 | `npm test` | Run validator, RBAC, Admin API CRUD, CORS, and proxy unit/integration tests |
 | `npm run test:tracking` | Verify gaze-tracker spoke and circular frame logic |
@@ -45,6 +46,6 @@ Migration documentation for **Cloudflare Pages** (frontend + `/api/*` same-origi
 - [ENVIRONMENT_VARIABLES.md](./ENVIRONMENT_VARIABLES.md) — Environment variable names and descriptions only (never actual secrets).
 
 ### Summary
-- **Cloudflare Pages:** Framework `Vite`, build `npm run build`, output `dist`, branch `main`, plus server-side Pages Function binding `API_ORIGIN` pointing to your Cloud Run HTTPS URL. SPA & `/admin` routing handled by `public/_redirects`.
+- **Cloudflare Pages:** Framework `Vite`, build `npm run build:cloudflare`, output `dist`, branch `main`, plus server-side Pages Function binding `API_ORIGIN` pointing to your Cloud Run HTTPS URL. SPA & `/admin` routing handled by `cloudflare/_redirects`.
 - **Google Cloud Run:** Built from `Dockerfile` (`node:22-alpine`, non-root `USER node`, `PORT=8080`, `--min-instances=0`, `--max-instances=2`, Tier 1 region `us-central1`) with `MONGODB_URI`, `JWT_SECRET`, and `ADMIN_EMAIL` stored in Secret Manager.
 - **Legacy Netlify config:** `netlify.toml` and `netlify/functions/api.js` remain intact until migration cutover is verified.

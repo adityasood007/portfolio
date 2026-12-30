@@ -9,6 +9,7 @@
     "dev:server": "node --watch server/index.js",
     "dev:client": "vite",
     "build": "vite build",
+    "build:cloudflare": "vite build && cp cloudflare/_redirects dist/_redirects",
     "test": "node --test tests/*.test.js",
     "test:tracking": "node scripts/test-tracker.mjs",
     "start": "NODE_ENV=production node server/index.js",
