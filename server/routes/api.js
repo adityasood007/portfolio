@@ -1,24 +1,19 @@
 import { Router } from 'express';
 import { getDBStatus, isDBConnected } from '../config/db.js';
 import { Message } from '../models/Message.js';
+import { MediaAsset } from '../models/MediaAsset.js';
 import {
-  getMessages,
-  getPortfolioSnapshot,
-  getStats,
-  recordVisit,
-  saveMessage,
-  toggleProjectLike,
-} from '../data/store.js';
+  getLivePortfolioSnapshot,
+  getLiveStats,
+  recordLiveVisit,
+  toggleLiveProjectLike,
+} from '../data/portfolioRepository.js';
+import { getMessages, saveMessage } from '../data/store.js';
 import { optionalAuth, requireAdmin, requireAuth } from '../middleware/auth.js';
+import { EMAIL_REGEX, cleanString, isValidObjectId } from '../utils/validators.js';
 
 const router = Router();
 const STARTED_AT = Date.now();
-const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-function sanitizeText(value, maxLength = 500) {
-  if (typeof value !== 'string') return '';
-  return value.trim().slice(0, maxLength);
-}
 
 function getSessionId(req) {
   const header = req.get('x-session-id');
@@ -30,15 +25,12 @@ function getSessionId(req) {
 
 router.get('/health', async (_req, res, next) => {
   try {
-    const stats = await getStats();
+    const stats = await getLiveStats();
     const db = getDBStatus();
-    if (db.connected) {
-      stats.messageCount = await Message.countDocuments();
-    }
     res.json({
       status: 'ok',
       service: 'portfolio-monolith',
-      architecture: 'React SPA + Express REST API + MongoDB',
+      architecture: 'Vite Frontend + Express REST API + MongoDB',
       nodeVersion: process.version,
       environment: process.env.NODE_ENV || 'development',
       uptimeSeconds: Math.floor((Date.now() - STARTED_AT) / 1000),
@@ -53,10 +45,7 @@ router.get('/health', async (_req, res, next) => {
 
 router.get('/portfolio', async (req, res, next) => {
   try {
-    const snapshot = await getPortfolioSnapshot(getSessionId(req));
-    if (isDBConnected()) {
-      snapshot.stats.messageCount = await Message.countDocuments();
-    }
+    const snapshot = await getLivePortfolioSnapshot(getSessionId(req));
     res.json(snapshot);
   } catch (err) {
     next(err);
@@ -65,7 +54,7 @@ router.get('/portfolio', async (req, res, next) => {
 
 router.get('/profile', async (req, res, next) => {
   try {
-    const snapshot = await getPortfolioSnapshot(getSessionId(req));
+    const snapshot = await getLivePortfolioSnapshot(getSessionId(req));
     res.json(snapshot.profile);
   } catch (err) {
     next(err);
@@ -74,9 +63,9 @@ router.get('/profile', async (req, res, next) => {
 
 router.get('/projects', async (req, res, next) => {
   try {
-    const snapshot = await getPortfolioSnapshot(getSessionId(req));
-    const category = sanitizeText(req.query.category, 40);
-    const search = sanitizeText(req.query.q, 80).toLowerCase();
+    const snapshot = await getLivePortfolioSnapshot(getSessionId(req));
+    const category = cleanString(req.query.category, 40);
+    const search = cleanString(req.query.q, 80).toLowerCase();
 
     let items = snapshot.projects;
     if (category && category !== 'All') {
@@ -97,10 +86,59 @@ router.get('/projects', async (req, res, next) => {
   }
 });
 
+router.get('/skills', async (req, res, next) => {
+  try {
+    const snapshot = await getLivePortfolioSnapshot(getSessionId(req));
+    res.json({ count: snapshot.skills.length, skills: snapshot.skills });
+  } catch (err) {
+    next(err);
+  }
+});
+
+router.get('/experience', async (req, res, next) => {
+  try {
+    const snapshot = await getLivePortfolioSnapshot(getSessionId(req));
+    res.json({ count: snapshot.experience.length, experience: snapshot.experience });
+  } catch (err) {
+    next(err);
+  }
+});
+
+router.get('/education', async (req, res, next) => {
+  try {
+    const snapshot = await getLivePortfolioSnapshot(getSessionId(req));
+    res.json({ count: snapshot.education.length, education: snapshot.education });
+  } catch (err) {
+    next(err);
+  }
+});
+
+router.get('/media/:id/file', async (req, res, next) => {
+  try {
+    if (!isDBConnected()) {
+      return res.status(503).json({ error: 'Media storage is temporarily unavailable.' });
+    }
+    const { id } = req.params;
+    if (!isValidObjectId(id)) {
+      return res.status(400).json({ error: 'Invalid media ID.' });
+    }
+    const asset = await MediaAsset.findById(id).select('+data');
+    if (!asset?.data?.length) {
+      return res.status(404).json({ error: 'Media asset not found.' });
+    }
+    res.setHeader('Content-Type', asset.mimeType);
+    res.setHeader('Cache-Control', 'public, max-age=86400');
+    res.setHeader('X-Content-Type-Options', 'nosniff');
+    res.send(asset.data);
+  } catch (err) {
+    next(err);
+  }
+});
+
 router.post('/projects/:id/like', async (req, res, next) => {
   try {
-    const projectId = sanitizeText(req.params.id, 64);
-    const result = await toggleProjectLike(projectId, getSessionId(req));
+    const projectId = cleanString(req.params.id, 64);
+    const result = await toggleLiveProjectLike(projectId, getSessionId(req));
     if (!result) {
       return res.status(404).json({ error: 'Project not found.' });
     }
@@ -112,10 +150,7 @@ router.post('/projects/:id/like', async (req, res, next) => {
 
 router.get('/stats', async (_req, res, next) => {
   try {
-    const stats = await getStats();
-    if (isDBConnected()) {
-      stats.messageCount = await Message.countDocuments();
-    }
+    const stats = await getLiveStats();
     res.json(stats);
   } catch (err) {
     next(err);
@@ -124,7 +159,7 @@ router.get('/stats', async (_req, res, next) => {
 
 router.post('/visit', async (_req, res, next) => {
   try {
-    const result = await recordVisit();
+    const result = await recordLiveVisit();
     res.json(result);
   } catch (err) {
     next(err);
@@ -150,10 +185,10 @@ router.get('/messages', requireAuth, requireAdmin, async (_req, res, next) => {
 
 router.post('/contact', optionalAuth, async (req, res, next) => {
   try {
-    const name = sanitizeText(req.body?.name, 80);
-    const email = sanitizeText(req.body?.email, 120);
-    const subject = sanitizeText(req.body?.subject, 120) || 'Portfolio Inquiry';
-    const message = sanitizeText(req.body?.message, 1500);
+    const name = cleanString(req.body?.name, 80);
+    const email = cleanString(req.body?.email, 120);
+    const subject = cleanString(req.body?.subject, 120) || 'Portfolio Inquiry';
+    const message = cleanString(req.body?.message, 1500);
 
     const errors = {};
     if (name.length < 2) errors.name = 'Please enter at least 2 characters.';
@@ -170,6 +205,7 @@ router.post('/contact', optionalAuth, async (req, res, next) => {
         email,
         subject,
         message,
+        status: 'unread',
         userId: req.user?._id || null,
       });
       const messageCount = await Message.countDocuments();

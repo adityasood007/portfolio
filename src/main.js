@@ -67,16 +67,20 @@ themeToggle.addEventListener('click', () => {
   setTheme(document.documentElement.dataset.theme === 'light' ? 'dark' : 'light', true);
 });
 
-document.getElementById('hero-name').textContent = profile.name;
-if (preloaderName) preloaderName.textContent = profile.name;
-document.getElementById('hero-bio').textContent =
-  'I build fast, reliable full-stack products and expressive interfaces with thoughtful motion.';
-const contactEmailEl = document.getElementById('contact-email');
-if (contactEmailEl) {
-  contactEmailEl.textContent = profile.email;
-  contactEmailEl.href = `mailto:${profile.email}`;
+function safeHref(url, fallback = '#') {
+  if (typeof url !== 'string') return fallback;
+  const trimmed = url.trim();
+  if (!trimmed) return fallback;
+  if (trimmed.startsWith('/') && !trimmed.startsWith('//')) return trimmed;
+  try {
+    const parsed = new URL(trimmed);
+    return parsed.protocol === 'https:' || parsed.protocol === 'http:' || parsed.protocol === 'mailto:'
+      ? trimmed
+      : fallback;
+  } catch {
+    return fallback;
+  }
 }
-document.getElementById('year').textContent = new Date().getFullYear();
 
 function escapeHTML(value) {
   return String(value).replace(/[&<>"']/g, (character) => ({
@@ -88,7 +92,8 @@ function escapeHTML(value) {
   })[character]);
 }
 
-function projectPreview(projectId) {
+function projectPreview(project) {
+  const projectId = project.slug || project.id;
   if (projectId === 'pulseboard') {
     return `
       <div class="ui-topline"><span>LIVE CLUSTERS</span><strong>99.9%</strong></div>
@@ -111,87 +116,228 @@ function projectPreview(projectId) {
     `;
   }
 
+  if (projectId === 'chronos-kv') {
+    return `
+      <div class="ui-topline"><span>MEMTABLE / 09</span><strong>WAL</strong></div>
+      <div class="kv-row"><span>user:041</span><strong>active</strong></div>
+      <div class="kv-row"><span>session:12</span><strong>3.2 KB</strong></div>
+      <div class="kv-row"><span>cache:hit</span><strong>0.98</strong></div>
+      <div class="ui-list-item"><span>Compaction pass</span><small>stable</small></div>
+      <div class="ui-progress"><span style="width: 64%"></span></div>
+    `;
+  }
+
+  if (project.image) {
+    return `<img src="${escapeHTML(safeHref(project.image, ''))}" alt="${escapeHTML(project.title)}" style="width:100%;height:100%;object-fit:cover;border-radius:10px" loading="lazy" />`;
+  }
+
+  const metrics = Array.isArray(project.metrics) ? project.metrics.slice(0, 3) : [];
+  if (metrics.length > 0) {
+    return `
+      <div class="ui-topline"><span>${escapeHTML(project.category || 'PROJECT')}</span><strong>${escapeHTML(project.year || '')}</strong></div>
+      ${metrics.map((m) => `<div class="kv-row"><span>${escapeHTML(m.label)}</span><strong>${escapeHTML(m.value)}</strong></div>`).join('')}
+      <div class="ui-progress"><span style="width: 78%"></span></div>
+    `;
+  }
+
+  const highlights = Array.isArray(project.architecture) ? project.architecture.slice(0, 3) : [];
   return `
-    <div class="ui-topline"><span>MEMTABLE / 09</span><strong>WAL</strong></div>
-    <div class="kv-row"><span>user:041</span><strong>active</strong></div>
-    <div class="kv-row"><span>session:12</span><strong>3.2 KB</strong></div>
-    <div class="kv-row"><span>cache:hit</span><strong>0.98</strong></div>
-    <div class="ui-list-item"><span>Compaction pass</span><small>stable</small></div>
-    <div class="ui-progress"><span style="width: 64%"></span></div>
+    <div class="ui-topline"><span>${escapeHTML(project.category || 'PROJECT')}</span><strong>${escapeHTML(project.year || '')}</strong></div>
+    ${highlights.map((h) => `<div class="ui-list-item"><span>${escapeHTML(h)}</span></div>`).join('') || `<div class="ui-list-item"><span>${escapeHTML(project.subtitle || project.title)}</span></div>`}
+    <div class="ui-progress"><span style="width: 70%"></span></div>
   `;
 }
 
-document.getElementById('work-track').innerHTML = projects
-  .filter((project) => ['pulseboard', 'studyforge', 'chronos-kv'].includes(project.id))
-  .map((project, index) => `
-    <article class="project-card">
-      <div class="project-copy">
-        <div>
-          <div class="project-meta">
-            <span>${escapeHTML(project.category)}</span>
-            <span>${escapeHTML(project.year)}</span>
-          </div>
-          <h3 class="project-title">${escapeHTML(project.title)}</h3>
-          <p class="project-description">${escapeHTML(project.summary.split('.')[0] + '.')}</p>
-          <div class="project-stack">
-            ${project.stack.slice(0, 4).map((item) => `<span>${escapeHTML(item)}</span>`).join('')}
-          </div>
-        </div>
-        <div>
-          <div class="project-links">
-            <a href="${escapeHTML(project.repoUrl)}" target="_blank" rel="noreferrer">Source ↗</a>
-            <a href="${escapeHTML(project.liveUrl)}" target="_blank" rel="noreferrer">Live project ↗</a>
-          </div>
-          <div class="project-meta"><span>Role · ${escapeHTML(project.category)}</span><span>0${index + 1} / 03</span></div>
-        </div>
-      </div>
-      <div class="project-ui" aria-label="${escapeHTML(project.title)} interface preview">
-        ${projectPreview(project.id)}
-      </div>
-    </article>
-  `)
-  .join('');
+function renderPortfolioContent(data) {
+  const activeProfile = data?.profile || profile;
+  const activeProjects = Array.isArray(data?.projects) ? data.projects : projects;
+  const activeSkills = Array.isArray(data?.skills) ? data.skills : skills;
+  const activeTimeline = Array.isArray(data?.timeline) ? data.timeline : timeline;
+  const activeEducation = Array.isArray(data?.education)
+    ? data.education
+    : activeTimeline.filter((item) => item.type === 'Education');
+  const activeExperience = Array.isArray(data?.experience)
+    ? data.experience
+    : activeTimeline.filter((item) => item.type === 'Experience');
 
-document.getElementById('skills-rails').innerHTML = skills
-  .map((skill, index) => {
-    const names = skill.items.slice(0, 3).map((item) => item.name).join(' · ');
-    return `
-      <div class="skill-rail" data-direction="${index % 2 === 0 ? 'forward' : 'reverse'}">
-        ${escapeHTML(skill.domain)}<span>${escapeHTML(names)}</span>
+  document.getElementById('hero-name').textContent = activeProfile.name || profile.name;
+  if (preloaderName) preloaderName.textContent = activeProfile.name || profile.name;
+  document.getElementById('hero-bio').textContent =
+    activeProfile.heroBio
+    || 'I build fast, reliable full-stack products and expressive interfaces with thoughtful motion.';
+
+  const contactEmailEl = document.getElementById('contact-email');
+  if (contactEmailEl && activeProfile.email) {
+    contactEmailEl.textContent = activeProfile.email;
+    contactEmailEl.href = `mailto:${activeProfile.email}`;
+  }
+  const footerNameEl = document.getElementById('footer-signature-name');
+  if (footerNameEl && activeProfile.name) {
+    const upper = activeProfile.name.toUpperCase();
+    footerNameEl.textContent = upper;
+    footerNameEl.setAttribute('aria-label', upper);
+  }
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  const publishedProjects = activeProjects.filter((project) => project.published !== false);
+  const featuredList = publishedProjects.filter((project) => project.featured);
+  const displayProjects = (featuredList.length > 0 ? featuredList : publishedProjects).slice(0, 6);
+  const totalCount = String(displayProjects.length).padStart(2, '0');
+
+  document.getElementById('work-track').innerHTML = displayProjects
+    .map((project, index) => {
+      const firstSentence = (project.summary || '').split('.')[0];
+      const summaryText = firstSentence ? `${firstSentence}.` : project.subtitle || '';
+      const repoHref = project.repoUrl ? safeHref(project.repoUrl, '') : '';
+      const liveHref = project.liveUrl ? safeHref(project.liveUrl, '') : '';
+      return `
+        <article class="project-card">
+          <div class="project-copy">
+            <div>
+              <div class="project-meta">
+                <span>${escapeHTML(project.category)}</span>
+                <span>${escapeHTML(project.year)}</span>
+              </div>
+              <h3 class="project-title">${escapeHTML(project.title)}</h3>
+              <p class="project-description">${escapeHTML(summaryText)}</p>
+              <div class="project-stack">
+                ${(project.stack || []).slice(0, 4).map((item) => `<span>${escapeHTML(item)}</span>`).join('')}
+              </div>
+            </div>
+            <div>
+              <div class="project-links">
+                ${repoHref ? `<a href="${escapeHTML(repoHref)}" target="_blank" rel="noreferrer">Source ↗</a>` : ''}
+                ${liveHref ? `<a href="${escapeHTML(liveHref)}" target="_blank" rel="noreferrer">Live project ↗</a>` : ''}
+              </div>
+              <div class="project-meta"><span>Role · ${escapeHTML(project.category)}</span><span>${String(index + 1).padStart(2, '0')} / ${totalCount}</span></div>
+            </div>
+          </div>
+          <div class="project-ui" aria-label="${escapeHTML(project.title)} interface preview">
+            ${projectPreview(project)}
+          </div>
+        </article>
+      `;
+    })
+    .join('');
+
+  document.getElementById('skills-rails').innerHTML = activeSkills
+    .filter((skill) => skill.published !== false)
+    .map((skill, index) => {
+      const names = (skill.items || []).slice(0, 3).map((item) => item.name).join(' · ');
+      return `
+        <div class="skill-rail" data-direction="${index % 2 === 0 ? 'forward' : 'reverse'}">
+          ${escapeHTML(skill.domain)}<span>${escapeHTML(names)}</span>
+        </div>
+      `;
+    })
+    .join('');
+
+  document.getElementById('timeline-rows').innerHTML = activeEducation
+    .filter((item) => item.published !== false)
+    .map((item) => `
+      <article class="timeline-row">
+        <span class="timeline-period">${escapeHTML(item.period)}</span>
+        <div class="timeline-marker-col" aria-hidden="true">
+          <span class="timeline-marker"></span>
+        </div>
+        <div class="timeline-card">
+          <h3 class="timeline-title">${escapeHTML(item.title)}</h3>
+          <p class="timeline-organization">${escapeHTML(item.organization)}</p>
+          <div class="timeline-meta">
+            ${item.location ? `<span class="timeline-location">Location: ${escapeHTML(item.location)}</span>` : ''}
+            ${item.detail ? `<span class="timeline-detail">${escapeHTML(item.detail)}</span>` : ''}
+          </div>
+        </div>
+      </article>
+    `)
+    .join('');
+
+  const publishedExp = activeExperience.filter((item) => item.published !== false);
+  const existingExpSection = document.getElementById('experience-dynamic');
+  if (publishedExp.length > 0) {
+    const educationSection = document.getElementById('education');
+    const expSection = existingExpSection || document.createElement('section');
+    expSection.id = 'experience-dynamic';
+    expSection.className = 'experience-section';
+    expSection.setAttribute('data-surface', 'dark');
+    expSection.setAttribute('aria-labelledby', 'experience-dynamic-title');
+    expSection.innerHTML = `
+      <div class="section-topline section-topline-dark">
+        <span>Experience</span>
+        <span>Career journey</span>
+      </div>
+      <div class="experience-header">
+        <p class="section-kicker">Professional experience</p>
+        <h2 id="experience-dynamic-title">Where I’ve built.</h2>
+      </div>
+      <div class="timeline">
+        <span class="timeline-track" aria-hidden="true"></span>
+        <div class="timeline-rows">
+          ${publishedExp.map((item) => `
+            <article class="timeline-row">
+              <span class="timeline-period">${escapeHTML(item.period)}</span>
+              <div class="timeline-marker-col" aria-hidden="true">
+                <span class="timeline-marker"></span>
+              </div>
+              <div class="timeline-card">
+                <h3 class="timeline-title">${escapeHTML(item.role || item.title)}</h3>
+                <p class="timeline-organization">${escapeHTML(item.company || item.organization)}</p>
+                <div class="timeline-meta">
+                  ${item.location ? `<span class="timeline-location">Location: ${escapeHTML(item.location)}</span>` : ''}
+                  ${item.summary ? `<span class="timeline-detail">${escapeHTML(item.summary)}</span>` : ''}
+                </div>
+              </div>
+            </article>
+          `).join('')}
+        </div>
       </div>
     `;
-  })
-  .join('');
+    if (!existingExpSection && educationSection?.parentElement) {
+      educationSection.parentElement.insertBefore(expSection, educationSection);
+    }
+  } else if (existingExpSection) {
+    existingExpSection.remove();
+  }
 
-document.getElementById('timeline-rows').innerHTML = timeline
-  .filter((item) => item.type === 'Education')
-  .map((item) => `
-    <article class="timeline-row">
-      <span class="timeline-period">${escapeHTML(item.period)}</span>
-      <div class="timeline-marker-col" aria-hidden="true">
-        <span class="timeline-marker"></span>
-      </div>
-      <div class="timeline-card">
-        <h3 class="timeline-title">${escapeHTML(item.title)}</h3>
-        <p class="timeline-organization">${escapeHTML(item.organization)}</p>
-        <div class="timeline-meta">
-          <span class="timeline-location">Location: ${escapeHTML(item.location)}</span>
-          ${item.detail ? `<span class="timeline-detail">${escapeHTML(item.detail)}</span>` : ''}
-        </div>
-      </div>
-    </article>
-  `)
-  .join('');
-
-const contactLinksEl = document.getElementById('contact-links');
-if (contactLinksEl) {
-  contactLinksEl.innerHTML = [
-    ['GitHub', profile.github],
-    ['LinkedIn', profile.linkedin],
-  ].map(([label, url]) => `
-    <a href="${escapeHTML(url)}" target="_blank" rel="noreferrer">${label} ↗</a>
-  `).join('');
+  const contactLinksEl = document.getElementById('contact-links');
+  if (contactLinksEl) {
+    contactLinksEl.innerHTML = [
+      ['GitHub', activeProfile.github],
+      ['LinkedIn', activeProfile.linkedin],
+    ]
+      .filter(([, url]) => Boolean(safeHref(url, '')))
+      .map(([label, url]) => `<a href="${escapeHTML(safeHref(url))}" target="_blank" rel="noreferrer">${label} ↗</a>`)
+      .join('');
+  }
 }
+
+async function fetchLivePortfolio(timeoutMs = 2500) {
+  const controller = new AbortController();
+  const timer = window.setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    const response = await fetch('/api/portfolio', { signal: controller.signal });
+    if (!response.ok) return null;
+    const data = await response.json();
+    if (!data || !data.profile || !Array.isArray(data.projects)) return null;
+    return data;
+  } catch {
+    return null;
+  } finally {
+    window.clearTimeout(timer);
+  }
+}
+
+function recordSessionVisit() {
+  try {
+    if (sessionStorage.getItem('portfolio-visited') === '1') return;
+    sessionStorage.setItem('portfolio-visited', '1');
+  } catch {
+    return;
+  }
+  fetch('/api/visit', { method: 'POST', keepalive: true }).catch(() => {});
+}
+
+renderPortfolioContent({ profile, projects, skills, timeline });
 
 function updatePreloadProgress() {
   const percent = preloadAssetsTotal
@@ -1297,6 +1443,7 @@ async function start() {
   updatePreloadProgress();
 
   const initialTrackingPromise = loadTrackingSet(initialTheme, markPreloadAsset);
+  const livePortfolioPromise = fetchLivePortfolio();
   const fontPromise = Promise.allSettled([
     document.fonts.load('400 16px "Geist Variable"'),
     document.fonts.load('700 48px "Geist Variable"'),
@@ -1317,11 +1464,16 @@ async function start() {
       return null;
     });
 
-  const [trackingResult, startupResult, fontsResult] = await Promise.allSettled([
+  const [trackingResult, startupResult, fontsResult, livePortfolioResult] = await Promise.allSettled([
     initialTrackingPromise,
     startupAssetsPromise,
     fontPromise,
+    livePortfolioPromise,
   ]);
+  if (livePortfolioResult.status === 'fulfilled' && livePortfolioResult.value) {
+    renderPortfolioContent(livePortfolioResult.value);
+  }
+  recordSessionVisit();
   const startupAssets = startupResult.status === 'fulfilled' ? startupResult.value : null;
   if (trackingResult.status === 'rejected' || fontsResult.status === 'rejected') {
     if (startupAssets) releaseStartupAssets(startupAssets);

@@ -51,7 +51,8 @@ router.post('/register', ensureDB, async (req, res, next) => {
     }
 
     const adminEmail = (process.env.ADMIN_EMAIL || '').trim().toLowerCase();
-    const role = adminEmail && email === adminEmail ? 'admin' : 'recruiter';
+    const adminExists = adminEmail && email === adminEmail ? await User.exists({ role: 'admin' }) : false;
+    const role = adminEmail && email === adminEmail && !adminExists ? 'admin' : 'recruiter';
     const passwordHash = await bcrypt.hash(password, 10);
 
     const user = await User.create({

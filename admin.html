@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#140A2B" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <title>DevFolio Admin — Aditya Sood Portfolio</title>
+  <script>
+    (() => {
+      try {
+        const savedTheme = localStorage.getItem('portfolio-theme') === 'light' ? 'light' : 'dark';
+        document.documentElement.dataset.theme = savedTheme;
+        document.querySelector('meta[name="theme-color"]').content =
+          savedTheme === 'light' ? '#E9AB3B' : '#140A2B';
+      } catch {
+        document.documentElement.dataset.theme = 'dark';
+      }
+    })();
+  </script>
+</head>
+
+<body>
+  <div id="admin-root" class="admin-boot">
+    <div class="boot-spinner" aria-label="Loading DevFolio Admin"></div>
+  </div>
+  <div id="toast-root" class="toast-root" aria-live="polite" aria-atomic="true"></div>
+  <script type="module" src="/src/admin/main.js"></script>
+</body>
+
+</html>

@@ -6,6 +6,7 @@ import { fileURLToPath } from 'node:url';
 import apiRouter from './routes/api.js';
 import authRouter from './routes/auth.js';
 import cvRouter from './routes/cv.js';
+import adminRouter from './routes/admin.js';
 
 const ROOT_DIR = typeof import.meta?.url === 'string'
   ? path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
@@ -33,7 +34,14 @@ export function createApp({ serveStatic = true } = {}) {
     next();
   });
 
-  app.use(express.json({ limit: '100kb' }));
+  const jsonParser = express.json({ limit: '100kb' });
+  app.use((req, res, next) => {
+    const isAdminUpload =
+      req.method === 'POST' &&
+      (req.path === '/api/admin/cv' || req.path === '/api/admin/media');
+    if (isAdminUpload) return next();
+    return jsonParser(req, res, next);
+  });
   app.use(cookieParser());
 
   if (!IS_PROD) {
@@ -48,17 +56,22 @@ export function createApp({ serveStatic = true } = {}) {
 
   app.use('/api/auth', authRouter);
   app.use('/api/cv', cvRouter);
+  app.use('/api/admin', adminRouter);
   app.use('/api', apiRouter);
 
   if (serveStatic) {
     const distIndexPath = path.join(DIST_DIR, 'index.html');
+    const distAdminPath = path.join(DIST_DIR, 'admin.html');
     if (fs.existsSync(distIndexPath)) {
       app.use(express.static(DIST_DIR, { maxAge: IS_PROD ? '7d' : 0 }));
       app.use((req, res) => {
         if (req.path.startsWith('/api')) {
           return res.status(404).json({ error: 'API route not found.' });
         }
-        res.sendFile(distIndexPath);
+        if ((req.path === '/admin' || req.path.startsWith('/admin/')) && fs.existsSync(distAdminPath)) {
+          return res.sendFile(distAdminPath);
+        }
+        return res.sendFile(distIndexPath);
       });
     } else {
       app.use((req, res) => {
@@ -82,6 +95,9 @@ export function createApp({ serveStatic = true } = {}) {
   app.use((err, _req, res, _next) => {
     if (err?.type === 'entity.parse.failed') {
       return res.status(400).json({ error: 'Malformed JSON request body.' });
+    }
+    if (err?.type === 'entity.too.large') {
+      return res.status(413).json({ error: 'Request payload is too large.' });
     }
     console.error('[SERVER ERROR]', err);
     res.status(500).json({ error: 'Internal server error.' });

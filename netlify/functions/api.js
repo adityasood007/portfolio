@@ -4,7 +4,7 @@ import { createApp } from '../../server/app.js';
 
 const app = createApp({ serveStatic: false });
 const serverlessHandler = serverless(app, {
-  binary: ['application/pdf'],
+  binary: ['application/pdf', 'image/png', 'image/jpeg', 'image/webp', 'image/gif'],
 });
 
 export async function handler(event, context) {

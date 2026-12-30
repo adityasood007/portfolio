@@ -36,6 +36,21 @@ const messageSchema = new mongoose.Schema(
       type: Boolean,
       default: false,
     },
+    status: {
+      type: String,
+      enum: ['unread', 'read', 'archived'],
+      default: 'unread',
+    },
+    notes: {
+      type: String,
+      trim: true,
+      maxlength: 1000,
+      default: '',
+    },
+    readAt: {
+      type: Date,
+      default: null,
+    },
   },
   {
     timestamps: true,
@@ -52,6 +67,9 @@ messageSchema.methods.toSafeJSON = function toSafeJSON() {
     message: this.message,
     userId: this.userId ? this.userId.toString() : null,
     isSample: Boolean(this.isSample),
+    status: this.status || 'unread',
+    notes: this.notes || '',
+    readAt: this.readAt || null,
     createdAt: this.createdAt,
   };
 };

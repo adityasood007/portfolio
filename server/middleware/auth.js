@@ -4,13 +4,22 @@ import { isDBConnected } from '../config/db.js';
 
 export const AUTH_COOKIE_NAME = 'as_auth_token';
 
+export function isUsingDefaultJwtSecret() {
+  return !process.env.JWT_SECRET;
+}
+
 export function getJwtSecret() {
   return process.env.JWT_SECRET || 'as_dev_jwt_secret_change_me_in_production';
 }
 
 export function signToken(user) {
   return jwt.sign(
-    { sub: user._id.toString(), email: user.email, role: user.role },
+    {
+      sub: user._id.toString(),
+      email: user.email,
+      role: user.role,
+      tv: user.tokenVersion ?? 0,
+    },
     getJwtSecret(),
     { expiresIn: '7d' }
   );
@@ -57,7 +66,9 @@ export async function optionalAuth(req, _res, next) {
     if (!token) return next();
     const payload = jwt.verify(token, getJwtSecret());
     const user = await User.findById(payload.sub);
-    if (user) req.user = user;
+    const currentVersion = user?.tokenVersion ?? 0;
+    const tokenVersion = payload.tv ?? 0;
+    if (user && tokenVersion === currentVersion) req.user = user;
   } catch {
     // Invalid or expired token -> treat as signed out
   }
@@ -84,6 +95,12 @@ export async function requireAuth(req, res, next) {
     if (!user) {
       clearAuthCookie(res);
       return res.status(401).json({ error: 'Account not found. Please sign in again.' });
+    }
+    const currentVersion = user.tokenVersion ?? 0;
+    const tokenVersion = payload.tv ?? 0;
+    if (tokenVersion !== currentVersion) {
+      clearAuthCookie(res);
+      return res.status(401).json({ error: 'Session invalidated. Please log in again.' });
     }
     req.user = user;
     next();
