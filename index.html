@@ -54,85 +54,6 @@
     </div>
   </div>
 
-  <div class="music-player" id="music-player" data-open="false" data-playing="false">
-    <section class="music-panel" id="music-panel" role="region" aria-label="Music player" aria-hidden="true">
-      <div class="music-panel-header">
-        <span class="music-heading">NOW PLAYING</span>
-        <button class="music-close" id="music-close" type="button" aria-label="Close music player" data-cursor-hover>
-          <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true" fill="none" stroke="currentColor"
-            stroke-width="1.8" stroke-linecap="round">
-            <path d="M3.5 3.5l9 9M12.5 3.5l-9 9" />
-          </svg>
-        </button>
-      </div>
-
-      <div class="music-track-row">
-        <div class="music-art" aria-hidden="true">
-          <img src="/images/aditya-sood-mark.png" alt="" width="44" height="44" />
-        </div>
-        <div class="music-track-meta">
-          <p class="music-title" id="music-title">Bring Me Back Whole</p>
-          <p class="music-artist" id="music-artist">ADITYA SOOD</p>
-        </div>
-        <button class="music-play-btn" id="music-play-btn" type="button" aria-label="Play Bring Me Back Whole"
-          aria-pressed="false" data-cursor-hover>
-          <svg class="icon-play" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="currentColor">
-            <path d="M7.5 5.2v13.6a.8.8 0 0 0 1.22.68l10.8-6.8a.8.8 0 0 0 0-1.36L8.72 4.52a.8.8 0 0 0-1.22.68Z" />
-          </svg>
-          <svg class="icon-pause" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="currentColor">
-            <rect x="6.5" y="5" width="4" height="14" rx="1.2" />
-            <rect x="13.5" y="5" width="4" height="14" rx="1.2" />
-          </svg>
-        </button>
-      </div>
-
-      <div class="music-progress-wrap">
-        <input class="music-slider music-seek" id="music-seek" type="range" min="0" max="100" step="0.1" value="0"
-          aria-label="Seek track position" />
-        <div class="music-times" aria-hidden="true">
-          <span id="music-current-time">0:00</span>
-          <span id="music-duration">0:00</span>
-        </div>
-      </div>
-
-      <div class="music-volume-row">
-        <button class="music-mute-btn" id="music-mute-btn" type="button" aria-label="Mute audio" aria-pressed="false"
-          data-cursor-hover>
-          <svg class="icon-vol-on" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none"
-            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M11 5 6 9H3v6h3l5 4V5Z" />
-            <path d="M15.5 8.5a5 5 0 0 1 0 7" />
-            <path d="M18.5 5.5a9 9 0 0 1 0 13" />
-          </svg>
-          <svg class="icon-vol-off" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none"
-            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M11 5 6 9H3v6h3l5 4V5Z" />
-            <path d="m22 9-6 6M16 9l6 6" />
-          </svg>
-        </button>
-        <input class="music-slider music-volume" id="music-volume" type="range" min="0" max="1" step="0.01" value="0.8"
-          aria-label="Volume" />
-      </div>
-
-      <p class="music-status" id="music-status" role="status" aria-live="polite" hidden></p>
-    </section>
-
-    <button class="music-toggle" id="music-toggle" type="button" aria-label="Open music player" aria-expanded="false"
-      aria-controls="music-panel" data-cursor-hover>
-      <svg class="music-note-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none"
-        stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M9 18V6l11-2v12" />
-        <circle cx="6.5" cy="18" r="2.5" />
-        <circle cx="17.5" cy="16" r="2.5" />
-      </svg>
-      <span class="music-eq" aria-hidden="true">
-        <span></span>
-        <span></span>
-        <span></span>
-      </span>
-    </button>
-  </div>
-
   <div class="nav-drawer" id="nav-drawer" aria-hidden="true">
     <div class="nav-drawer-backdrop" data-drawer-close></div>
     <aside class="nav-drawer-panel" role="dialog" aria-modal="true" aria-label="Site navigation">
@@ -217,8 +138,7 @@
         <div class="hero-wash" aria-hidden="true"></div>
         <nav class="menu-pill" aria-label="Main navigation">
           <a class="menu-mark" href="#hero" aria-label="Back to top">
-            <span class="menu-mark-initials" aria-hidden="true">AS<span>®</span></span>
-            <span class="menu-mark-name" id="menu-mark-name" aria-hidden="true"></span>
+            <span class="menu-mark-logo" aria-hidden="true"></span>
           </a>
           <span class="menu-divider" aria-hidden="true"></span>
           <a class="menu-link" href="#about">About</a>
@@ -331,21 +251,9 @@
         <span>05 — Open conversation</span>
         <span>Have something good in mind?</span>
       </div>
-      <div class="contact-content">
-        <div class="contact-portrait-wrap">
-          <canvas class="contact-portrait" id="contact-canvas"
-            aria-label="A close-up portrait that follows your cursor"></canvas>
-          <span class="portrait-ring" aria-hidden="true"></span>
-        </div>
-        <div class="contact-copy">
-          <p class="section-kicker">Let’s make it real</p>
-          <h2 id="contact-title">Let’s build<br />something <em>lasting.</em></h2>
-          <a class="contact-email" id="contact-email" href="mailto:aditya.sood@example.com">
-            aditya.sood@example.com
-          </a>
-          <div class="contact-links" id="contact-links"></div>
-          <p class="contact-signoff script-name">Aditya Sood</p>
-        </div>
+      <div class="lead-stage">
+        <h2 class="sr-only" id="contact-title">Start a project inquiry</h2>
+        <div class="lead-form-root" id="lead-form-root"></div>
       </div>
       <div class="contact-footer">
         <span>© <span id="year"></span> Aditya Sood</span>

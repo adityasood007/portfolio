@@ -4,6 +4,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';
 import { portfolioData } from '../server/data/portfolioData.js';
 import { createFaceTracker, renderTrackingTick } from './tracker.js';
+import { initLeadForm } from './components/leadForm.js';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -28,7 +29,7 @@ const hero = document.getElementById('hero');
 const heroCanvas = document.getElementById('hero-canvas');
 const heroContext = heroCanvas.getContext('2d', { alpha: true });
 const contactCanvas = document.getElementById('contact-canvas');
-const contactContext = contactCanvas.getContext('2d', { alpha: true });
+const contactContext = contactCanvas ? contactCanvas.getContext('2d', { alpha: true }) : null;
 const heroStory = document.querySelector('.hero-story');
 const customCursor = document.querySelector('.custom-cursor');
 const cursorDot = document.querySelector('.cursor-dot');
@@ -66,12 +67,14 @@ themeToggle.addEventListener('click', () => {
 });
 
 document.getElementById('hero-name').textContent = profile.name;
-document.getElementById('menu-mark-name').textContent = profile.name;
 if (preloaderName) preloaderName.textContent = profile.name;
 document.getElementById('hero-bio').textContent =
   'I build fast, reliable full-stack products and expressive interfaces with thoughtful motion.';
-document.getElementById('contact-email').textContent = profile.email;
-document.getElementById('contact-email').href = `mailto:${profile.email}`;
+const contactEmailEl = document.getElementById('contact-email');
+if (contactEmailEl) {
+  contactEmailEl.textContent = profile.email;
+  contactEmailEl.href = `mailto:${profile.email}`;
+}
 document.getElementById('year').textContent = new Date().getFullYear();
 
 function escapeHTML(value) {
@@ -179,12 +182,15 @@ document.getElementById('timeline-rows').innerHTML = timeline
   `)
   .join('');
 
-document.getElementById('contact-links').innerHTML = [
-  ['GitHub', profile.github],
-  ['LinkedIn', profile.linkedin],
-].map(([label, url]) => `
-  <a href="${escapeHTML(url)}" target="_blank" rel="noreferrer">${label} ↗</a>
-`).join('');
+const contactLinksEl = document.getElementById('contact-links');
+if (contactLinksEl) {
+  contactLinksEl.innerHTML = [
+    ['GitHub', profile.github],
+    ['LinkedIn', profile.linkedin],
+  ].map(([label, url]) => `
+    <a href="${escapeHTML(url)}" target="_blank" rel="noreferrer">${label} ↗</a>
+  `).join('');
+}
 
 function updatePreloadProgress() {
   const percent = preloadAssetsTotal
@@ -748,7 +754,9 @@ function initAnimations() {
     gsap.set('.statement-word', { opacity: 1 });
     gsap.set('.timeline-row', { opacity: 1, y: 0 });
     gsap.set('.timeline-progress', { height: '100%' });
-    gsap.set('.contact-portrait-wrap', { opacity: 1, scale: 1, y: 0 });
+    if (document.querySelector('.contact-portrait-wrap')) {
+      gsap.set('.contact-portrait-wrap', { opacity: 1, scale: 1, y: 0 });
+    }
     gsap.set('.footer-signature-tagline, .footer-signature-box, .footer-signature-name', {
       opacity: 1,
       y: 0,
@@ -763,8 +771,6 @@ function initAnimations() {
   const heroStory = document.querySelector('.hero-story');
   const heroName = document.getElementById('hero-name');
   const menuMark = document.querySelector('.menu-mark');
-  const menuMarkInitials = menuMark.querySelector('.menu-mark-initials');
-  const menuMarkName = document.getElementById('menu-mark-name');
   const fadingHeroCopy = [
     document.querySelector('.hero-coordinate'),
     document.querySelector('.hero-eyebrow'),
@@ -787,7 +793,7 @@ function initAnimations() {
       heroName.style.transform = originalTransform;
     }
 
-    const targetRect = menuMarkName.getBoundingClientRect();
+    const targetRect = menuMark.getBoundingClientRect();
     const scale = Math.min(
       targetRect.width / sourceTextRect.width,
       targetRect.height / sourceTextRect.height
@@ -796,7 +802,6 @@ function initAnimations() {
       x: targetRect.left - sourceRect.left - (sourceTextRect.left - sourceRect.left) * scale,
       y: targetRect.top - sourceRect.top - (sourceTextRect.top - sourceRect.top) * scale,
       scale,
-      markWidth: targetRect.width,
     };
   }
 
@@ -820,15 +825,8 @@ function initAnimations() {
     duration: 1,
     ease: 'none',
   }, 0);
-  nameHandoff.to(menuMark, {
-    width: () => nameHandoffGeometry.markWidth,
-    duration: 1,
-    ease: 'none',
-  }, 0);
   nameHandoff.to(fadingHeroCopy, { autoAlpha: 0, duration: 0.22, ease: 'none' }, 0);
-  nameHandoff.to(menuMarkInitials, { opacity: 0, duration: 0.2, ease: 'none' }, 0.45);
-  nameHandoff.to(menuMarkName, { opacity: 1, duration: 0.18, ease: 'none' }, 0.68);
-  nameHandoff.to(heroName, { opacity: 0, duration: 0.08, ease: 'none' }, 0.92);
+  nameHandoff.to(heroName, { opacity: 0, duration: 0.24, ease: 'none' }, 0.62);
 
   gsap.to('.statement-word', {
     opacity: 1,
@@ -905,18 +903,20 @@ function initAnimations() {
     });
   });
 
-  gsap.fromTo(
-    '.contact-portrait-wrap',
-    { opacity: 0, scale: 0.72, y: 30 },
-    {
-      opacity: 1,
-      scale: 1,
-      y: 0,
-      duration: 0.9,
-      ease: 'elastic.out(1, 0.68)',
-      scrollTrigger: { trigger: '.contact-section', start: 'top 70%' },
-    }
-  );
+  if (document.querySelector('.contact-portrait-wrap')) {
+    gsap.fromTo(
+      '.contact-portrait-wrap',
+      { opacity: 0, scale: 0.72, y: 30 },
+      {
+        opacity: 1,
+        scale: 1,
+        y: 0,
+        duration: 0.9,
+        ease: 'elastic.out(1, 0.68)',
+        scrollTrigger: { trigger: '.contact-section', start: 'top 70%' },
+      }
+    );
+  }
 
   const footerSig = document.getElementById('footer-signature');
   const footerSigBox = document.getElementById('footer-signature-box');
@@ -1152,6 +1152,7 @@ async function start() {
   }
 
   function drawContact(result) {
+    if (!contactCanvas || !contactContext) return;
     const frame = result.centered ? activeSet.centerFrame : result.frame;
     const image = result.centered ? activeSet.centerBitmap : activeSet.frameBitmaps.get(frame.file);
     if (!image) throw new Error(`The decoded contact frame is missing: ${frame.file}`);
@@ -1185,20 +1186,22 @@ async function start() {
   });
 
   const contactWrap = document.querySelector('.contact-portrait-wrap');
-  contactWrap.addEventListener('pointermove', (event) => {
-    contactHasPointer = true;
-    contactPointerTarget = pointerAngle(
-      event,
-      contactCanvas,
-      getContactFaceGeometry(contactCanvas, activeSet.centerBitmap, activeSet.centerFrame)
-    );
-    activeSet.contactTracker.setTarget(contactPointerTarget.angle, contactPointerTarget.centered);
-  });
-  contactWrap.addEventListener('pointerleave', () => {
-    contactHasPointer = false;
-    contactPointerTarget = { angle: 0, centered: true };
-    activeSet.contactTracker.setTarget(0, true);
-  });
+  if (contactWrap && contactCanvas) {
+    contactWrap.addEventListener('pointermove', (event) => {
+      contactHasPointer = true;
+      contactPointerTarget = pointerAngle(
+        event,
+        contactCanvas,
+        getContactFaceGeometry(contactCanvas, activeSet.centerBitmap, activeSet.centerFrame)
+      );
+      activeSet.contactTracker.setTarget(contactPointerTarget.angle, contactPointerTarget.centered);
+    });
+    contactWrap.addEventListener('pointerleave', () => {
+      contactHasPointer = false;
+      contactPointerTarget = { angle: 0, centered: true };
+      activeSet.contactTracker.setTarget(0, true);
+    });
+  }
 
   function updateScrollTracking() {
     const bounds = heroStory.getBoundingClientRect();
@@ -1549,6 +1552,13 @@ async function start() {
   const drawerController = initNavigationDrawer(() => (pageTransition ? pageTransition.isBusy() : false));
   pageTransition = createPageTransitionController(lenis, drawerController.close, updateScrollTracking);
 
+  const leadFormRoot = document.getElementById('lead-form-root');
+  if (leadFormRoot) {
+    initLeadForm(leadFormRoot, {
+      onReturnToPortfolio: () => pageTransition.navigateTo('#hero'),
+    });
+  }
+
   const redrawStatic = () => {
     drawHero({ frame: activeSet.centerFrame, centered: true });
     drawContact({ frame: activeSet.centerFrame, centered: true });
@@ -1569,14 +1579,17 @@ async function start() {
       activeSet.heroTracker.setTarget(idleAngle, false);
     }
 
-    if (!contactHasPointer) {
-      activeSet.contactTracker.setTarget(0, true);
+    if (contactCanvas) {
+      if (!contactHasPointer) {
+        activeSet.contactTracker.setTarget(0, true);
+      }
+
+      const contactResult = renderTrackingTick(activeSet.contactTracker, dt);
+      drawContact(contactResult);
     }
 
     const heroResult = renderTrackingTick(activeSet.heroTracker, dt);
-    const contactResult = renderTrackingTick(activeSet.contactTracker, dt);
     drawHero(heroResult);
-    drawContact(contactResult);
     requestAnimationFrame(render);
   }
 
@@ -1625,241 +1638,7 @@ async function start() {
   ensureAlternateTrackingLoaded();
 }
 
-function initMusicPlayer() {
-  const player = document.getElementById('music-player');
-  const toggleBtn = document.getElementById('music-toggle');
-  const panel = document.getElementById('music-panel');
-  const closeBtn = document.getElementById('music-close');
-  const playBtn = document.getElementById('music-play-btn');
-  const seekInput = document.getElementById('music-seek');
-  const currentTimeEl = document.getElementById('music-current-time');
-  const durationEl = document.getElementById('music-duration');
-  const muteBtn = document.getElementById('music-mute-btn');
-  const volumeInput = document.getElementById('music-volume');
-  const statusEl = document.getElementById('music-status');
-  const titleEl = document.getElementById('music-title');
-  const artistEl = document.getElementById('music-artist');
-
-  if (!player || !toggleBtn || !panel || !playBtn) return;
-
-  const MUSIC_TRACK = {
-    title: 'Bring Me Back Whole',
-    artist: 'ADITYA SOOD',
-    sources: [
-      '/music/bring-me-back-whole.mp3',
-      '/music/bring-me-back-whole.wav',
-    ],
-  };
-
-  titleEl.textContent = MUSIC_TRACK.title;
-  artistEl.textContent = MUSIC_TRACK.artist;
-
-  const audio = new Audio();
-  audio.preload = 'metadata';
-  audio.volume = Number(volumeInput.value) || 0.8;
-
-  let sourceIndex = 0;
-  let isOpen = false;
-  let isSeeking = false;
-  let lastVolume = audio.volume > 0 ? audio.volume : 0.8;
-  let playbackUnavailable = false;
-
-  function formatTime(seconds) {
-    if (!Number.isFinite(seconds) || seconds < 0) return '0:00';
-    const whole = Math.floor(seconds);
-    const mins = Math.floor(whole / 60);
-    const secs = whole % 60;
-    return `${mins}:${String(secs).padStart(2, '0')}`;
-  }
-
-  function setStatus(message = '') {
-    statusEl.textContent = message;
-    statusEl.hidden = !message;
-  }
-
-  function setSliderFill(input, percent) {
-    const clamped = Math.max(0, Math.min(100, percent));
-    input.style.setProperty('--slider-pct', `${clamped}%`);
-  }
-
-  function syncPlayState(isPlaying) {
-    player.dataset.playing = String(isPlaying);
-    playBtn.setAttribute('aria-pressed', String(isPlaying));
-    playBtn.setAttribute(
-      'aria-label',
-      isPlaying ? `Pause ${MUSIC_TRACK.title}` : `Play ${MUSIC_TRACK.title}`
-    );
-  }
-
-  function syncVolumeUI() {
-    const muted = audio.muted || audio.volume === 0;
-    muteBtn.classList.toggle('is-muted', muted);
-    muteBtn.setAttribute('aria-pressed', String(muted));
-    muteBtn.setAttribute('aria-label', muted ? 'Unmute audio' : 'Mute audio');
-    const displayVol = audio.muted ? 0 : audio.volume;
-    volumeInput.value = String(displayVol);
-    setSliderFill(volumeInput, displayVol * 100);
-  }
-
-  function syncProgressUI() {
-    if (isSeeking) return;
-    const duration = Number.isFinite(audio.duration) ? audio.duration : 0;
-    const current = Number.isFinite(audio.currentTime) ? audio.currentTime : 0;
-    currentTimeEl.textContent = formatTime(current);
-    durationEl.textContent = formatTime(duration);
-    const percent = duration > 0 ? (current / duration) * 100 : 0;
-    seekInput.value = String(percent);
-    setSliderFill(seekInput, percent);
-  }
-
-  function loadCurrentSource() {
-    playbackUnavailable = false;
-    setStatus('');
-    audio.src = MUSIC_TRACK.sources[sourceIndex];
-    audio.load();
-  }
-
-  function setOpen(nextOpen, restoreFocus = false) {
-    if (isOpen === nextOpen) return;
-    isOpen = nextOpen;
-    player.dataset.open = String(isOpen);
-    panel.setAttribute('aria-hidden', String(!isOpen));
-    toggleBtn.setAttribute('aria-expanded', String(isOpen));
-    toggleBtn.setAttribute('aria-label', isOpen ? 'Close music player' : 'Open music player');
-    if (isOpen) {
-      playBtn.focus({ preventScroll: true });
-    } else if (restoreFocus) {
-      toggleBtn.focus({ preventScroll: true });
-    }
-  }
-
-  audio.addEventListener('loadedmetadata', () => {
-    playbackUnavailable = false;
-    setStatus('');
-    syncProgressUI();
-  });
-
-  audio.addEventListener('durationchange', syncProgressUI);
-  audio.addEventListener('timeupdate', syncProgressUI);
-  audio.addEventListener('play', () => syncPlayState(true));
-  audio.addEventListener('pause', () => syncPlayState(false));
-  audio.addEventListener('volumechange', syncVolumeUI);
-
-  audio.addEventListener('ended', () => {
-    audio.currentTime = 0;
-    syncPlayState(false);
-    syncProgressUI();
-  });
-
-  audio.addEventListener('error', () => {
-    if (sourceIndex < MUSIC_TRACK.sources.length - 1) {
-      sourceIndex += 1;
-      loadCurrentSource();
-      return;
-    }
-    playbackUnavailable = true;
-    syncPlayState(false);
-    setStatus('Audio unavailable. Place bring-me-back-whole.wav or .mp3 in public/music/.');
-  });
-
-  toggleBtn.addEventListener('click', (event) => {
-    event.stopPropagation();
-    setOpen(!isOpen, isOpen);
-  });
-
-  closeBtn.addEventListener('click', (event) => {
-    event.stopPropagation();
-    setOpen(false, true);
-  });
-
-  panel.addEventListener('click', (event) => {
-    event.stopPropagation();
-  });
-
-  document.addEventListener('click', (event) => {
-    if (isOpen && !player.contains(event.target)) {
-      setOpen(false);
-    }
-  });
-
-  window.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape' && isOpen) {
-      setOpen(false, true);
-    }
-  });
-
-  playBtn.addEventListener('click', async () => {
-    if (playbackUnavailable) {
-      sourceIndex = 0;
-      loadCurrentSource();
-    }
-    if (!audio.paused) {
-      audio.pause();
-      return;
-    }
-    try {
-      setStatus('');
-      await audio.play();
-    } catch (error) {
-      syncPlayState(false);
-      setStatus(
-        error?.name === 'NotAllowedError'
-          ? 'Playback blocked by browser. Click play again.'
-          : 'Unable to play this track right now.'
-      );
-    }
-  });
-
-  seekInput.addEventListener('input', () => {
-    isSeeking = true;
-    const percent = Number(seekInput.value) || 0;
-    setSliderFill(seekInput, percent);
-    const duration = Number.isFinite(audio.duration) ? audio.duration : 0;
-    if (duration > 0) {
-      currentTimeEl.textContent = formatTime((percent / 100) * duration);
-    }
-  });
-
-  const commitSeek = () => {
-    if (!isSeeking) return;
-    const duration = Number.isFinite(audio.duration) ? audio.duration : 0;
-    const percent = Number(seekInput.value) || 0;
-    if (duration > 0) {
-      audio.currentTime = (percent / 100) * duration;
-    }
-    isSeeking = false;
-    syncProgressUI();
-  };
-
-  seekInput.addEventListener('change', commitSeek);
-  seekInput.addEventListener('pointerup', commitSeek);
-
-  volumeInput.addEventListener('input', () => {
-    const nextVolume = Number(volumeInput.value);
-    audio.volume = nextVolume;
-    audio.muted = nextVolume === 0;
-    if (nextVolume > 0) lastVolume = nextVolume;
-    syncVolumeUI();
-  });
-
-  muteBtn.addEventListener('click', () => {
-    if (audio.muted || audio.volume === 0) {
-      audio.muted = false;
-      audio.volume = lastVolume > 0 ? lastVolume : 0.8;
-    } else {
-      lastVolume = audio.volume;
-      audio.muted = true;
-    }
-    syncVolumeUI();
-  });
-
-  syncVolumeUI();
-  syncPlayState(false);
-  loadCurrentSource();
-}
-
 initResumeAuth();
-initMusicPlayer();
 
 start().catch((error) => {
   frameCount.textContent = 'Load failed';
