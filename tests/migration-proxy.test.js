@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { onRequest } from '../functions/api/[[path]].js';
+import worker from '../cloudflare/worker.js';
 import { createApp } from '../server/app.js';
 import { setAuthCookie } from '../server/middleware/auth.js';
 
@@ -114,4 +115,49 @@ test('setAuthCookie marks Secure when K_SERVICE (Cloud Run) is set', () => {
   else process.env.NODE_ENV = prevNodeEnv;
   if (prevK === undefined) delete process.env.K_SERVICE;
   else process.env.K_SERVICE = prevK;
+});
+
+test('Cloudflare Worker proxies /api/*, serves /admin for admin routes, and defers other paths to ASSETS', async () => {
+  const origFetch = globalThis.fetch;
+  const assetCalls = [];
+  const apiCalls = [];
+  const env = {
+    API_ORIGIN: 'https://portfolio-ob6p.onrender.com',
+    ASSETS: {
+      async fetch(req) {
+        assetCalls.push(new URL(req.url).pathname);
+        return new Response(`asset:${new URL(req.url).pathname}`, { status: 200 });
+      },
+    },
+  };
+
+  globalThis.fetch = async (url) => {
+    apiCalls.push(url);
+    return new Response(JSON.stringify({ ok: true }), {
+      status: 200,
+      headers: { 'Content-Type': 'application/json' },
+    });
+  };
+
+  try {
+    const apiRes = await worker.fetch(new Request('https://portfolio.munishsood3067.workers.dev/api/health'), env);
+    assert.equal(apiRes.status, 200);
+    assert.deepEqual(apiCalls, ['https://portfolio-ob6p.onrender.com/api/health']);
+
+    const bareApiRes = await worker.fetch(new Request('https://portfolio.munishsood3067.workers.dev/api'), env);
+    assert.equal(bareApiRes.status, 404);
+
+    const adminRes = await worker.fetch(new Request('https://portfolio.munishsood3067.workers.dev/admin/login'), env);
+    assert.equal(await adminRes.text(), 'asset:/admin');
+
+    const rootAdminRes = await worker.fetch(new Request('https://portfolio.munishsood3067.workers.dev/admin'), env);
+    assert.equal(await rootAdminRes.text(), 'asset:/admin');
+
+    const homeRes = await worker.fetch(new Request('https://portfolio.munishsood3067.workers.dev/'), env);
+    assert.equal(await homeRes.text(), 'asset:/');
+
+    assert.deepEqual(assetCalls, ['/admin', '/admin', '/']);
+  } finally {
+    globalThis.fetch = origFetch;
+  }
 });
