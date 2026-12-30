@@ -16,7 +16,7 @@ export async function connectDB() {
   if (mongoose.connection.readyState === 1) return true;
   if (connectPromise) return connectPromise;
 
-  const uri = process.env.MONGODB_URI;
+  const uri = (process.env.MONGODB_URI || '').trim();
   if (!uri) {
     lastError = 'MissingMONGODB_URI';
     console.warn('  [MongoDB] MONGODB_URI is not configured.');

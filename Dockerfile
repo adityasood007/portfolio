@@ -9,8 +9,8 @@ WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci --omit=dev && npm cache clean --force
 
-# Copy backend source and bundled fallback CV PDF
-COPY server ./server
+# Copy backend source and bundled fallback CV PDF owned by non-root user
+COPY --chown=node:node server ./server
 
 # Run as non-root user
 USER node

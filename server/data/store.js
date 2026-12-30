@@ -7,8 +7,14 @@ import { portfolioData } from './portfolioData.js';
 const MODULE_DIR = typeof import.meta?.url === 'string'
   ? path.dirname(fileURLToPath(import.meta.url))
   : process.cwd();
-const IS_SERVERLESS = Boolean(process.env.NETLIFY || process.env.AWS_LAMBDA_FUNCTION_NAME);
-const RUNTIME_FILE = IS_SERVERLESS
+const IS_EPHEMERAL_FS = Boolean(
+  process.env.NETLIFY
+  || process.env.AWS_LAMBDA_FUNCTION_NAME
+  || process.env.RENDER
+  || process.env.K_SERVICE
+  || process.env.NODE_ENV === 'production'
+);
+const RUNTIME_FILE = IS_EPHEMERAL_FS
   ? path.join('/tmp', 'runtime.json')
   : path.join(MODULE_DIR, 'runtime.json');
 
@@ -51,7 +57,11 @@ async function readState() {
     };
   } catch {
     const initial = createDefaultState();
-    await fs.writeFile(RUNTIME_FILE, JSON.stringify(initial, null, 2), 'utf8');
+    try {
+      await fs.writeFile(RUNTIME_FILE, JSON.stringify(initial, null, 2), 'utf8');
+    } catch {
+      // Read-only filesystem fallback — serve in-memory defaults without crashing /api/health.
+    }
     return initial;
   }
 }
