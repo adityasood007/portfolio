@@ -26,7 +26,11 @@ export function signToken(user) {
 }
 
 function isSecureCookie() {
-  return process.env.NODE_ENV === 'production' || Boolean(process.env.NETLIFY);
+  return (
+    process.env.NODE_ENV === 'production'
+    || Boolean(process.env.NETLIFY)
+    || Boolean(process.env.K_SERVICE)
+  );
 }
 
 export function setAuthCookie(res, token) {

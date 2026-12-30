@@ -15,13 +15,36 @@ const DIST_DIR = path.join(ROOT_DIR, 'dist');
 
 export function createApp({ serveStatic = true } = {}) {
   const IS_PROD = process.env.NODE_ENV === 'production';
+  const allowedOrigins = new Set(
+    (process.env.CORS_ORIGINS || '')
+      .split(',')
+      .map((origin) => origin.trim())
+      .filter(Boolean)
+  );
   const app = express();
 
   app.disable('x-powered-by');
+  app.set('trust proxy', 1);
   app.use((_req, res, next) => {
     res.setHeader('X-Content-Type-Options', 'nosniff');
     res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
     next();
+  });
+
+  // Optional strict CORS allowlist for direct cross-origin requests (never wildcard with credentials).
+  app.use((req, res, next) => {
+    const origin = req.get('origin');
+    if (origin && allowedOrigins.has(origin)) {
+      res.setHeader('Access-Control-Allow-Origin', origin);
+      res.setHeader('Access-Control-Allow-Credentials', 'true');
+      res.setHeader('Access-Control-Allow-Methods', 'GET,POST,PUT,PATCH,DELETE,OPTIONS');
+      res.setHeader('Access-Control-Allow-Headers', 'Content-Type,Authorization,X-Session-Id');
+      res.setHeader('Vary', 'Origin');
+    }
+    if (req.method === 'OPTIONS') {
+      return res.sendStatus(origin && allowedOrigins.has(origin) ? 204 : 403);
+    }
+    return next();
   });
 
   // Normalize Netlify Function prefix when rewritten by netlify.toml.
