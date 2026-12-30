@@ -233,30 +233,73 @@ function transitionEntranceState(nextState) {
   }
 }
 
-async function loadBitmap(path) {
+const IS_MOBILE_DEVICE =
+  /iPhone|iPad|iPod|Android/i.test(navigator.userAgent)
+  || window.matchMedia('(max-width: 900px) and (pointer: coarse)').matches;
+const MOBILE_FRAME_MAX_WIDTH = IS_MOBILE_DEVICE ? 480 : 0;
+const MOBILE_DECODE_WORKERS = IS_MOBILE_DEVICE ? 4 : 12;
+
+async function decodeBitmap(blob, maxWidth = 0) {
+  if (!maxWidth) {
+    const bitmap = await createImageBitmap(blob);
+    if (bitmap.width === 0 || bitmap.height === 0) {
+      bitmap.close();
+      throw new Error('Decoded image has no dimensions.');
+    }
+    return bitmap;
+  }
+
+  let bitmap;
+  try {
+    bitmap = await createImageBitmap(blob, { resizeWidth: maxWidth, resizeQuality: 'high' });
+  } catch {
+    bitmap = await createImageBitmap(blob);
+  }
+  if (bitmap.width === 0 || bitmap.height === 0) {
+    bitmap.close();
+    throw new Error('Decoded image has no dimensions.');
+  }
+
+  // Fallback downscale for iOS Safari versions that ignore resizeWidth on createImageBitmap.
+  if (bitmap.width > maxWidth) {
+    const targetWidth = maxWidth;
+    const targetHeight = Math.max(1, Math.round((bitmap.height * maxWidth) / bitmap.width));
+    const scratch = document.createElement('canvas');
+    scratch.width = targetWidth;
+    scratch.height = targetHeight;
+    const ctx = scratch.getContext('2d', { alpha: false });
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = 'high';
+    ctx.drawImage(bitmap, 0, 0, targetWidth, targetHeight);
+    bitmap.close();
+    const resized = await createImageBitmap(scratch);
+    scratch.width = 0;
+    scratch.height = 0;
+    return resized;
+  }
+
+  return bitmap;
+}
+
+async function loadBitmap(path, maxWidth = 0) {
   const response = await fetch(path);
   if (!response.ok) {
     throw new Error(`Could not load image ${path}: ${response.status}`);
   }
-  const bitmap = await createImageBitmap(await response.blob());
-  if (bitmap.width === 0 || bitmap.height === 0) {
-    bitmap.close();
-    throw new Error(`Decoded image has no dimensions: ${path}`);
-  }
-  return bitmap;
+  return decodeBitmap(await response.blob(), maxWidth);
 }
 
 async function preloadFrames(frames, resolvePath, onProgress) {
   const loaded = new Map();
   let nextIndex = 0;
   let finished = 0;
-  const workerCount = Math.min(12, frames.length);
+  const workerCount = Math.min(MOBILE_DECODE_WORKERS, frames.length);
 
   const workers = Array.from({ length: workerCount }, async () => {
     while (nextIndex < frames.length) {
       const currentIndex = nextIndex++;
       const frame = frames[currentIndex];
-      loaded.set(frame.file, await loadBitmap(resolvePath(frame.file)));
+      loaded.set(frame.file, await loadBitmap(resolvePath(frame.file), MOBILE_FRAME_MAX_WIDTH));
       finished += 1;
       if (onProgress) onProgress(finished, frames.length);
     }
@@ -279,12 +322,12 @@ function startupFramePath(index) {
 async function preloadStartupSequence() {
   const frameBitmaps = Array(STARTUP_ANIMATION_FRAME_COUNT);
   let nextIndex = 0;
-  const workerCount = Math.min(8, STARTUP_ANIMATION_FRAME_COUNT);
+  const workerCount = Math.min(IS_MOBILE_DEVICE ? 4 : 8, STARTUP_ANIMATION_FRAME_COUNT);
 
   const workers = Array.from({ length: workerCount }, async () => {
     while (nextIndex < STARTUP_ANIMATION_FRAME_COUNT) {
       const index = nextIndex++;
-      frameBitmaps[index] = await loadBitmap(startupFramePath(index));
+      frameBitmaps[index] = await loadBitmap(startupFramePath(index), MOBILE_FRAME_MAX_WIDTH);
       markPreloadAsset();
     }
   });
@@ -498,7 +541,8 @@ function drawHeroFrame(canvas, context, bitmap, frame) {
 function drawContactFrame(canvas, context, bitmap, frame) {
   const { width, height } = resizeCanvas(canvas, context);
   const [faceX, faceY, faceWidth, faceHeight] = frame.faceBox;
-  const cropSize = Math.min(bitmap.width, bitmap.height, Math.max(320, faceWidth * 2.05));
+  const minCrop = 320 * (bitmap.width / 1280);
+  const cropSize = Math.min(bitmap.width, bitmap.height, Math.max(minCrop, faceWidth * 2.05));
   const sourceX = Math.max(0, Math.min(bitmap.width - cropSize, faceX + faceWidth / 2 - cropSize / 2));
   const sourceY = Math.max(0, Math.min(bitmap.height - cropSize, faceY + faceHeight / 2 - cropSize / 2));
   context.clearRect(0, 0, width, height);
@@ -530,7 +574,8 @@ function getContactFaceGeometry(canvas, bitmap, frame) {
   const width = canvas.clientWidth;
   const height = canvas.clientHeight;
   const [faceX, faceY, faceWidth, faceHeight] = frame.faceBox;
-  const cropSize = Math.min(bitmap.width, bitmap.height, Math.max(320, faceWidth * 2.05));
+  const minCrop = 320 * (bitmap.width / 1280);
+  const cropSize = Math.min(bitmap.width, bitmap.height, Math.max(minCrop, faceWidth * 2.05));
   const sourceX = Math.max(0, Math.min(bitmap.width - cropSize, faceX + faceWidth / 2 - cropSize / 2));
   const sourceY = Math.max(0, Math.min(bitmap.height - cropSize, faceY + faceHeight / 2 - cropSize / 2));
   const scaleX = width / cropSize;
@@ -1029,7 +1074,7 @@ async function loadTrackingSet(theme, onAssetLoaded = null) {
 
   const [framesResult, centerResult] = await Promise.allSettled([
     preloadFrames(frames, config.resolvePath, onAssetLoaded),
-    loadBitmap(config.centerUrl).then((bitmap) => {
+    loadBitmap(config.centerUrl, MOBILE_FRAME_MAX_WIDTH).then((bitmap) => {
       if (onAssetLoaded) onAssetLoaded();
       return bitmap;
     }),
@@ -1044,19 +1089,36 @@ async function loadTrackingSet(theme, onAssetLoaded = null) {
 
   const frameBitmaps = framesResult.value;
   const centerBitmap = centerResult.value;
-  const centerFrame = frames.find((frame) => frame.index === 0);
+  const scaleX = manifest.width ? centerBitmap.width / manifest.width : 1;
+  const scaleY = manifest.height ? centerBitmap.height / manifest.height : 1;
+  const scaledFrames = scaleX === 1 && scaleY === 1
+    ? frames
+    : frames.map((frame) => ({
+      ...frame,
+      faceBox: [
+        frame.faceBox[0] * scaleX,
+        frame.faceBox[1] * scaleY,
+        frame.faceBox[2] * scaleX,
+        frame.faceBox[3] * scaleY,
+      ],
+      faceCenter: [
+        frame.faceCenter[0] * scaleX,
+        frame.faceCenter[1] * scaleY,
+      ],
+    }));
+  const centerFrame = scaledFrames.find((frame) => frame.index === 0);
   if (!centerFrame) throw new Error(`The ${theme} tracking set has no camera-facing center frame.`);
 
   const spokeFps = spokesManifest.fps || 40;
   const heroTracker = createFaceTracker({
-    frames,
+    frames: scaledFrames,
     centerFrame,
     spokes: spokesManifest.sequences,
     spokeFps,
     initialAngle: 0,
   });
   const contactTracker = createFaceTracker({
-    frames,
+    frames: scaledFrames,
     centerFrame,
     spokes: spokesManifest.sequences,
     spokeFps,
@@ -1066,7 +1128,7 @@ async function loadTrackingSet(theme, onAssetLoaded = null) {
   contactTracker.setTarget(0, true);
 
   return {
-    frames,
+    frames: scaledFrames,
     frameBitmaps,
     centerBitmap,
     centerFrame,
@@ -1120,21 +1182,32 @@ async function start() {
 
   const initialSet = trackingResult.value;
   let activeSet = initialSet;
+  let activeThemeName = initialTheme;
   const trackingSets = { [initialTheme]: activeSet };
-  let alternatePromise = null;
-  function ensureAlternateTrackingLoaded() {
-    if (!alternatePromise) {
-      alternatePromise = loadTrackingSet(alternateTheme)
+  const themePromises = {};
+
+  function releaseTrackingSet(set) {
+    if (!set) return;
+    set.frameBitmaps.forEach((bitmap) => bitmap?.close());
+    set.frameBitmaps.clear();
+    set.centerBitmap?.close();
+  }
+
+  function ensureTrackingLoaded(theme) {
+    if (trackingSets[theme]) return Promise.resolve(trackingSets[theme]);
+    if (!themePromises[theme]) {
+      themePromises[theme] = loadTrackingSet(theme)
         .then((set) => {
-          trackingSets[alternateTheme] = set;
+          trackingSets[theme] = set;
           return set;
         })
         .catch((error) => {
-          console.warn(`Background preload for ${alternateTheme} tracking set failed:`, error);
+          console.warn(`Background preload for ${theme} tracking set failed:`, error);
+          delete themePromises[theme];
           return null;
         });
     }
-    return alternatePromise;
+    return themePromises[theme];
   }
 
   let heroHasPointer = false;
@@ -1161,9 +1234,17 @@ async function start() {
 
   window.addEventListener('portfolio-theme-change', async (event) => {
     const nextTheme = event.detail?.theme === 'light' ? 'light' : 'dark';
-    const nextSet = trackingSets[nextTheme] || (await ensureAlternateTrackingLoaded());
+    const nextSet = await ensureTrackingLoaded(nextTheme);
     if (!nextSet || document.documentElement.dataset.theme !== nextTheme) return;
+    const prevTheme = activeThemeName;
+    const prevSet = activeSet;
+    activeThemeName = nextTheme;
     activeSet = nextSet;
+    if (IS_MOBILE_DEVICE && prevTheme !== nextTheme && prevSet !== nextSet) {
+      releaseTrackingSet(prevSet);
+      delete trackingSets[prevTheme];
+      delete themePromises[prevTheme];
+    }
     if (heroHasPointer && !heroScrollActive) {
       activeSet.heroTracker.setTarget(heroPointerTarget.angle, heroPointerTarget.centered);
     }
