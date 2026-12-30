@@ -30,6 +30,7 @@ function isSecureCookie() {
     process.env.NODE_ENV === 'production'
     || Boolean(process.env.NETLIFY)
     || Boolean(process.env.K_SERVICE)
+    || Boolean(process.env.RENDER)
   );
 }
 

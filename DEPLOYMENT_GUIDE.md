@@ -1,6 +1,54 @@
-# Deployment Guide — Cloudflare Pages + Google Cloud Run
+# Deployment Guide — Cloudflare Pages + Render Free (Staging First)
 
-> **Status:** Preparation guide for Phase 2–5 after you approve [HOSTING_MIGRATION_PLAN.md](./HOSTING_MIGRATION_PLAN.md). Never commit `.env`, `atlas-credentials.env`, or any real secrets.
+> **Current Plan:** Keep `adityasood.in` on **Netlify** with **zero DNS/nameserver changes** until **both** Render (backend API) and Cloudflare Pages (frontend + `/api/*` proxy) pass end-to-end staging tests. Never commit `.env`, `atlas-credentials.env`, or any real secrets.
+
+## Path A — Render Free Backend + Cloudflare Pages Frontend (₹0, No Card)
+
+### Step A1 — Deploy Backend to Render Free
+1. Sign in to [Render](https://render.com) with GitHub.
+2. Click **New → Blueprint** *(uses `render.yaml`)* — or **New → Web Service** — and select **`adityasood007/portfolio`**, branch **`main`**.
+   - **Plan:** `Free`
+   - **Build Command:** `npm ci --omit=dev`
+   - **Start Command:** `node server/index.js`
+   - **Health Check Path:** `/api/health`
+3. Add the **Environment Variables** in Render (never commit secrets):
+   - `NODE_ENV` = `production`
+   - `MONGODB_URI` = *(copy exact value from your local `.env`)*
+   - `JWT_SECRET` = *(strong random 32+ character string)*
+   - `ADMIN_EMAIL` = `adityasood219@gmail.com`
+   - `CORS_ORIGINS` = `https://adityasood.in,https://www.adityasood.in` *(optional defense-in-depth)*
+4. Deploy and copy your staging URL (`https://adityasood-portfolio-api.onrender.com` or assigned URL).
+5. Verify MongoDB Atlas connectivity:
+   ```bash
+   curl -sS https://<YOUR_RENDER_URL>/api/health
+   ```
+   Confirm `"connected": true` and `"environment": "production"`. *(Note: Render Free sleeps after ~15 min idle and wakes in ~20–30s on the first request.)*
+
+### Step A2 — Deploy Frontend to Cloudflare Pages (`*.pages.dev` Staging)
+1. Open **Cloudflare Dashboard → Workers & Pages → Create application → Pages → Connect to Git**.
+2. Select **`adityasood007/portfolio`**, branch **`main`**.
+3. Configure:
+   - **Framework preset:** `Vite`
+   - **Build command:** `npm run build`
+   - **Build output directory:** `dist`
+   - **Production branch:** `main`
+4. Under **Environment variables** (Production & Preview), add:
+   - `API_ORIGIN` = `https://<YOUR_RENDER_URL>` *(server-side only for `functions/api/[[path]].js`)*
+   - `VITE_BUSINESS_WHATSAPP_NUMBER` = *(optional public number if used)*
+5. Click **Save and Deploy** — you'll get a `*.pages.dev` URL.
+6. Test **everything** on `*.pages.dev` *(without touching GoDaddy/Netlify DNS!)*:
+   - `/api/health` returns `connected: true`
+   - Homepage animations, portrait tracking, blink, light/dark toggle
+   - AS logo dropdown → `Visitor` / `Admin` (`/admin/login`)
+   - Sign in as `adityasood219@gmail.com` on `/admin/login`
+   - DevFolio Admin modules, CV download, contact form, recruiter signup, mobile & desktop views
+
+### Step A3 — Cut Over Domain Only After Both Pass
+Follow **Step 5** below to move `adityasood.in` and `www.adityasood.in` to Cloudflare Pages while keeping the old Netlify site intact for 7 days as rollback insurance.
+
+---
+
+## Path B — Google Cloud Run Alternative (Optional Later)
 
 ## Prerequisites
 
