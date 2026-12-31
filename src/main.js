@@ -438,17 +438,68 @@ async function loadBitmap(path, maxWidth = 0) {
   return decodeBitmap(await response.blob(), maxWidth);
 }
 
-async function preloadFrames(frames, resolvePath, onProgress) {
-  const loaded = new Map();
+const INITIAL_PRIORITY_FRAMES = 24;
+const BACKGROUND_STREAM_WORKERS = IS_MOBILE_DEVICE ? 2 : 4;
+
+function partitionPriorityFrames(frames, count = INITIAL_PRIORITY_FRAMES) {
+  if (frames.length <= count) {
+    return { priority: [...frames], remaining: [] };
+  }
+  const priorityIndices = new Set([0]);
+  const step = frames.length / count;
+  for (let i = 0; i < count; i += 1) {
+    priorityIndices.add(Math.min(frames.length - 1, Math.floor(i * step)));
+  }
+  const priority = [];
+  const remaining = [];
+  frames.forEach((frame, idx) => {
+    if (priorityIndices.has(idx)) priority.push(frame);
+    else remaining.push(frame);
+  });
+  return { priority, remaining };
+}
+
+function getNearestLoadedBitmap(set, targetFrame) {
+  const exact = set.frameBitmaps.get(targetFrame.file);
+  if (exact) return { bitmap: exact, frame: targetFrame };
+  if (!targetFrame || typeof targetFrame.angle !== 'number') {
+    return { bitmap: set.centerBitmap, frame: set.centerFrame };
+  }
+  let bestFrame = set.centerFrame;
+  let bestBitmap = set.centerBitmap;
+  let bestDelta = Infinity;
+  for (let i = 0; i < set.frames.length; i += 1) {
+    const candidate = set.frames[i];
+    const bitmap = set.frameBitmaps.get(candidate.file);
+    if (!bitmap || typeof candidate.angle !== 'number') continue;
+    const raw = Math.abs(candidate.angle - targetFrame.angle) % 360;
+    const delta = Math.min(raw, 360 - raw);
+    if (delta < bestDelta) {
+      bestDelta = delta;
+      bestFrame = candidate;
+      bestBitmap = bitmap;
+    }
+  }
+  return { bitmap: bestBitmap, frame: bestFrame };
+}
+
+async function preloadFrames(frames, resolvePath, onProgress, targetMap = new Map(), workerLimit = MOBILE_DECODE_WORKERS, isCancelled = null) {
   let nextIndex = 0;
   let finished = 0;
-  const workerCount = Math.min(MOBILE_DECODE_WORKERS, frames.length);
+  const workerCount = Math.min(workerLimit, frames.length);
 
   const workers = Array.from({ length: workerCount }, async () => {
     while (nextIndex < frames.length) {
+      if (isCancelled && isCancelled()) return;
       const currentIndex = nextIndex++;
       const frame = frames[currentIndex];
-      loaded.set(frame.file, await loadBitmap(resolvePath(frame.file), 0));
+      if (targetMap.has(frame.file)) continue;
+      const bitmap = await loadBitmap(resolvePath(frame.file), 0);
+      if (isCancelled && isCancelled()) {
+        bitmap.close();
+        return;
+      }
+      targetMap.set(frame.file, bitmap);
       finished += 1;
       if (onProgress) onProgress(finished, frames.length);
     }
@@ -457,28 +508,30 @@ async function preloadFrames(frames, resolvePath, onProgress) {
   const results = await Promise.allSettled(workers);
   const failedWorker = results.find((result) => result.status === 'rejected');
   if (failedWorker) {
-    loaded.forEach((bitmap) => bitmap.close());
     throw failedWorker.reason;
   }
-  return loaded;
+  return targetMap;
 }
 
-async function preloadFrameBlobs(frames, resolvePath, onProgress) {
-  const loaded = new Map();
+async function preloadFrameBlobs(frames, resolvePath, onProgress, targetMap = new Map(), workerLimit = MOBILE_DECODE_WORKERS, isCancelled = null) {
   let nextIndex = 0;
   let finished = 0;
-  const workerCount = Math.min(MOBILE_DECODE_WORKERS, frames.length);
+  const workerCount = Math.min(workerLimit, frames.length);
 
   const workers = Array.from({ length: workerCount }, async () => {
     while (nextIndex < frames.length) {
+      if (isCancelled && isCancelled()) return;
       const currentIndex = nextIndex++;
       const frame = frames[currentIndex];
+      if (targetMap.has(frame.file)) continue;
       const path = resolvePath(frame.file);
       const response = await fetch(path);
       if (!response.ok) {
         throw new Error(`Could not load image ${path}: ${response.status}`);
       }
-      loaded.set(frame.file, await response.blob());
+      const blob = await response.blob();
+      if (isCancelled && isCancelled()) return;
+      targetMap.set(frame.file, blob);
       finished += 1;
       if (onProgress) onProgress(finished, frames.length);
     }
@@ -487,10 +540,9 @@ async function preloadFrameBlobs(frames, resolvePath, onProgress) {
   const results = await Promise.allSettled(workers);
   const failedWorker = results.find((result) => result.status === 'rejected');
   if (failedWorker) {
-    loaded.clear();
     throw failedWorker.reason;
   }
-  return loaded;
+  return targetMap;
 }
 
 function createMobileFrameCache(
@@ -1348,19 +1400,27 @@ async function loadTrackingSet(theme, onAssetLoaded = null, reuseCenterBitmap = 
       return bitmap;
     });
 
+  const { priority: priorityFrames, remaining: remainingFrames } = partitionPriorityFrames(
+    frames,
+    INITIAL_PRIORITY_FRAMES
+  );
+  const frameStore = new Map();
+  let cancelled = false;
+  const isCancelled = () => cancelled;
+
   const [framesResult, centerResult] = await Promise.allSettled([
     IS_MOBILE_DEVICE
-      ? preloadFrameBlobs(frames, config.resolvePath, onAssetLoaded)
-      : preloadFrames(frames, config.resolvePath, onAssetLoaded),
+      ? preloadFrameBlobs(priorityFrames, config.resolvePath, onAssetLoaded, frameStore, MOBILE_DECODE_WORKERS, isCancelled)
+      : preloadFrames(priorityFrames, config.resolvePath, onAssetLoaded, frameStore, MOBILE_DECODE_WORKERS, isCancelled),
     centerPromise,
   ]);
   if (framesResult.status === 'rejected' || centerResult.status === 'rejected') {
-    if (framesResult.status === 'fulfilled') {
-      if (IS_MOBILE_DEVICE) {
-        framesResult.value.clear();
-      } else {
-        framesResult.value.forEach((bitmap) => bitmap.close());
-      }
+    cancelled = true;
+    if (IS_MOBILE_DEVICE) {
+      frameStore.clear();
+    } else {
+      frameStore.forEach((bitmap) => bitmap.close());
+      frameStore.clear();
     }
     if (centerResult.status === 'fulfilled' && centerResult.value !== reuseCenterBitmap) {
       centerResult.value.close();
@@ -1388,19 +1448,33 @@ async function loadTrackingSet(theme, onAssetLoaded = null, reuseCenterBitmap = 
     }));
   const centerFrame = scaledFrames.find((frame) => frame.index === 0);
   if (!centerFrame) {
+    cancelled = true;
     if (IS_MOBILE_DEVICE) {
-      framesResult.value.clear();
+      frameStore.clear();
     } else {
-      framesResult.value.forEach((bitmap) => bitmap.close());
+      frameStore.forEach((bitmap) => bitmap.close());
+      frameStore.clear();
     }
     centerBitmap.close();
     throw new Error(`The ${theme} tracking set has no camera-facing center frame.`);
   }
 
-  const frameBitmaps = IS_MOBILE_DEVICE ? null : framesResult.value;
+  const frameBitmaps = IS_MOBILE_DEVICE ? null : frameStore;
   const frameCache = IS_MOBILE_DEVICE
-    ? createMobileFrameCache(framesResult.value, centerBitmap, centerFrame)
+    ? createMobileFrameCache(frameStore, centerBitmap, centerFrame)
     : null;
+
+  const startBackgroundStream = () => {
+    if (cancelled || remainingFrames.length === 0) return;
+    const streamPromise = IS_MOBILE_DEVICE
+      ? preloadFrameBlobs(remainingFrames, config.resolvePath, null, frameStore, BACKGROUND_STREAM_WORKERS, isCancelled)
+      : preloadFrames(remainingFrames, config.resolvePath, null, frameStore, BACKGROUND_STREAM_WORKERS, isCancelled);
+    streamPromise.catch((error) => {
+      if (!cancelled) {
+        console.warn(`Background tracking frame stream warning (${theme}):`, error);
+      }
+    });
+  };
 
   const spokeFps = spokesManifest.fps || 40;
   const heroTracker = createFaceTracker({
@@ -1428,22 +1502,58 @@ async function loadTrackingSet(theme, onAssetLoaded = null, reuseCenterBitmap = 
     centerFrame,
     heroTracker,
     contactTracker,
+    startBackgroundStream,
+    cancelBackground: () => {
+      cancelled = true;
+    },
   };
+}
+
+function portfolioSignature(data) {
+  const tl = Array.isArray(data?.timeline) ? data.timeline : [];
+  const edu = Array.isArray(data?.education) ? data.education : tl.filter((item) => item.type === 'Education');
+  const exp = Array.isArray(data?.experience) ? data.experience : tl.filter((item) => item.type === 'Experience');
+  try {
+    return JSON.stringify({
+      profile: data?.profile || null,
+      projects: (data?.projects || []).map((p) => [p.id || p.slug, p.title, p.year, p.featured, p.published, p.summary]),
+      skills: (data?.skills || []).map((s) => [s.domain, s.published, (s.items || []).map((i) => i.name)]),
+      education: edu.map((e) => [e.period, e.title, e.organization, e.location, e.detail, e.published]),
+      experience: exp.map((e) => [e.period, e.role || e.title, e.company || e.organization, e.location, e.summary, e.published]),
+    });
+  } catch {
+    return '';
+  }
 }
 
 async function start() {
   reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const initialTheme = document.documentElement.dataset.theme === 'light' ? 'light' : 'dark';
   const alternateTheme = initialTheme === 'light' ? 'dark' : 'light';
+  const initialSignature = portfolioSignature({ profile, projects, skills, timeline });
+  let animationsInitialized = false;
+
   preloadAssetsLoaded = 0;
-  preloadAssetsTotal = TRACKING_CONFIGS[initialTheme].expectedFrames
+  preloadAssetsTotal = Math.min(INITIAL_PRIORITY_FRAMES, TRACKING_CONFIGS[initialTheme].expectedFrames)
     + 3
     + 3
     + (reduceMotion ? 0 : STARTUP_ANIMATION_FRAME_COUNT);
   updatePreloadProgress();
 
   const initialTrackingPromise = loadTrackingSet(initialTheme, markPreloadAsset);
-  const livePortfolioPromise = fetchLivePortfolio();
+  // Never block the preloader on Render's API (avoids 20-30s cold-start freeze).
+  fetchLivePortfolio(12000).then((liveData) => {
+    if (!liveData) return;
+    if (portfolioSignature(liveData) === initialSignature) return;
+    renderPortfolioContent(liveData);
+    if (animationsInitialized) {
+      gsap.set('.timeline-row', { opacity: 1, y: 0 });
+      gsap.set('.skill-rail', { x: 0 });
+      ScrollTrigger.refresh();
+    }
+  });
+  recordSessionVisit();
+
   const fontPromise = Promise.allSettled([
     document.fonts.load('400 16px "Geist Variable"'),
     document.fonts.load('700 48px "Geist Variable"'),
@@ -1464,16 +1574,11 @@ async function start() {
       return null;
     });
 
-  const [trackingResult, startupResult, fontsResult, livePortfolioResult] = await Promise.allSettled([
+  const [trackingResult, startupResult, fontsResult] = await Promise.allSettled([
     initialTrackingPromise,
     startupAssetsPromise,
     fontPromise,
-    livePortfolioPromise,
   ]);
-  if (livePortfolioResult.status === 'fulfilled' && livePortfolioResult.value) {
-    renderPortfolioContent(livePortfolioResult.value);
-  }
-  recordSessionVisit();
   const startupAssets = startupResult.status === 'fulfilled' ? startupResult.value : null;
   if (trackingResult.status === 'rejected' || fontsResult.status === 'rejected') {
     if (startupAssets) releaseStartupAssets(startupAssets);
@@ -1481,6 +1586,7 @@ async function start() {
   }
 
   const initialSet = trackingResult.value;
+  initialSet.startBackgroundStream();
   let activeSet = initialSet;
   let activeThemeName = initialTheme;
   let pendingTheme = null;
@@ -1491,6 +1597,7 @@ async function start() {
 
   function releaseTrackingSet(set, { keepCenter = false } = {}) {
     if (!set) return;
+    set.cancelBackground?.();
     if (set.frameCache) {
       set.frameCache.close({ keepCenter });
       return;
@@ -1528,6 +1635,7 @@ async function start() {
         .then((set) => {
           previewCenters[theme] = set.centerBitmap;
           trackingSets[theme] = set;
+          set.startBackgroundStream();
           return set;
         })
         .catch((error) => {
@@ -1580,9 +1688,8 @@ async function start() {
       drawHeroFrame(heroCanvas, heroContext, entry.bitmap, entry.frame);
       return;
     }
-    const image = activeSet.frameBitmaps.get(frame.file);
-    if (!image) throw new Error(`The decoded portrait frame is missing: ${frame.file}`);
-    drawHeroFrame(heroCanvas, heroContext, image, frame);
+    const entry = getNearestLoadedBitmap(activeSet, frame);
+    drawHeroFrame(heroCanvas, heroContext, entry.bitmap, entry.frame);
   }
 
   function drawContact(result, blinkProgress = 0) {
@@ -1602,9 +1709,8 @@ async function start() {
       drawContactFrame(contactCanvas, contactContext, entry.bitmap, entry.frame);
       return;
     }
-    const image = activeSet.frameBitmaps.get(frame.file);
-    if (!image) throw new Error(`The decoded contact frame is missing: ${frame.file}`);
-    drawContactFrame(contactCanvas, contactContext, image, frame);
+    const entry = getNearestLoadedBitmap(activeSet, frame);
+    drawContactFrame(contactCanvas, contactContext, entry.bitmap, entry.frame);
   }
 
   window.addEventListener('portfolio-theme-change', async (event) => {
@@ -2126,6 +2232,7 @@ async function start() {
 
   // Prepare static homepage layout & portraits before the intro starts so playback has zero layout/render contention.
   initAnimations();
+  animationsInitialized = true;
   drawHero({ frame: activeSet.centerFrame, centered: reduceMotion });
   drawContact({ frame: activeSet.centerFrame, centered: true });
 
