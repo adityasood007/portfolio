@@ -833,6 +833,37 @@ function resizeCanvas(canvas, context) {
   return { width, height };
 }
 
+let heroDissolveMask = null;
+
+function drawDissolveEllipse(ctx, cx, cy, rx, ry, innerStop) {
+  ctx.save();
+  ctx.translate(cx, cy);
+  ctx.scale(rx, ry);
+  const grad = ctx.createRadialGradient(0, 0, innerStop, 0, 0, 1);
+  grad.addColorStop(0, 'rgba(255, 255, 255, 1)');
+  grad.addColorStop(0.28, 'rgba(255, 255, 255, 0.85)');
+  grad.addColorStop(0.55, 'rgba(255, 255, 255, 0.48)');
+  grad.addColorStop(0.82, 'rgba(255, 255, 255, 0.14)');
+  grad.addColorStop(1, 'rgba(255, 255, 255, 0)');
+  ctx.fillStyle = grad;
+  ctx.beginPath();
+  ctx.arc(0, 0, 1, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.restore();
+}
+
+function getHeroDissolveMask() {
+  if (heroDissolveMask) return heroDissolveMask;
+  const maskCanvas = document.createElement('canvas');
+  maskCanvas.width = 1280;
+  maskCanvas.height = 720;
+  const maskCtx = maskCanvas.getContext('2d');
+  drawDissolveEllipse(maskCtx, 640, 265, 290, 275, 0.86);
+  drawDissolveEllipse(maskCtx, 640, 720, 510, 375, 0.78);
+  heroDissolveMask = maskCanvas;
+  return heroDissolveMask;
+}
+
 function drawHeroFrame(canvas, context, bitmap, frame, blinkProgress = 0) {
   const { width, height } = resizeCanvas(canvas, context);
   const scale = Math.max(width / bitmap.width, height / bitmap.height);
@@ -845,6 +876,10 @@ function drawHeroFrame(canvas, context, bitmap, frame, blinkProgress = 0) {
   if (blinkProgress > 0.005) {
     drawCharacterBlink(context, bitmap, blinkProgress, { mode: 'hero', x, y, scale });
   }
+  context.save();
+  context.globalCompositeOperation = 'destination-in';
+  context.drawImage(getHeroDissolveMask(), x, y, drawWidth, drawHeight);
+  context.restore();
 }
 
 function drawContactFrame(canvas, context, bitmap, frame, blinkProgress = 0) {
